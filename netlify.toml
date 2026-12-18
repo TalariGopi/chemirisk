@@ -1,0 +1,11 @@
+[build]
+  publish = "web"
+  command = ""
+
+# No Cross-Origin-Embedder-Policy here: Pyodide does not need SharedArrayBuffer,
+# and require-corp would block the CDN that serves it.
+[[headers]]
+  for = "/*"
+  [headers.values]
+    X-Content-Type-Options = "nosniff"
+    Referrer-Policy = "strict-origin-when-cross-origin"

@@ -1,0 +1,192 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>CheMiRisk</title>
+<meta name="claude:search" content="CheMiRisk is a research tool that ranks microbial and chemical hazards in dairy foods and compares a baseline with climate change scenarios. A person picks a hazard and a food, runs a Monte Carlo simulation in the browser, and reads charts, tables and a report. Frosted glass panels on a pale teal background. Also described as a quantitative risk assessment or QMRA dashboard.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Manrope:wght@500;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="app.css">
+</head>
+<body>
+<div class="backdrop" aria-hidden="true"><i></i><i></i><i></i></div>
+
+<header class="bar">
+  <button class="brand" data-go="home" aria-label="CheMiRisk overview">
+    <svg viewBox="0 0 128 128" aria-hidden="true"><defs><linearGradient id="cmrT" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#2F8090"/><stop offset="1" stop-color="#17505F"/></linearGradient></defs><path d="M0 44C0 16 16 0 44 0h40c28 0 44 16 44 44v40c0 28-16 44-44 44H44C16 128 0 112 0 84Z" fill="url(#cmrT)"/><path d="M64 21c15.2 18 25.3 31.7 25.3 43.4A25.3 25.3 0 0 1 38.7 64.4C38.7 52.7 48.8 39 64 21Z" fill="none" stroke="#fff" stroke-width="6" stroke-linejoin="round"/><g fill="#fff"><rect x="49.5" y="69" width="8.6" height="15" rx="4.3" opacity=".52"/><rect x="59.7" y="61" width="8.6" height="23" rx="4.3" opacity=".78"/><rect x="69.9" y="53" width="8.6" height="31" rx="4.3"/></g></svg>
+    <span>CheMiRisk</span>
+  </button>
+  <nav id="menu" aria-label="Sections">
+    <button data-v="home" aria-current="page">Overview</button>
+    <button data-v="micro">Microbial</button>
+    <button data-v="chem">Chemical</button>
+    <button data-v="cmp">Compare</button>
+    <button data-v="prov">Provenance</button>
+    <button data-v="methods">Methods</button>
+    <button data-v="about">About</button>
+  </nav>
+  <div class="engine" id="engine"><i class="pulse"></i><span id="enginetext">Starting</span></div>
+</header>
+
+<main>
+<!-- ============================== OVERVIEW ============================== -->
+<section class="view on" id="v-home">
+  <div class="hero">
+    <h1>Rank dairy hazards.<br>See what a warmer climate changes.</h1>
+    <p class="lead">CheMiRisk follows bacteria and mycotoxins from the farm to the serving,
+    and sets today&rsquo;s Ireland beside three climate scenarios. Every input is a distribution
+    with the publication it came from.</p>
+    <div class="cta">
+      <button class="btn solid" data-go="micro">Run a microbial assessment</button>
+      <button class="btn glass" data-go="chem">Run a chemical assessment</button>
+    </div>
+  </div>
+
+  <div class="glass stagecard">
+    <div class="cardhead">
+      <div>
+        <h2>One serving, followed from farm to fork</h2>
+        <p>An illustration of how the level of a hazard moves through the chain, today and in a warmer scenario.</p>
+      </div>
+      <div class="key"><span><i class="k base"></i>Baseline</span><span><i class="k warm"></i>Warmer scenario</span></div>
+    </div>
+    <div id="chainfig"></div>
+  </div>
+
+  <div class="routes">
+    <button class="glass route" data-go="micro">
+      <span class="ico"><svg viewBox="0 0 24 24"><ellipse cx="9" cy="10" rx="3" ry="5" transform="rotate(-35 9 10)"/><ellipse cx="16" cy="15" rx="2.4" ry="4" transform="rotate(-35 16 15)"/><path d="M5.6 5.2 4 3.6M12.6 6.4l1.6-1.8M6 15.4 4.4 17M19 18.6l1.4 1.6"/></svg></span>
+      <h3>Microbial hazards</h3>
+      <p>Ten organisms in milk, cheese, cream and butter. Growth in the fridge, heating, dose and the chance of illness per serving.</p>
+      <span class="more">Open the microbial assessment</span>
+    </button>
+    <button class="glass route" data-go="chem" data-route="feed">
+      <span class="ico"><svg viewBox="0 0 24 24"><path d="M12 21V9"/><path d="M12 13c-3 0-5-2-5-5 3 0 5 2 5 5Z"/><path d="M12 10c3 0 5-2 5-5-3 0-5 2-5 5Z"/><path d="M12 17c-2.6 0-4.4-1.6-4.4-4"/><path d="M12 17c2.6 0 4.4-1.6 4.4-4"/></svg></span>
+      <h3>Mycotoxins, from feed to milk</h3>
+      <p>Contamination in maize, barley, wheat and silage, the share that carries over into milk, and the hazard quotient for adults and children.</p>
+      <span class="more">Open the feed-to-milk chain</span>
+    </button>
+    <button class="glass route" data-go="chem" data-route="moe">
+      <span class="ico"><svg viewBox="0 0 24 24"><path d="M10 3v6.2L4.8 18a2 2 0 0 0 1.7 3h11a2 2 0 0 0 1.7-3L14 9.2V3"/><path d="M8.6 3h6.8"/><path d="M7.6 14.5h8.8"/></svg></span>
+      <h3>Exposure and ranking</h3>
+      <p>Dietary exposure against a health-based value and the EU maximum level, with the FSAI ranking score beside it.</p>
+      <span class="more">Open the exposure assessment</span>
+    </button>
+  </div>
+
+  <div class="glass scen">
+    <div class="cardhead">
+      <div>
+        <h2>The four scenarios</h2>
+        <p>Projected warming by 2081 to 2100, and the European region whose present climate stands in for Ireland&rsquo;s future one.</p>
+      </div>
+    </div>
+    <div id="scenfig"></div>
+  </div>
+
+  <div class="facts">
+    <div><b id="st-ref">&ndash;</b><span>referenced values in the parameter table</span></div>
+    <div><b id="st-asm">&ndash;</b><span>labelled assumptions, listed under Provenance</span></div>
+    <div><b>2</b><span>published results the model reproduces</span></div>
+    <div><b>0</b><span>data sent anywhere: the model runs in this browser</span></div>
+  </div>
+
+  <div class="glass credit">
+    <p><b>A PROTECT project deliverable.</b> CheMiRisk was built in PROTECT, a Horizon 2020 Marie
+    Sk&#322;odowska-Curie training network on climate change and food safety (grant agreement 813329),
+    and developed by <b>Gopi Talari</b> at University College Dublin.</p>
+    <button class="btn glass small" data-go="about">About the tool and its developer</button>
+  </div>
+</section>
+
+<!-- ============================== MICROBIAL ============================== -->
+<section class="view" id="v-micro">
+  <div class="pagehead"><h1>Microbial assessment</h1>
+  <p>Choose a hazard and a food, adjust any input, then run. Results appear below the inputs.</p></div>
+  <div class="work">
+    <aside class="glass rail">
+      <label for="hz">Hazard</label><select id="hz"></select>
+      <label for="fd">Dairy food</label><select id="fd"></select>
+      <label for="pw">How it is eaten</label><select id="pw"></select>
+      <label for="sc">Climate scenario</label><select id="sc"><option value="">Baseline only</option></select>
+      <div class="endpoint" id="cls"></div>
+      <button class="btn solid wide" id="run" disabled>Run assessment</button>
+      <button class="btn glass wide" id="sweep" disabled>Run every scenario</button>
+      <details class="adv"><summary>Simulation settings</summary>
+        <label for="nv">Servings per run</label><input type="number" id="nv" value="6000" min="500" max="40000" step="500">
+        <label for="nu">Uncertainty runs</label><input type="number" id="nu" value="300" min="50" max="2000" step="50">
+        <label for="sd">Seed</label><input type="number" id="sd" value="20261215">
+      </details>
+    </aside>
+    <div class="sheet">
+      <div class="glass block">
+        <div class="blockhead"><h2>Inputs</h2><span class="quiet" id="gate"></span></div>
+        <div class="tablewrap"><table class="grid" id="inputs"><thead><tr><th>Input</th><th>Distribution</th><th>Units</th><th>Source</th></tr></thead><tbody></tbody></table></div>
+      </div>
+      <div id="out" class="results" tabindex="-1"></div>
+    </div>
+  </div>
+</section>
+
+<!-- ============================== CHEMICAL ============================== -->
+<section class="view" id="v-chem">
+  <div class="pagehead"><h1>Chemical assessment</h1>
+  <p>Three ways to look at a mycotoxin. They are reported side by side and never merged into one number.</p></div>
+  <div class="seg" id="routepills" role="tablist">
+    <button data-r="feed" aria-pressed="true">Feed to milk</button>
+    <button data-r="moe" aria-pressed="false">Exposure in food</button>
+    <button data-r="fsai" aria-pressed="false">FSAI ranking</button>
+  </div>
+  <div class="work">
+    <aside class="glass rail">
+      <div id="chemcontrols"></div>
+      <button class="btn solid wide" id="crun" disabled>Run assessment</button>
+    </aside>
+    <div class="sheet">
+      <div id="chemintro"></div>
+      <div id="chemout" class="results" tabindex="-1"></div>
+    </div>
+  </div>
+</section>
+
+<!-- ============================== COMPARE ============================== -->
+<section class="view" id="v-cmp">
+  <div class="pagehead"><h1>Compare</h1>
+  <p>Every run you add from a results page is kept here for this visit, grouped by what it measures.</p></div>
+  <div id="cmpout"></div>
+</section>
+
+<!-- ============================== PROVENANCE ============================== -->
+<section class="view" id="v-prov">
+  <div class="pagehead"><h1>Provenance</h1>
+  <p>Every value in the model, with the publication it was read from and how closely it was read.</p></div>
+  <div id="provbody"></div>
+</section>
+
+<section class="view" id="v-methods"><div class="glass prose" id="methodsbody"></div></section>
+<section class="view" id="v-about"><div class="glass prose" id="aboutbody"></div></section>
+
+<!-- ============================== REPORT ============================== -->
+<section class="view" id="v-report">
+  <div class="reportbar">
+    <button class="btn glass" id="rback">Back to results</button>
+    <span class="grow"></span>
+    <button class="btn glass" id="rcopy">Copy as text</button>
+    <button class="btn glass" id="rsave">Download HTML</button>
+    <button class="btn solid" id="rprint">Print or save as PDF</button>
+  </div>
+  <article class="report" id="reportbody"></article>
+</section>
+</main>
+
+<footer>CheMiRisk <span id="ver"></span>. Open source under the MIT licence. Part of the PROTECT project, University College Dublin.</footer>
+
+<div class="toast" id="toast" role="status" aria-live="polite"><i></i><span id="toasttext"></span></div>
+
+<script src="https://cdn.jsdelivr.net/pyodide/v0.26.2/full/pyodide.js"></script>
+<script src="content.js"></script>
+<script src="charts.js"></script>
+<script src="app.js"></script>
+</body>
+</html>

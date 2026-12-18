@@ -1,0 +1,37 @@
+food,hazard,prevalence_pct,init_log10,init_raw
+Butter,Bacillus cereus,24.4,3.5,10^3 to 10^4
+Butter,Clostridium,22.3,2.4,1.2 × 10^2 ± 28
+Butter,Cronobacter sakazakii,7.5,35.0,7.0*10^5
+Butter,Escherichia coli,16.66,4.75,4.5
+Butter,Listeria monocytogenes,2.0,1.0,1
+Butter,Pseudomonas spp.,11.2,2.0,2
+Butter,Salmonella spp.,0.16,4.78,4.78
+Butter,Shiga toxin-producing E. coli,3.285,5.56,5.56
+Butter,Staphylococcus,5.3,4.588190346121635,3.1763806922432702
+Cheese,Bacillus cereus,29.48,3.48,1.55 to 5.41 
+Cheese,Clostridium,52.0,0.3,0.3
+Cheese,Cronobacter sakazakii,1.9,3.27,3.27
+Cheese,Escherichia coli,37.85,3.84,3.68
+Cheese,Listeria monocytogenes,14.468607145700037,3.6333333333333333,6
+Cheese,Pseudomonas spp.,40.45,5.7,3.7-7.7
+Cheese,Salmonella spp.,0.2,6.6,6.6
+Cheese,Shiga toxin-producing E. coli,10.0,1.32,1.32
+Cheese,Staphylococcus,13.540955176740155,4.205,<1-7.41
+Cream,Bacillus cereus,1.6,7.698970438630283,10^2 to 10^8
+Cream,Clostridium,8.3,1.6989700043360187,1.6989700043360187
+Cream,Cronobacter sakazakii,2.5,1.71,1.71
+Cream,Escherichia coli,25.0,3.0,10^3
+Cream,Listeria monocytogenes,1.9,1.0,1
+Cream,Pseudomonas spp.,2.5,1.0,1
+Cream,Salmonella spp.,7.4,3.0,3
+Cream,Shiga toxin-producing E. coli,0.87,2.0,10^2
+Cream,Staphylococcus,5.3,3.65,˂ 2 to 5.43
+Milk,Bacillus cereus,38.8,1.945,0.98 to 2.91 
+Milk,Clostridium,18.195735678895506,3.380211241711606,2.4 × 103
+Milk,Cronobacter sakazakii,7.5,3.12,3.62 to 2.62
+Milk,Escherichia coli,0.81,1.1235194585448391,3.32
+Milk,Listeria monocytogenes,10.708611375913568,3.98,3.98
+Milk,Pseudomonas spp.,29.6,4.715,4.34 to 5.10
+Milk,Salmonella spp.,5.017718701493224,6.6,6.6
+Milk,Shiga toxin-producing E. coli,5.523613626044192,1.5466666666666669,1.78
+Milk,Staphylococcus,59.83550376970528,4.81,4.81
