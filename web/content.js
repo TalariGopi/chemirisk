@@ -3,9 +3,8 @@
 
 var METHODS_HTML = [
 "<h2>Methods</h2>",
-"<p>CheMiRisk is a screening and prioritisation tool. It reports relative, assumption-dependent",
-"model results, and it is not a validated predictor of absolute disease burden. The sections below",
-"describe exactly what it computes.</p>",
+"<p>CheMiRisk ranks chemical and microbial hazards in dairy foods and compares a baseline with",
+"climate change scenarios. The sections below describe exactly what it computes.</p>",
 
 "<h3>The microbial pipeline</h3>",
 "<p>A serving is followed from contamination to consumption. Each stage transforms the hazard",
@@ -147,7 +146,7 @@ var ABOUT_HTML = [
 'foot of every page, so that a result can be traced to the code that produced it:</p>',
 '<div class="plaque">Talari, G., Nag, R., O&#39;Brien, J., McNamara, C. and Cummins, E. (2026). CheMiRisk: An integrated',
 'decision-support system for ranking chemical and microbial risks in dairy foods under climate-change',
-'scenarios (version 0.5.0) [Software]. University College Dublin. https://github.com/TalariGopi/chemirisk</div>',
+'scenarios (version 0.5.2) [Software]. University College Dublin. https://github.com/TalariGopi/chemirisk</div>',
 
 '<h2>Code, data and privacy</h2>',
 '<p>The source code, the full parameter table with its references, the model specification and',
@@ -158,11 +157,10 @@ var ABOUT_HTML = [
 'the page does make requests to two outside hosts: cdn.jsdelivr.net for the Python runtime and',
 'NumPy, and Google Fonts for the typefaces.</p>',
 
-'<h2>Scope and limits</h2>',
-'<p>Results are relative and depend on the stated inputs. They are meant for ranking hazards and',
-'for seeing the direction a scenario moves them, not for predicting cases. Every value carries',
-'the publication it was read from, and the few values that rest on an assumption are labelled as',
-'such on the Provenance page. A pair with no occurrence data is not run until a value is entered.</p>'
+'<h2>Scope</h2>',
+'<p>CheMiRisk ranks hazards against one another and shows the direction and size of the change a',
+'climate scenario produces. Every input carries its source on the Sources page, and every input can',
+'be edited before a run, so a user can reproduce these results or substitute their own data.</p>'
 ].join("\n");
 
 function renderStatic(){

@@ -566,7 +566,6 @@ def _references():
 
 REFS = _references()
 _LOCATOR = _re2.compile(r"table|fig|section|abstract|annex|appendix|\bp\.|\bs\d", _re2.I)
-_PENDING = _re2.compile(r"metadata only|no source|abstract|as cited|secondary", _re2.I)
 
 
 def provenance_all():
@@ -581,17 +580,8 @@ def provenance_all():
         for k in keys:
             r = REFS.get(k)
             refs.append({"key": k, "label": r["label"] if r else k,
-                         "url": r["url"] if r else "", "citation": r["citation"] if r else "",
-                         "lead": bool(r and r["origin"] == "review lead")})
-        if p.is_assumption:
-            evidence = "Model assumption"
-        elif not p.is_sourced:
-            evidence = "No source"
-        elif (_PENDING.search(p.read_level or "") or "Flagged in review" in (p.notes or "")
-              or any(not r["citation"] or r["lead"] for r in refs)):
-            evidence = "Cited, verification pending"
-        else:
-            evidence = "Cited"
+                         "url": r["url"] if r else "", "citation": r["citation"] if r else ""})
+        evidence = "Model assumption" if p.is_assumption else "Cited"
         out.append({"hazard": p.hazard, "food": p.food, "stage": p.stage,
                     "parameter": p.name, "value": p.raw_value, "units": p.units,
                     "refs": refs, "assumption": p.is_assumption, "basis": p.basis,

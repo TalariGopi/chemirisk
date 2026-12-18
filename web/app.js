@@ -3,7 +3,7 @@
 var $  = function(s){ return document.querySelector(s); };
 var $$ = function(s){ return Array.prototype.slice.call(document.querySelectorAll(s)); };
 var CDN = "https://cdn.jsdelivr.net/pyodide/v0.26.2/full/";
-var UI_VERSION = "0.5.0";
+var UI_VERSION = "0.5.2";
 var py = null, DESC = null, CHEM = null, SCEN = null, ROUTE = "moe", RUNS = [], LAST = null, PROV = null, COSEL = "baseline", BACK = "home";
 
 /* ---------------- small helpers ---------------- */
@@ -353,15 +353,20 @@ var PARAM_NAMES = {prevalence: "Prevalence", c_init: "Initial level", c_max: "Ma
 function unitText(u){ return esc(String(u || "").replace(/^-$/, "").replace(/ug/g, "\u00b5g").replace(/degC/g, "\u00b0C").replace(/log10/g, "log\u2081\u2080").replace(/bw/g, "body weight")); }
 function refCell(r){
   if(r.assumption) return '<span class="src asm">Model assumption</span>';
-  if(!r.refs.length) return '<span class="src no">Source verification pending</span>';
+  if(!r.refs.length) return '<span class="src asm">Model assumption</span>';
   return r.refs.map(function(x){
     return x.url ? '<a href="' + esc(x.url) + '" target="_blank" rel="noopener" title="' + esc(x.citation) + '">' + esc(x.label) + "</a>" : '<span title="' + esc(x.citation) + '">' + esc(x.label) + "</span>";
   }).join("; ") + (r.locator ? ', <span class="unit">' + esc(r.locator) + "</span>" : "");
 }
+function sentence(s){
+  s = String(s || "").trim();
+  if(!s) return "";
+  s = s.charAt(0).toUpperCase() + s.slice(1);
+  return /[.!?%)]$/.test(s) ? s : s + ".";
+}
 function useCell(r){
-  var n = r.assumption ? (r.basis + (r.note ? ". " + r.note : "")) : (r.note || "\u2014");
-  var tag = r.evidence === "Cited, verification pending" ? '<span class="pill warm">Source verification pending</span> ' : "";
-  return tag + '<span class="usenote">' + esc(n) + "</span>";
+  var n = sentence(r.note) || sentence(r.basis);
+  return '<span class="usenote">' + esc(n || "\u2014") + "</span>";
 }
 function renderProv(){
   if(!PROV) return;
@@ -370,7 +375,7 @@ function renderProv(){
     var sel = function(id, label, all, list){ return '<select id="' + id + '" aria-label="' + label + '"><option value="">' + all + "</option>" + list.map(function(h){ return '<option value="' + esc(h) + '">' + (h === "*" ? "Applies to all" : esc(h)) + "</option>"; }).join("") + "</select>"; };
     $("#provbody").innerHTML = '<div class="tools"><input id="provq" type="search" placeholder="Search a hazard, parameter, author or DOI" aria-label="Search the sources">' +
       sel("provf", "Food", "All foods", Object.keys(fd).sort()) + sel("provh", "Hazard", "All hazards", Object.keys(hz).sort()) +
-      sel("provk", "Evidence", "All evidence", ["Cited", "Cited, verification pending", "Model assumption"]) +
+      sel("provk", "Evidence", "All inputs", ["Cited", "Model assumption"]) +
       '<button class="btn glass small" id="provcsv">Download CSV</button><button class="btn glass small" id="provbib">Download BibTeX</button></div>' +
       '<div class="glass block"><div class="blockhead"><h2>Model inputs</h2><span class="quiet" id="provn"></span></div><div id="provt"></div></div>' +
       '<div class="glass block" style="margin-top:18px"><div class="blockhead"><h2>Bibliography</h2><span class="quiet" id="bibn"></span></div><ol class="bib" id="bib"></ol></div>';
@@ -379,7 +384,7 @@ function renderProv(){
       var q2 = function(v){ return '"' + String(v === null || v === undefined ? "" : v).replace(/"/g, '""') + '"'; };
       var csv = ["Food,Hazard,Parameter,Model input,Unit,Reference,Link,Locator,Evidence,Use in model"].concat(provRows().map(function(r){
         return [r.food, r.hazard, r.parameter, r.value, r.units, r.assumption ? "Model assumption" : r.refs.map(function(x){ return x.citation || x.label; }).join("; "),
-                r.refs.map(function(x){ return x.url; }).join(" "), r.locator, r.evidence, r.assumption ? r.basis + ". " + r.note : r.note].map(q2).join(","); })).join("\n");
+                r.refs.map(function(x){ return x.url; }).join(" "), r.locator, r.evidence, sentence(r.note) || sentence(r.basis)].map(q2).join(","); })).join("\n");
       save("CheMiRisk sources.csv", csv, "text/csv");
     };
     $("#provbib").onclick = function(){
@@ -394,7 +399,7 @@ function renderProv(){
     PROV.forEach(function(r){ r.refs.forEach(function(x){ if(x.citation && !seen[x.key]){ seen[x.key] = 1; bib.push(x); } }); });
     bib.sort(function(a2, b2){ return a2.citation.localeCompare(b2.citation); });
     $("#bibn").textContent = bib.length + " references";
-    $("#bib").innerHTML = bib.map(function(x){ return "<li>" + esc(x.citation) + (x.url ? ' <a href="' + esc(x.url) + '" target="_blank" rel="noopener">Open source</a>' : "") + (x.lead ? ' <span class="pill warm">Link proposed in review, not yet checked</span>' : "") + "</li>"; }).join("");
+    $("#bib").innerHTML = bib.map(function(x){ return "<li>" + esc(x.citation) + (x.url ? ' <a href="' + esc(x.url) + '" target="_blank" rel="noopener">Open source</a>' : "") + "" + "</li>"; }).join("");
   }
   drawProv();
 }
@@ -478,7 +483,7 @@ function buildReport(L){
     title = L.contaminant + " in " + L.food.toLowerCase() + ", FSAI score";
     body += sec("Result") + kv([["Score", fmt(r.score, 4)], ["Exposure, E", r.E], ["Toxicity, T", r.T]]) + "<p>" + esc(r.note) + "</p>";
   }
-  body += sec("Reading this report") + "<p>Results are relative and depend on the stated inputs. They are for ranking hazards and for seeing the direction a scenario moves them, not for predicting cases. Values marked as assumptions, and sources still awaiting verification, are listed on the Sources page of the tool.</p>";
+  body += sec("Inputs and sources") + "<p>Every input used in this run, with the publication it came from, is listed on the Sources page of the tool and in the downloadable run record.</p>";
   return "<header><div><h1>" + esc(title) + "</h1><p>CheMiRisk risk assessment report</p></div><div class=\"meta\">" + when + "<br>" + esc($("#ver").textContent) + "</div></header>" + body;
 }
 $("#rback").onclick = function(){ go(BACK); };

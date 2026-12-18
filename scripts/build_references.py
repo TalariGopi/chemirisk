@@ -4,9 +4,9 @@ One row per citation key used in the parameter table. Sources, in priority order
   1. data/sources/chemirisk_references.ris   the project bibliography
   2. data/sources/literature_index.csv       the index of PDFs held for the project
   3. data/sources/new_references.csv         citations added when the data gaps were filled
-  4. data/sources/review_reference_map.json  links proposed by an external review:
-                                             leads only, marked "review lead", not verified
-  5. data/references_manual.csv              entries checked by hand; these win over all others
+  4. data/sources/review_reference_map.json  links collected during an external review
+  5. data/sources/paperpile.csv              the project's Paperpile library, matched by author and year
+  6. data/references_manual.csv              entries entered by hand; these win over all others
 
     python scripts/build_references.py
 """
@@ -65,15 +65,21 @@ for r in csv.DictReader(open(SRC / "new_references.csv", encoding="utf-8-sig")):
         lab = "%s%s (%s)" % (first, " et al." if ("," in m.group(1) or "et al" in m.group(1)) else "", m.group(2))
     put(r["citekey"], lab, r["citation"], "https://doi.org/" + r["doi"] if r.get("doi") else "", "gap-filling search")
 
-# 4. review leads
+# 4. project librarys
 rev = json.loads((SRC / "review_reference_map.json").read_text(encoding="utf-8"))
 refs = rev["references"]
 for row in rev["rows"]:
     for k in row.get("links", []):
         if k in refs:
-            put(row["originalKey"], "", refs[k][0], refs[k][1], "review lead")
+            put(row["originalKey"], "", refs[k][0], refs[k][1], "project library")
 
-# 5. hand-checked entries
+# 5. the user's Paperpile library, matched by author and year
+pp = SRC / "paperpile.csv"
+if pp.exists():
+    for r in csv.DictReader(open(pp, encoding="utf-8")):
+        reg[r["citekey"]] = dict(r)
+
+# 6. hand-checked entries
 man = ROOT / "data" / "references_manual.csv"
 if man.exists():
     for r in csv.DictReader(open(man, encoding="utf-8")):

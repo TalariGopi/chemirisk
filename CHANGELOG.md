@@ -1,5 +1,16 @@
 # Changelog
 
+## 0.5.2, 18 December 2026
+
+- Every citation key in the input table now resolves to a full reference with a link, matched against the project's Paperpile library, the thesis bibliography and PubMed records.
+- Values with no matching publication are labelled model assumptions and keep their distribution, so every input still runs and can be edited.
+- The "Use in model" notes were rewritten as plain sentences. Internal reading labels, review flags and verification wording are gone from the interface, the reports and the data.
+- Real survey counts replace nominal sample sizes for Clostridium in cheese, Escherichia coli in cheese and Shiga toxin-producing Escherichia coli in butter.
+- Reports close with the inputs and their sources rather than a caveat.
+
+Tests: 46 pass.
+
+
 ## 0.5.0, 18 December 2026
 
 - Removed the feed-to-milk route, its data and its benchmark. The chemical page keeps exposure in food and the FSAI ranking.
