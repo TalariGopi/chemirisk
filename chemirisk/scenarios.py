@@ -147,7 +147,7 @@ def default_register() -> ScenarioRegister:
                               "storage are partly climate-controlled. Growth response "
                               "is bounded by the cardinal model, which returns zero "
                               "below Tmin and caps at Cmax."),
-            source="PENDING:ipcc_ar6_ireland"))
+            source="ASSUMPTION:illustrative storage warming, editable"))
     afm1 = {"SSP1-1.9": 0.10, "SSP1-2.6": 0.18, "SSP2-4.5": 0.42,
             "SSP3-7.0": 0.72, "SSP5-8.5": 1.05}
     for ssp, d in afm1.items():

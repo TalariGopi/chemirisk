@@ -1,5 +1,52 @@
 # Changelog
 
+## 0.5.0, 18 December 2026
+
+- Removed the feed-to-milk route, its data and its benchmark. The chemical page keeps exposure in food and the FSAI ranking.
+- Climate scenarios are shown on the Overview and under Methods as editable, illustrative settings, labelled as model assumptions.
+- 18 inputs whose reference could not be located are now labelled model assumptions, with the distribution kept and the workbook key recorded in the note.
+- Listeria innocua now runs, using the Listeria monocytogenes occurrence for the same food as a labelled assumption.
+- Consumption and body weight cite the national nutrition survey directly.
+- `PUSH-TO-GITHUB.bat` sends the folder to GitHub; `START-CHEMIRISK.bat` runs the tool locally.
+
+Tests: 46 pass.
+
+
+## 0.4.2, 18 December 2026
+
+- Reference registry: 21 citations recovered from the thesis bibliography and 17 from PubMed records. 21 keys still have no full reference; they are listed in `docs/UNRESOLVED_SOURCES.md`.
+- Four prevalence inputs now use the survey's own counts instead of a nominal 200: B. cereus in cheese (23 of 78), Shiga toxin-producing E. coli in milk (36 of 206) and cheese (60 of 603), Salmonella in milk (22 of 861).
+- Five inputs whose cited paper does not support them are relabelled as model assumptions, distribution kept. Pseudomonas in cream: 10 log10 CFU/g was a misreading of "<10" and is now Uniform(0, 1).
+- Further rows flagged where the cited study is on another food, species or organism.
+- Shelf life: milk Uniform(7, 12), butter Uniform(60, 90), cheese Triangular(22, 30, 60); cream 14 days now cited.
+- Feed-to-milk route uses the current EFSA intake limits for fumonisin B1 (1.0) and T-2/HT-2 (0.02 ug/kg bw/day).
+- Methods: typeset equations, climate scenario table. Sources: BibTeX download. About: software citation with the manuscript authors.
+
+
+## 0.4.1, 18 December 2026
+
+Scientific corrections, each checked against the source named
+- Aflatoxin M1: exposure is multiplied by a relative potency factor of 0.1 before it meets the aflatoxin B1 BMDL10 (EFSA 2020, abstract). Default milk run: median margin of exposure 18,100 becomes about 181,500; share below 10,000 falls from 32.3% to 1.3%. The EU-limit check still uses the measured level.
+- Fumonisins: guidance value filled, 1.0 ug/kg bw/day (EFSA 2018, abstract). It was blank.
+- T-2 and HT-2: 0.02 ug/kg bw/day now attributed to EFSA 2017, not the 2011 opinion.
+- Aflatoxin M1 maximum level now cites Regulation (EU) 2023/915, Annex I, item 1.1.16.
+- Milk shelf life: 12 days (safefood 2008, section 4.2.8) replaces a 10-day assumption.
+- Steele et al. (1997) relabelled Ontario, Canada. Three rows that use a raw-milk or butter study for another food are flagged, values unchanged.
+
+Wording
+- Results no longer say exposure "exceeds the reference point" on the margin-of-exposure route. They state the share of simulated exposures below the criterion, apart from the share of food levels above the legal limit.
+- Methods: percentile and interval explanation corrected; "credible interval" replaced by "uncertainty interval".
+- Overview and About: claims about sampled inputs and data transmission narrowed to what is true.
+
+Interface
+- Provenance page replaced by Sources and references: clickable references, a "Use in model" note, filters, a bibliography and CSV download. Internal reading labels are no longer shown; unverified sources carry a visible "Source verification pending" tag.
+- `data/references.csv` registry, built by `scripts/build_references.py`.
+- Methods: benchmark table against Chhaya, Nag and Cummins (2024) with a 10% tolerance.
+- Compare shows scenario, population, statistic and range. Reports offer a JSON run record.
+
+Tests: 55 pass.
+
+
 ## 0.4.0, 18 December 2026
 
 Model

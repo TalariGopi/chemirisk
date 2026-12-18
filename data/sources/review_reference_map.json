@@ -1,0 +1,3434 @@
+{
+  "version": "0.4.0",
+  "purpose": "Review only. References are [short label, URL]. A link is not verification. Row IDs use the 267-row export.",
+  "references": {
+    "0": [
+      "Safefood, A Review of the Milk Supply Chain, 2008, section 4.2.8",
+      "https://www.safefood.net/admin/getmedia/55d3f2c2-64c9-4f8f-8599-c86e68b9dbf2/safefood_dairy_report_web_version.aspx?ext=.pdf#page=71"
+    ],
+    "1": [
+      "Yew Tree Dairy, UK semi-skimmed milk, pages 1–2",
+      "https://media.supplychain.nhs.uk/media/documents/AEE015/Specification/55531_AEE015.pdf"
+    ],
+    "2": [
+      "Milk-ED sealed-product table",
+      "https://milk-ed.eu/wp-content/uploads/2022/04/Shelf-life-and-storage-of-milk-and-milk-products_EN.pdf"
+    ],
+    "3": [
+      "Compsey Creamery, Ireland, full-fat soft cheese",
+      "https://compsey.ie/products/full-fat-soft-cheese/"
+    ],
+    "4": [
+      "Dansko cheese specifications",
+      "https://www.danskofoods.com/en/dairy-products/irish-cheese/"
+    ],
+    "5": [
+      "Dansko Irish salted sweet cream butter, summer entry",
+      "https://www.danskofoods.com/en/dairy-products/irish-butter/"
+    ],
+    "6": [
+      "FSAI date marking",
+      "https://www.fsai.ie/business-advice/running-a-food-business/food-safety-and-hygiene/shelf-life/shelf-life-best-before-and-use-by-dates"
+    ],
+    "7": [
+      "Yew Tree Dairy UK whipping cream, page 1",
+      "https://media.supplychain.nhs.uk/media/documents/AEE030/Specification/55979_AEE030.pdf"
+    ],
+    "8": [
+      "Irish Cheddar study, abstract",
+      "https://pure.ul.ie/en/publications/effects-of-variation-in-cheese-composition-and-maturation-on-wate/"
+    ],
+    "9": [
+      "Soft surface-ripened cheeses, Table 1",
+      "https://pmc.ncbi.nlm.nih.gov/articles/PMC10132104/"
+    ],
+    "10": [
+      "Gouda study",
+      "https://pmc.ncbi.nlm.nih.gov/articles/PMC6245907/"
+    ],
+    "11": [
+      "Society of Dairy Technology handbook, butter section",
+      "https://sdt-static.s3.amazonaws.com/media/uploads/2018/10/03/Handbook%20of%20Dairy%20Technology%20E3.1.pdf"
+    ],
+    "12": [
+      "Gómez and Fernández-Salguero, 1992, abstract",
+      "https://doi.org/10.1016/0308-8146(92)90015-T"
+    ],
+    "13": [
+      "Chilled Foods, cow milk passage",
+      "https://www.cold.org.gr/library/downloads/Docs/Chilled%20foods%20_A%20comprehensive%20guide.pdf#page=50"
+    ],
+    "14": [
+      "Dunnes Stores double cream, nutrition panel",
+      "https://www.dunnesstoresgrocery.com/product/dunnes-stores-double-cream-500ml-100876616"
+    ],
+    "15": [
+      "Irish NANS II, May 2024, Table 2 and dairy section",
+      "https://irp.cdn-website.com/46a7ad27/files/uploaded/NANS_II_Summary_Report_%28May_2024%29.pdf#page=21"
+    ],
+    "16": [
+      "EFSA CONTAM (2018) · Fumonisins, section 13.2",
+      "https://doi.org/10.2903/j.efsa.2018.5172"
+    ],
+    "17": [
+      "EFSA CONTAM (2017) · T-2 and HT-2 group guidance",
+      "https://doi.org/10.2903/j.efsa.2017.4655"
+    ],
+    "Walstra2006": [
+      "Walstra, Wouters & Geurts (2006) · Dairy Science and Technology, 2nd ed.",
+      "https://doi.org/10.1201/9781420028010"
+    ],
+    "Lyons2013": [
+      "Lyons et al. (2013) · Typical Irish food portions, Table 3",
+      "https://doi.org/10.1017/jns.2013.14"
+    ],
+    "Chhaya": [
+      "Chhaya, Nag & Cummins (2024) · Mycotoxin risk ranking in milk",
+      "https://doi.org/10.1016/j.envres.2023.117979"
+    ],
+    "Kennedy2005": [
+      "Kennedy et al. (2005) · Domestic refrigerators in Ireland",
+      "https://doi.org/10.4315/0362-028X-68.7.1421"
+    ],
+    "Bonanno": [
+      "Bonanno et al. (2024) · Domestic refrigerator temperatures in Europe",
+      "https://doi.org/10.1016/j.fm.2024.104595"
+    ],
+    "Basak2024": [
+      "Basak et al. (2024) · Risk assessment of raw milk soft cheese",
+      "https://doi.org/10.1016/j.mran.2024.100318"
+    ],
+    "Roila2021": [
+      "Roila et al. (2021) · Aflatoxin M1 in central Italian milk, 2014–2020",
+      "https://doi.org/10.3390/foods10071529"
+    ],
+    "EU": [
+      "Commission Regulation (EU) 2023/915 · Annex I, 1.1.16",
+      "https://eur-lex.europa.eu/eli/reg/2023/915/oj/eng"
+    ],
+    "EFSA2005moe": [
+      "EFSA Scientific Committee (2005) · Genotoxic carcinogens",
+      "https://doi.org/10.2903/j.efsa.2005.282"
+    ],
+    "EFSA2011t2ht2": [
+      "EFSA CONTAM (2011) · T-2 and HT-2, earlier opinion",
+      "https://doi.org/10.2903/j.efsa.2011.2481"
+    ],
+    "EFSA2011zearalenone": [
+      "EFSA CONTAM (2011) · Zearalenone in food",
+      "https://doi.org/10.2903/j.efsa.2011.2197"
+    ],
+    "EFSA2017deoxynivalenol": [
+      "EFSA CONTAM (2017) · Deoxynivalenol and related forms",
+      "https://doi.org/10.2903/j.efsa.2017.4718"
+    ],
+    "EFSA2020aflatoxins": [
+      "EFSA CONTAM (2020) · Aflatoxins in food",
+      "https://doi.org/10.2903/j.efsa.2020.6040"
+    ],
+    "EFSA2020ochratoxin": [
+      "EFSA CONTAM (2020) · Ochratoxin A in food",
+      "https://doi.org/10.2903/j.efsa.2020.6113"
+    ],
+    "Rea1992": [
+      "Rea et al. (1992) · Irish raw milk survey",
+      "https://doi.org/10.1111/j.1365-2672.1992.tb04985.x"
+    ],
+    "Lewis2006": [
+      "Lewis et al. (2006) · UK butter survey",
+      "https://doi.org/10.4315/0362-028X-69.7.1518"
+    ],
+    "Steele1997": [
+      "Steele et al. (1997) · Ontario bulk tank milk survey",
+      "https://doi.org/10.4315/0362-028X-60.11.1341"
+    ],
+    "Waak2002": [
+      "Waak et al. (2002) · Raw whole milk in farm and receiving tanks",
+      "https://doi.org/10.1128/AEM.68.7.3366-3370.2002"
+    ],
+    "Meshref2010": [
+      "Meshref (2010) · Egyptian cooking butter",
+      "https://pmc.ncbi.nlm.nih.gov/articles/PMC2956279/"
+    ],
+    "Pradel2000": [
+      "Pradel et al. (2000) · French food and cattle survey",
+      "https://doi.org/10.1128/JCM.38.3.1023-1031.2000"
+    ],
+    "AdameGmez2020": [
+      "Adame-Gómez et al. (2020) · Artisanal Mexican cheese",
+      "https://doi.org/10.1089/fpd.2019.2673"
+    ],
+    "Ranjbar2018": [
+      "Ranjbar et al. (2018) · Raw milk and traditional dairy products",
+      "https://doi.org/10.1186/s13756-018-0345-x"
+    ],
+    "Rahimi2013": [
+      "Rahimi et al. (2013) · Dairy products marketed in Iran",
+      "https://doi.org/10.1590/S1517-83822013000200008"
+    ],
+    "Yibar2017": [
+      "Yibar et al. (2017) · Milk and dairy products",
+      "https://doi.org/10.9775/kvfd.2017.17480"
+    ],
+    "FAOWHO2006": [
+      "FAO/WHO (2006) · Powdered infant formula, meeting report",
+      "https://www.who.int/publications/i/item/9241563311"
+    ],
+    "FDA2022": [
+      "US FDA (2022) · Fish and Fishery Products Hazards and Controls Guidance, Appendix 4",
+      "https://www.fda.gov/files/food/published/SeafoodHazardsGuide-CompleteDocument-June2022.pdf#page=457"
+    ],
+    "Teunis2004": [
+      "Teunis et al. (2004) · E. coli O157:H7 outbreak analysis",
+      "https://doi.org/10.1111/j.0272-4332.2004.00441.x"
+    ],
+    "Teunis2022": [
+      "Teunis (2022) · Nontyphoidal Salmonella assessment",
+      "https://doi.org/10.1016/j.epidem.2022.100653"
+    ],
+    "Pouillot2024": [
+      "Pouillot et al. (2024) · Listeriosis risk by age and sex",
+      "https://doi.org/10.3390/foods13050751"
+    ],
+    "Asao2003": [
+      "Asao et al. (2003) · Low-fat milk outbreak in Japan",
+      "https://doi.org/10.1017/S0950268802007951"
+    ],
+    "MarquezGonzalez2022": [
+      "Márquez-González et al. (2022) · Quesillo made from raw milk",
+      "https://doi.org/10.1155/2022/2507867"
+    ],
+    "Agata2002": [
+      "Agata et al. (2002) · Comparative study of food matrices",
+      "https://doi.org/10.1016/S0168-1605(01)00692-4"
+    ],
+    "NANS": [
+      "IUNA · NANS 2008–2010, survey report index",
+      "https://www.iuna.net/surveyreports"
+    ]
+  },
+  "rows": [
+    {
+      "id": 1,
+      "hazard": "Bacillus cereus",
+      "food": "Butter",
+      "parameter": "prevalence",
+      "label": "Prevalence",
+      "originalKey": "Abraha2017",
+      "status": "Unresolved",
+      "remark": "Several countries share this key. Check sampling location and product against the original survey.",
+      "links": []
+    },
+    {
+      "id": 2,
+      "hazard": "Bacillus cereus",
+      "food": "Butter",
+      "parameter": "c_init",
+      "label": "Initial concentration",
+      "originalKey": "Kumari2014",
+      "status": "Unresolved",
+      "remark": "Recover the full citation and the supporting passage from the project records.",
+      "links": []
+    },
+    {
+      "id": 3,
+      "hazard": "Clostridium",
+      "food": "Butter",
+      "parameter": "prevalence",
+      "label": "Prevalence",
+      "originalKey": "Hempen2004",
+      "status": "Unresolved",
+      "remark": "Several countries share this key. Check sampling location and product against the original survey.",
+      "links": []
+    },
+    {
+      "id": 4,
+      "hazard": "Clostridium",
+      "food": "Butter",
+      "parameter": "c_init",
+      "label": "Initial concentration",
+      "originalKey": "Taylor2013",
+      "status": "Unresolved",
+      "remark": "Recover the full citation and the supporting passage from the project records.",
+      "links": []
+    },
+    {
+      "id": 5,
+      "hazard": "Cronobacter sakazakii",
+      "food": "Butter",
+      "parameter": "prevalence",
+      "label": "Prevalence",
+      "originalKey": "Gaya1998",
+      "status": "Unresolved",
+      "remark": "Recover the full citation and the supporting passage from the project records.",
+      "links": []
+    },
+    {
+      "id": 6,
+      "hazard": "Cronobacter sakazakii",
+      "food": "Butter",
+      "parameter": "c_init",
+      "label": "Initial concentration",
+      "originalKey": "Syromyatnikov2020",
+      "status": "Unresolved",
+      "remark": "Recover the full citation and the supporting passage from the project records.",
+      "links": []
+    },
+    {
+      "id": 7,
+      "hazard": "Escherichia coli",
+      "food": "Butter",
+      "parameter": "prevalence",
+      "label": "Prevalence",
+      "originalKey": "Ranjbar2018",
+      "status": "Check source",
+      "remark": "Confirm the exact table, product and derivation.",
+      "links": [
+        "Ranjbar2018"
+      ]
+    },
+    {
+      "id": 8,
+      "hazard": "Escherichia coli",
+      "food": "Butter",
+      "parameter": "c_init",
+      "label": "Initial concentration",
+      "originalKey": "Meshref2010",
+      "status": "Check source",
+      "remark": "Confirm the exact table, product and derivation.",
+      "links": [
+        "Meshref2010"
+      ]
+    },
+    {
+      "id": 9,
+      "hazard": "Listeria monocytogenes",
+      "food": "Butter",
+      "parameter": "prevalence",
+      "label": "Prevalence",
+      "originalKey": "Lewis2006",
+      "status": "Check source",
+      "remark": "Confirm the exact table, product and derivation.",
+      "links": [
+        "Lewis2006"
+      ]
+    },
+    {
+      "id": 10,
+      "hazard": "Listeria monocytogenes",
+      "food": "Butter",
+      "parameter": "c_init",
+      "label": "Initial concentration",
+      "originalKey": "Lewis2006",
+      "status": "Check source",
+      "remark": "Confirm the exact table, product and derivation.",
+      "links": [
+        "Lewis2006"
+      ]
+    },
+    {
+      "id": 11,
+      "hazard": "Pseudomonas spp.",
+      "food": "Butter",
+      "parameter": "prevalence",
+      "label": "Prevalence",
+      "originalKey": "Arslan2011",
+      "status": "Unresolved",
+      "remark": "Recover the full citation and the supporting passage from the project records.",
+      "links": []
+    },
+    {
+      "id": 12,
+      "hazard": "Pseudomonas spp.",
+      "food": "Butter",
+      "parameter": "c_init",
+      "label": "Initial concentration",
+      "originalKey": "Meshref2010",
+      "status": "Check source",
+      "remark": "Confirm the exact table, product and derivation.",
+      "links": [
+        "Meshref2010"
+      ]
+    },
+    {
+      "id": 13,
+      "hazard": "Salmonella spp.",
+      "food": "Butter",
+      "parameter": "prevalence",
+      "label": "Prevalence",
+      "originalKey": "Rea1992",
+      "status": "Mismatch",
+      "remark": "The study concerns raw milk, not this product.",
+      "links": [
+        "Rea1992"
+      ]
+    },
+    {
+      "id": 14,
+      "hazard": "Salmonella spp.",
+      "food": "Butter",
+      "parameter": "c_init",
+      "label": "Initial concentration",
+      "originalKey": "KilonzoNthenge2009",
+      "status": "Unresolved",
+      "remark": "Recover the full citation and the supporting passage from the project records.",
+      "links": []
+    },
+    {
+      "id": 15,
+      "hazard": "Shiga toxin-producing E. coli",
+      "food": "Butter",
+      "parameter": "prevalence",
+      "label": "Prevalence",
+      "originalKey": "Elafify2022",
+      "status": "Unresolved",
+      "remark": "Recover the full citation and the supporting passage from the project records.",
+      "links": []
+    },
+    {
+      "id": 16,
+      "hazard": "Shiga toxin-producing E. coli",
+      "food": "Butter",
+      "parameter": "c_init",
+      "label": "Initial concentration",
+      "originalKey": "CorreaMartinez2022",
+      "status": "Unresolved",
+      "remark": "Recover the full citation and the supporting passage from the project records.",
+      "links": []
+    },
+    {
+      "id": 17,
+      "hazard": "Staphylococcus",
+      "food": "Butter",
+      "parameter": "prevalence",
+      "label": "Prevalence",
+      "originalKey": "Rahimi2013",
+      "status": "Check source",
+      "remark": "Confirm the exact table, product and derivation.",
+      "links": [
+        "Rahimi2013"
+      ]
+    },
+    {
+      "id": 18,
+      "hazard": "Staphylococcus",
+      "food": "Butter",
+      "parameter": "c_init",
+      "label": "Initial concentration",
+      "originalKey": "Meshref2010",
+      "status": "Check source",
+      "remark": "Confirm the exact table, product and derivation.",
+      "links": [
+        "Meshref2010"
+      ]
+    },
+    {
+      "id": 19,
+      "hazard": "Bacillus cereus",
+      "food": "Cheese",
+      "parameter": "prevalence",
+      "label": "Prevalence",
+      "originalKey": "AdameGmez2020",
+      "status": "Check source",
+      "remark": "Confirm the exact table, product and derivation.",
+      "links": [
+        "AdameGmez2020"
+      ]
+    },
+    {
+      "id": 20,
+      "hazard": "Bacillus cereus",
+      "food": "Cheese",
+      "parameter": "c_init",
+      "label": "Initial concentration",
+      "originalKey": "Yibar2017",
+      "status": "Check source",
+      "remark": "Confirm the exact table, product and derivation.",
+      "links": [
+        "Yibar2017"
+      ]
+    },
+    {
+      "id": 21,
+      "hazard": "Clostridium",
+      "food": "Cheese",
+      "parameter": "prevalence",
+      "label": "Prevalence",
+      "originalKey": "AlAshmawy2015",
+      "status": "Unresolved",
+      "remark": "Recover the full citation and the supporting passage from the project records.",
+      "links": []
+    },
+    {
+      "id": 22,
+      "hazard": "Clostridium",
+      "food": "Cheese",
+      "parameter": "c_init",
+      "label": "Initial concentration",
+      "originalKey": "Lee2016",
+      "status": "Unresolved",
+      "remark": "Recover the full citation and the supporting passage from the project records.",
+      "links": []
+    },
+    {
+      "id": 23,
+      "hazard": "Cronobacter sakazakii",
+      "food": "Cheese",
+      "parameter": "prevalence",
+      "label": "Prevalence",
+      "originalKey": "Aksu2019",
+      "status": "Unresolved",
+      "remark": "Recover the full citation and the supporting passage from the project records.",
+      "links": []
+    },
+    {
+      "id": 24,
+      "hazard": "Cronobacter sakazakii",
+      "food": "Cheese",
+      "parameter": "c_init",
+      "label": "Initial concentration",
+      "originalKey": "ElGamal2013",
+      "status": "Unresolved",
+      "remark": "Recover the full citation and the supporting passage from the project records.",
+      "links": []
+    },
+    {
+      "id": 25,
+      "hazard": "Escherichia coli",
+      "food": "Cheese",
+      "parameter": "prevalence",
+      "label": "Prevalence",
+      "originalKey": "Vrabec2016",
+      "status": "Unresolved",
+      "remark": "Recover the full citation and the supporting passage from the project records.",
+      "links": []
+    },
+    {
+      "id": 26,
+      "hazard": "Escherichia coli",
+      "food": "Cheese",
+      "parameter": "c_init",
+      "label": "Initial concentration",
+      "originalKey": "Tekin2006",
+      "status": "Unresolved",
+      "remark": "Recover the full citation and the supporting passage from the project records.",
+      "links": []
+    },
+    {
+      "id": 27,
+      "hazard": "Listeria monocytogenes",
+      "food": "Cheese",
+      "parameter": "prevalence",
+      "label": "Prevalence",
+      "originalKey": "Beckers1987",
+      "status": "Unresolved",
+      "remark": "Recover the full citation and the supporting passage from the project records.",
+      "links": []
+    },
+    {
+      "id": 28,
+      "hazard": "Listeria monocytogenes",
+      "food": "Cheese",
+      "parameter": "c_init",
+      "label": "Initial concentration",
+      "originalKey": "Pouillot2015",
+      "status": "Unresolved",
+      "remark": "Recover the full citation and the supporting passage from the project records.",
+      "links": []
+    },
+    {
+      "id": 29,
+      "hazard": "Pseudomonas spp.",
+      "food": "Cheese",
+      "parameter": "prevalence",
+      "label": "Prevalence",
+      "originalKey": "ElLeboudy2015",
+      "status": "Unresolved",
+      "remark": "Recover the full citation and the supporting passage from the project records.",
+      "links": []
+    },
+    {
+      "id": 30,
+      "hazard": "Pseudomonas spp.",
+      "food": "Cheese",
+      "parameter": "c_init",
+      "label": "Initial concentration",
+      "originalKey": "Tirloni2014",
+      "status": "Unresolved",
+      "remark": "Recover the full citation and the supporting passage from the project records.",
+      "links": []
+    },
+    {
+      "id": 31,
+      "hazard": "Salmonella spp.",
+      "food": "Cheese",
+      "parameter": "prevalence",
+      "label": "Prevalence",
+      "originalKey": "EFSA2015",
+      "status": "Unresolved",
+      "remark": "Recover the full citation and the supporting passage from the project records.",
+      "links": []
+    },
+    {
+      "id": 32,
+      "hazard": "Salmonella spp.",
+      "food": "Cheese",
+      "parameter": "c_init",
+      "label": "Initial concentration",
+      "originalKey": "Lobacz2021",
+      "status": "Unresolved",
+      "remark": "Recover the full citation and the supporting passage from the project records.",
+      "links": []
+    },
+    {
+      "id": 33,
+      "hazard": "Shiga toxin-producing E. coli",
+      "food": "Cheese",
+      "parameter": "prevalence",
+      "label": "Prevalence",
+      "originalKey": "Pradel2000",
+      "status": "Check source",
+      "remark": "Confirm the exact table, product and derivation.",
+      "links": [
+        "Pradel2000"
+      ]
+    },
+    {
+      "id": 34,
+      "hazard": "Shiga toxin-producing E. coli",
+      "food": "Cheese",
+      "parameter": "c_init",
+      "label": "Initial concentration",
+      "originalKey": "Damico2010",
+      "status": "Unresolved",
+      "remark": "Recover the full citation and the supporting passage from the project records.",
+      "links": []
+    },
+    {
+      "id": 35,
+      "hazard": "Staphylococcus",
+      "food": "Cheese",
+      "parameter": "prevalence",
+      "label": "Prevalence",
+      "originalKey": "de1997",
+      "status": "Unresolved",
+      "remark": "Recover the full citation and the supporting passage from the project records.",
+      "links": []
+    },
+    {
+      "id": 36,
+      "hazard": "Staphylococcus",
+      "food": "Cheese",
+      "parameter": "c_init",
+      "label": "Initial concentration",
+      "originalKey": "Rola2016",
+      "status": "Unresolved",
+      "remark": "Recover the full citation and the supporting passage from the project records.",
+      "links": []
+    },
+    {
+      "id": 37,
+      "hazard": "Bacillus cereus",
+      "food": "Cream",
+      "parameter": "prevalence",
+      "label": "Prevalence",
+      "originalKey": "Abraha2017",
+      "status": "Unresolved",
+      "remark": "Several countries share this key. Check sampling location and product against the original survey.",
+      "links": []
+    },
+    {
+      "id": 38,
+      "hazard": "Bacillus cereus",
+      "food": "Cream",
+      "parameter": "c_init",
+      "label": "Initial concentration",
+      "originalKey": "Kumari2014",
+      "status": "Unresolved",
+      "remark": "Recover the full citation and the supporting passage from the project records.",
+      "links": []
+    },
+    {
+      "id": 39,
+      "hazard": "Clostridium",
+      "food": "Cream",
+      "parameter": "prevalence",
+      "label": "Prevalence",
+      "originalKey": "Hempen2004",
+      "status": "Unresolved",
+      "remark": "Several countries share this key. Check sampling location and product against the original survey.",
+      "links": []
+    },
+    {
+      "id": 40,
+      "hazard": "Clostridium",
+      "food": "Cream",
+      "parameter": "c_init",
+      "label": "Initial concentration",
+      "originalKey": "Waters2015",
+      "status": "Unresolved",
+      "remark": "Recover the full citation and the supporting passage from the project records.",
+      "links": []
+    },
+    {
+      "id": 41,
+      "hazard": "Cronobacter sakazakii",
+      "food": "Cream",
+      "parameter": "prevalence",
+      "label": "Prevalence",
+      "originalKey": "Hempen2004",
+      "status": "Unresolved",
+      "remark": "Several countries share this key. Check sampling location and product against the original survey.",
+      "links": []
+    },
+    {
+      "id": 42,
+      "hazard": "Cronobacter sakazakii",
+      "food": "Cream",
+      "parameter": "c_init",
+      "label": "Initial concentration",
+      "originalKey": "ParraFlores2015",
+      "status": "Unresolved",
+      "remark": "Recover the full citation and the supporting passage from the project records.",
+      "links": []
+    },
+    {
+      "id": 43,
+      "hazard": "Escherichia coli",
+      "food": "Cream",
+      "parameter": "prevalence",
+      "label": "Prevalence",
+      "originalKey": "Ranjbar2018",
+      "status": "Check source",
+      "remark": "Confirm the exact table, product and derivation.",
+      "links": [
+        "Ranjbar2018"
+      ]
+    },
+    {
+      "id": 44,
+      "hazard": "Escherichia coli",
+      "food": "Cream",
+      "parameter": "c_init",
+      "label": "Initial concentration",
+      "originalKey": "Dineen1998",
+      "status": "Unresolved",
+      "remark": "Recover the full citation and the supporting passage from the project records.",
+      "links": []
+    },
+    {
+      "id": 45,
+      "hazard": "Listeria monocytogenes",
+      "food": "Cream",
+      "parameter": "prevalence",
+      "label": "Prevalence",
+      "originalKey": "Rea1992",
+      "status": "Mismatch",
+      "remark": "The study concerns raw milk, not this product.",
+      "links": [
+        "Rea1992"
+      ]
+    },
+    {
+      "id": 46,
+      "hazard": "Listeria monocytogenes",
+      "food": "Cream",
+      "parameter": "c_init",
+      "label": "Initial concentration",
+      "originalKey": "Lewis2006",
+      "status": "Mismatch",
+      "remark": "Butter study assigned to a different food. Confirm the original row.",
+      "links": [
+        "Lewis2006"
+      ]
+    },
+    {
+      "id": 47,
+      "hazard": "Pseudomonas spp.",
+      "food": "Cream",
+      "parameter": "prevalence",
+      "label": "Prevalence",
+      "originalKey": "Paul2020",
+      "status": "Unresolved",
+      "remark": "Recover the full citation and the supporting passage from the project records.",
+      "links": []
+    },
+    {
+      "id": 48,
+      "hazard": "Pseudomonas spp.",
+      "food": "Cream",
+      "parameter": "c_init",
+      "label": "Initial concentration",
+      "originalKey": "Meshref2010",
+      "status": "Mismatch",
+      "remark": "Butter study assigned to a different food. Confirm the original row.",
+      "links": [
+        "Meshref2010"
+      ]
+    },
+    {
+      "id": 49,
+      "hazard": "Salmonella spp.",
+      "food": "Cream",
+      "parameter": "prevalence",
+      "label": "Prevalence",
+      "originalKey": "Singh2018",
+      "status": "Unresolved",
+      "remark": "Recover the full citation and the supporting passage from the project records.",
+      "links": []
+    },
+    {
+      "id": 50,
+      "hazard": "Salmonella spp.",
+      "food": "Cream",
+      "parameter": "c_init",
+      "label": "Initial concentration",
+      "originalKey": "Waters2015",
+      "status": "Unresolved",
+      "remark": "Recover the full citation and the supporting passage from the project records.",
+      "links": []
+    },
+    {
+      "id": 51,
+      "hazard": "Shiga toxin-producing E. coli",
+      "food": "Cream",
+      "parameter": "prevalence",
+      "label": "Prevalence",
+      "originalKey": "Elafify2022",
+      "status": "Unresolved",
+      "remark": "Recover the full citation and the supporting passage from the project records.",
+      "links": []
+    },
+    {
+      "id": 52,
+      "hazard": "Shiga toxin-producing E. coli",
+      "food": "Cream",
+      "parameter": "c_init",
+      "label": "Initial concentration",
+      "originalKey": "Dineen1998",
+      "status": "Unresolved",
+      "remark": "Recover the full citation and the supporting passage from the project records.",
+      "links": []
+    },
+    {
+      "id": 53,
+      "hazard": "Staphylococcus",
+      "food": "Cream",
+      "parameter": "prevalence",
+      "label": "Prevalence",
+      "originalKey": "Rahimi2013",
+      "status": "Check source",
+      "remark": "Confirm the exact table, product and derivation.",
+      "links": [
+        "Rahimi2013"
+      ]
+    },
+    {
+      "id": 54,
+      "hazard": "Staphylococcus",
+      "food": "Cream",
+      "parameter": "c_init",
+      "label": "Initial concentration",
+      "originalKey": "KokaiKun2003+",
+      "status": "Unresolved",
+      "remark": "Recover the full citation and the supporting passage from the project records.",
+      "links": []
+    },
+    {
+      "id": 55,
+      "hazard": "Bacillus cereus",
+      "food": "Milk",
+      "parameter": "prevalence",
+      "label": "Prevalence",
+      "originalKey": "Abraha2017",
+      "status": "Unresolved",
+      "remark": "Several countries share this key. Check sampling location and product against the original survey.",
+      "links": []
+    },
+    {
+      "id": 56,
+      "hazard": "Bacillus cereus",
+      "food": "Milk",
+      "parameter": "c_init",
+      "label": "Initial concentration",
+      "originalKey": "Yibar2017",
+      "status": "Check source",
+      "remark": "Confirm the exact table, product and derivation.",
+      "links": [
+        "Yibar2017"
+      ]
+    },
+    {
+      "id": 57,
+      "hazard": "Clostridium",
+      "food": "Milk",
+      "parameter": "prevalence",
+      "label": "Prevalence",
+      "originalKey": "Hempen2004",
+      "status": "Unresolved",
+      "remark": "Several countries share this key. Check sampling location and product against the original survey.",
+      "links": []
+    },
+    {
+      "id": 58,
+      "hazard": "Clostridium",
+      "food": "Milk",
+      "parameter": "c_init",
+      "label": "Initial concentration",
+      "originalKey": "Bendary2022",
+      "status": "Unresolved",
+      "remark": "Recover the full citation and the supporting passage from the project records.",
+      "links": []
+    },
+    {
+      "id": 59,
+      "hazard": "Cronobacter sakazakii",
+      "food": "Milk",
+      "parameter": "prevalence",
+      "label": "Prevalence",
+      "originalKey": "Heperkan2017",
+      "status": "Unresolved",
+      "remark": "Recover the full citation and the supporting passage from the project records.",
+      "links": []
+    },
+    {
+      "id": 60,
+      "hazard": "Cronobacter sakazakii",
+      "food": "Milk",
+      "parameter": "c_init",
+      "label": "Initial concentration",
+      "originalKey": "Hu2022",
+      "status": "Unresolved",
+      "remark": "Recover the full citation and the supporting passage from the project records.",
+      "links": []
+    },
+    {
+      "id": 61,
+      "hazard": "Escherichia coli",
+      "food": "Milk",
+      "parameter": "prevalence",
+      "label": "Prevalence",
+      "originalKey": "Steele1997",
+      "status": "Mismatch",
+      "remark": "Ontario, Canada conflicts with the US label. Check the study and processing stage.",
+      "links": [
+        "Steele1997"
+      ]
+    },
+    {
+      "id": 62,
+      "hazard": "Escherichia coli",
+      "food": "Milk",
+      "parameter": "c_init",
+      "label": "Initial concentration",
+      "originalKey": "Felfoul2013",
+      "status": "Unresolved",
+      "remark": "Recover the full citation and the supporting passage from the project records.",
+      "links": []
+    },
+    {
+      "id": 63,
+      "hazard": "Listeria monocytogenes",
+      "food": "Milk",
+      "parameter": "prevalence",
+      "label": "Prevalence",
+      "originalKey": "Waak2002",
+      "status": "Check source",
+      "remark": "Confirm the exact table, product and derivation.",
+      "links": [
+        "Waak2002"
+      ]
+    },
+    {
+      "id": 64,
+      "hazard": "Listeria monocytogenes",
+      "food": "Milk",
+      "parameter": "c_init",
+      "label": "Initial concentration",
+      "originalKey": "King2014",
+      "status": "Unresolved",
+      "remark": "Recover the full citation and the supporting passage from the project records.",
+      "links": []
+    },
+    {
+      "id": 65,
+      "hazard": "Pseudomonas spp.",
+      "food": "Milk",
+      "parameter": "prevalence",
+      "label": "Prevalence",
+      "originalKey": "Aziz2022",
+      "status": "Unresolved",
+      "remark": "Recover the full citation and the supporting passage from the project records.",
+      "links": []
+    },
+    {
+      "id": 66,
+      "hazard": "Pseudomonas spp.",
+      "food": "Milk",
+      "parameter": "c_init",
+      "label": "Initial concentration",
+      "originalKey": "de2016",
+      "status": "Unresolved",
+      "remark": "Recover the full citation and the supporting passage from the project records.",
+      "links": []
+    },
+    {
+      "id": 67,
+      "hazard": "Salmonella spp.",
+      "food": "Milk",
+      "parameter": "prevalence",
+      "label": "Prevalence",
+      "originalKey": "Van2004",
+      "status": "Unresolved",
+      "remark": "Recover the full citation and the supporting passage from the project records.",
+      "links": []
+    },
+    {
+      "id": 68,
+      "hazard": "Salmonella spp.",
+      "food": "Milk",
+      "parameter": "c_init",
+      "label": "Initial concentration",
+      "originalKey": "Lobacz2021",
+      "status": "Unresolved",
+      "remark": "Recover the full citation and the supporting passage from the project records.",
+      "links": []
+    },
+    {
+      "id": 69,
+      "hazard": "Shiga toxin-producing E. coli",
+      "food": "Milk",
+      "parameter": "prevalence",
+      "label": "Prevalence",
+      "originalKey": "Mohammadi2013",
+      "status": "Unresolved",
+      "remark": "Recover the full citation and the supporting passage from the project records.",
+      "links": []
+    },
+    {
+      "id": 70,
+      "hazard": "Shiga toxin-producing E. coli",
+      "food": "Milk",
+      "parameter": "c_init",
+      "label": "Initial concentration",
+      "originalKey": "Tasse2022",
+      "status": "Unresolved",
+      "remark": "Recover the full citation and the supporting passage from the project records.",
+      "links": []
+    },
+    {
+      "id": 71,
+      "hazard": "Staphylococcus",
+      "food": "Milk",
+      "parameter": "prevalence",
+      "label": "Prevalence",
+      "originalKey": "Andr2008",
+      "status": "Unresolved",
+      "remark": "Recover the full citation and the supporting passage from the project records.",
+      "links": []
+    },
+    {
+      "id": 72,
+      "hazard": "Staphylococcus",
+      "food": "Milk",
+      "parameter": "c_init",
+      "label": "Initial concentration",
+      "originalKey": "Tasse2022",
+      "status": "Unresolved",
+      "remark": "Recover the full citation and the supporting passage from the project records.",
+      "links": []
+    },
+    {
+      "id": 73,
+      "hazard": "All",
+      "food": "Milk",
+      "parameter": "pH",
+      "label": "Ph",
+      "originalKey": "Walstra2006",
+      "status": "Check source",
+      "remark": "Book identified. Supply chapter, page and matching product definition. Additional link provides a product comparison.",
+      "links": [
+        "Walstra2006",
+        "1"
+      ]
+    },
+    {
+      "id": 74,
+      "hazard": "All",
+      "food": "Milk",
+      "parameter": "a_w",
+      "label": "Water activity",
+      "originalKey": "Walstra2006",
+      "status": "Check source",
+      "remark": "Book identified. Supply chapter, page and matching product definition. Additional link provides a product comparison.",
+      "links": [
+        "Walstra2006",
+        "13"
+      ]
+    },
+    {
+      "id": 75,
+      "hazard": "All",
+      "food": "Milk",
+      "parameter": "shelf_life",
+      "label": "Shelf life",
+      "originalKey": "",
+      "status": "Assumption",
+      "remark": "Irish historical estimate about 12 days. UK comparison 10 or 11 days from production.",
+      "links": [
+        "0",
+        "1",
+        "6"
+      ]
+    },
+    {
+      "id": 76,
+      "hazard": "All",
+      "food": "Milk",
+      "parameter": "c_max",
+      "label": "Maximum concentration",
+      "originalKey": "Basak2024",
+      "status": "Check source",
+      "remark": "The study concerns raw milk soft cheese. Check the original source cited in Tables 5–6 and document any transfer.",
+      "links": [
+        "Basak2024"
+      ]
+    },
+    {
+      "id": 77,
+      "hazard": "All",
+      "food": "Cheese",
+      "parameter": "pH",
+      "label": "Ph",
+      "originalKey": "MartinezRios2020",
+      "status": "Check source",
+      "remark": "Subtype comparisons only. The original Martínez-Ríos reference still needs identification.",
+      "links": [
+        "8",
+        "9",
+        "10"
+      ]
+    },
+    {
+      "id": 78,
+      "hazard": "All",
+      "food": "Cheese",
+      "parameter": "a_w",
+      "label": "Water activity",
+      "originalKey": "MartinezRios2020",
+      "status": "Check source",
+      "remark": "Subtype comparisons only. The original Martínez-Ríos reference still needs identification.",
+      "links": [
+        "8",
+        "9"
+      ]
+    },
+    {
+      "id": 79,
+      "hazard": "All",
+      "food": "Cheese",
+      "parameter": "shelf_life",
+      "label": "Shelf life",
+      "originalKey": "",
+      "status": "Assumption",
+      "remark": "Split by cheese type. Production and delivery dates start different clocks.",
+      "links": [
+        "3",
+        "4",
+        "2",
+        "6"
+      ]
+    },
+    {
+      "id": 80,
+      "hazard": "All",
+      "food": "Cheese",
+      "parameter": "c_max",
+      "label": "Maximum concentration",
+      "originalKey": "MartinezRios2020",
+      "status": "Unresolved",
+      "remark": "Recover the full citation and the supporting passage from the project records.",
+      "links": []
+    },
+    {
+      "id": 81,
+      "hazard": "All",
+      "food": "Cream",
+      "parameter": "pH",
+      "label": "Ph",
+      "originalKey": "Walstra2006",
+      "status": "Check source",
+      "remark": "Book identified. Supply chapter, page and matching product definition. Additional link provides a product comparison.",
+      "links": [
+        "Walstra2006",
+        "7"
+      ]
+    },
+    {
+      "id": 82,
+      "hazard": "All",
+      "food": "Cream",
+      "parameter": "a_w",
+      "label": "Water activity",
+      "originalKey": "Walstra2006",
+      "status": "Check source",
+      "remark": "Book identified. Supply chapter, page and matching product definition.",
+      "links": [
+        "Walstra2006"
+      ]
+    },
+    {
+      "id": 83,
+      "hazard": "All",
+      "food": "Cream",
+      "parameter": "shelf_life",
+      "label": "Shelf life",
+      "originalKey": "",
+      "status": "Assumption",
+      "remark": "14 days for sealed pasteurised sweet whipping cream. Teaching guidance only.",
+      "links": [
+        "2",
+        "6"
+      ]
+    },
+    {
+      "id": 84,
+      "hazard": "All",
+      "food": "Cream",
+      "parameter": "c_max",
+      "label": "Maximum concentration",
+      "originalKey": "",
+      "status": "Assumption",
+      "remark": "No direct evidence supplied. Specialist review required.",
+      "links": []
+    },
+    {
+      "id": 85,
+      "hazard": "All",
+      "food": "Butter",
+      "parameter": "pH",
+      "label": "Ph",
+      "originalKey": "Walstra2006",
+      "status": "Check source",
+      "remark": "Book identified. Supply chapter, page and matching product definition. Additional link provides a product comparison.",
+      "links": [
+        "Walstra2006",
+        "11"
+      ]
+    },
+    {
+      "id": 86,
+      "hazard": "All",
+      "food": "Butter",
+      "parameter": "a_w",
+      "label": "Water activity",
+      "originalKey": "Walstra2006",
+      "status": "Check source",
+      "remark": "Book identified. Supply chapter, page and matching product definition. Additional link provides a product comparison.",
+      "links": [
+        "Walstra2006",
+        "12"
+      ]
+    },
+    {
+      "id": 87,
+      "hazard": "All",
+      "food": "Butter",
+      "parameter": "shelf_life",
+      "label": "Shelf life",
+      "originalKey": "",
+      "status": "Assumption",
+      "remark": "Irish salted butter specification gives 3 months from manufacture at 0–5 °C.",
+      "links": [
+        "5",
+        "6"
+      ]
+    },
+    {
+      "id": 88,
+      "hazard": "All",
+      "food": "Butter",
+      "parameter": "c_max",
+      "label": "Maximum concentration",
+      "originalKey": "",
+      "status": "Assumption",
+      "remark": "No direct evidence supplied. Specialist review required.",
+      "links": []
+    },
+    {
+      "id": 89,
+      "hazard": "Listeria monocytogenes",
+      "food": "All",
+      "parameter": "T_min",
+      "label": "Minimum temperature",
+      "originalKey": "Augustin2005",
+      "status": "Unresolved",
+      "remark": "Recover the full citation and the supporting passage from the project records.",
+      "links": []
+    },
+    {
+      "id": 90,
+      "hazard": "Listeria monocytogenes",
+      "food": "All",
+      "parameter": "b",
+      "label": "Coefficient b",
+      "originalKey": "MejlholmDalgaard2009",
+      "status": "Unresolved",
+      "remark": "Recover the full citation and the supporting passage from the project records.",
+      "links": []
+    },
+    {
+      "id": 91,
+      "hazard": "Listeria monocytogenes",
+      "food": "All",
+      "parameter": "pH_min",
+      "label": "Minimum pH",
+      "originalKey": "Augustin2005",
+      "status": "Unresolved",
+      "remark": "Recover the full citation and the supporting passage from the project records.",
+      "links": []
+    },
+    {
+      "id": 92,
+      "hazard": "Listeria monocytogenes",
+      "food": "All",
+      "parameter": "pH_opt",
+      "label": "Optimum pH",
+      "originalKey": "Augustin2005",
+      "status": "Unresolved",
+      "remark": "Recover the full citation and the supporting passage from the project records.",
+      "links": []
+    },
+    {
+      "id": 93,
+      "hazard": "Listeria monocytogenes",
+      "food": "All",
+      "parameter": "pH_max",
+      "label": "Maximum pH",
+      "originalKey": "Augustin2005",
+      "status": "Unresolved",
+      "remark": "Recover the full citation and the supporting passage from the project records.",
+      "links": []
+    },
+    {
+      "id": 94,
+      "hazard": "Listeria monocytogenes",
+      "food": "All",
+      "parameter": "a_w_min",
+      "label": "Minimum water activity",
+      "originalKey": "Augustin2005",
+      "status": "Unresolved",
+      "remark": "Recover the full citation and the supporting passage from the project records.",
+      "links": []
+    },
+    {
+      "id": 95,
+      "hazard": "Salmonella spp.",
+      "food": "All",
+      "parameter": "T_min",
+      "label": "Minimum temperature",
+      "originalKey": "Basak2024",
+      "status": "Check source",
+      "remark": "The study concerns raw milk soft cheese. Check the original source cited in Tables 5–6 and document any transfer.",
+      "links": [
+        "Basak2024"
+      ]
+    },
+    {
+      "id": 96,
+      "hazard": "Salmonella spp.",
+      "food": "All",
+      "parameter": "b",
+      "label": "Coefficient b",
+      "originalKey": "Basak2024",
+      "status": "Check source",
+      "remark": "The study concerns raw milk soft cheese. Check the original source cited in Tables 5–6 and document any transfer.",
+      "links": [
+        "Basak2024"
+      ]
+    },
+    {
+      "id": 97,
+      "hazard": "Salmonella spp.",
+      "food": "All",
+      "parameter": "pH_min",
+      "label": "Minimum pH",
+      "originalKey": "Basak2024",
+      "status": "Check source",
+      "remark": "The study concerns raw milk soft cheese. Check the original source cited in Tables 5–6 and document any transfer.",
+      "links": [
+        "Basak2024"
+      ]
+    },
+    {
+      "id": 98,
+      "hazard": "Salmonella spp.",
+      "food": "All",
+      "parameter": "pH_opt",
+      "label": "Optimum pH",
+      "originalKey": "Basak2024",
+      "status": "Check source",
+      "remark": "The study concerns raw milk soft cheese. Check the original source cited in Tables 5–6 and document any transfer.",
+      "links": [
+        "Basak2024"
+      ]
+    },
+    {
+      "id": 99,
+      "hazard": "Salmonella spp.",
+      "food": "All",
+      "parameter": "pH_max",
+      "label": "Maximum pH",
+      "originalKey": "Basak2024",
+      "status": "Check source",
+      "remark": "The study concerns raw milk soft cheese. Check the original source cited in Tables 5–6 and document any transfer.",
+      "links": [
+        "Basak2024"
+      ]
+    },
+    {
+      "id": 100,
+      "hazard": "Salmonella spp.",
+      "food": "All",
+      "parameter": "a_w_min",
+      "label": "Minimum water activity",
+      "originalKey": "Basak2024",
+      "status": "Check source",
+      "remark": "The study concerns raw milk soft cheese. Check the original source cited in Tables 5–6 and document any transfer.",
+      "links": [
+        "Basak2024"
+      ]
+    },
+    {
+      "id": 101,
+      "hazard": "Escherichia coli",
+      "food": "All",
+      "parameter": "T_min",
+      "label": "Minimum temperature",
+      "originalKey": "Basak2024",
+      "status": "Check source",
+      "remark": "The study concerns raw milk soft cheese. Check the original source cited in Tables 5–6 and document any transfer.",
+      "links": [
+        "Basak2024"
+      ]
+    },
+    {
+      "id": 102,
+      "hazard": "Escherichia coli",
+      "food": "All",
+      "parameter": "b",
+      "label": "Coefficient b",
+      "originalKey": "Basak2024",
+      "status": "Check source",
+      "remark": "The study concerns raw milk soft cheese. Check the original source cited in Tables 5–6 and document any transfer.",
+      "links": [
+        "Basak2024"
+      ]
+    },
+    {
+      "id": 103,
+      "hazard": "Escherichia coli",
+      "food": "All",
+      "parameter": "pH_min",
+      "label": "Minimum pH",
+      "originalKey": "Basak2024",
+      "status": "Check source",
+      "remark": "The study concerns raw milk soft cheese. Check the original source cited in Tables 5–6 and document any transfer.",
+      "links": [
+        "Basak2024"
+      ]
+    },
+    {
+      "id": 104,
+      "hazard": "Escherichia coli",
+      "food": "All",
+      "parameter": "pH_opt",
+      "label": "Optimum pH",
+      "originalKey": "Basak2024",
+      "status": "Check source",
+      "remark": "The study concerns raw milk soft cheese. Check the original source cited in Tables 5–6 and document any transfer.",
+      "links": [
+        "Basak2024"
+      ]
+    },
+    {
+      "id": 105,
+      "hazard": "Escherichia coli",
+      "food": "All",
+      "parameter": "pH_max",
+      "label": "Maximum pH",
+      "originalKey": "FDA2022",
+      "status": "Check source",
+      "remark": "Different food category. Explain applicability to dairy before use.",
+      "links": [
+        "FDA2022"
+      ]
+    },
+    {
+      "id": 106,
+      "hazard": "Escherichia coli",
+      "food": "All",
+      "parameter": "a_w_min",
+      "label": "Minimum water activity",
+      "originalKey": "Basak2024",
+      "status": "Check source",
+      "remark": "The study concerns raw milk soft cheese. Check the original source cited in Tables 5–6 and document any transfer.",
+      "links": [
+        "Basak2024"
+      ]
+    },
+    {
+      "id": 107,
+      "hazard": "Shiga toxin-producing E. coli",
+      "food": "All",
+      "parameter": "T_min",
+      "label": "Minimum temperature",
+      "originalKey": "Basak2024",
+      "status": "Check source",
+      "remark": "The study concerns raw milk soft cheese. Check the original source cited in Tables 5–6 and document any transfer.",
+      "links": [
+        "Basak2024"
+      ]
+    },
+    {
+      "id": 108,
+      "hazard": "Shiga toxin-producing E. coli",
+      "food": "All",
+      "parameter": "b",
+      "label": "Coefficient b",
+      "originalKey": "Basak2024",
+      "status": "Check source",
+      "remark": "The study concerns raw milk soft cheese. Check the original source cited in Tables 5–6 and document any transfer.",
+      "links": [
+        "Basak2024"
+      ]
+    },
+    {
+      "id": 109,
+      "hazard": "Shiga toxin-producing E. coli",
+      "food": "All",
+      "parameter": "pH_min",
+      "label": "Minimum pH",
+      "originalKey": "Basak2024",
+      "status": "Check source",
+      "remark": "The study concerns raw milk soft cheese. Check the original source cited in Tables 5–6 and document any transfer.",
+      "links": [
+        "Basak2024"
+      ]
+    },
+    {
+      "id": 110,
+      "hazard": "Shiga toxin-producing E. coli",
+      "food": "All",
+      "parameter": "pH_opt",
+      "label": "Optimum pH",
+      "originalKey": "Basak2024",
+      "status": "Check source",
+      "remark": "The study concerns raw milk soft cheese. Check the original source cited in Tables 5–6 and document any transfer.",
+      "links": [
+        "Basak2024"
+      ]
+    },
+    {
+      "id": 111,
+      "hazard": "Shiga toxin-producing E. coli",
+      "food": "All",
+      "parameter": "pH_max",
+      "label": "Maximum pH",
+      "originalKey": "FDA2022",
+      "status": "Check source",
+      "remark": "Different food category. Explain applicability to dairy before use.",
+      "links": [
+        "FDA2022"
+      ]
+    },
+    {
+      "id": 112,
+      "hazard": "Shiga toxin-producing E. coli",
+      "food": "All",
+      "parameter": "a_w_min",
+      "label": "Minimum water activity",
+      "originalKey": "Basak2024",
+      "status": "Check source",
+      "remark": "The study concerns raw milk soft cheese. Check the original source cited in Tables 5–6 and document any transfer.",
+      "links": [
+        "Basak2024"
+      ]
+    },
+    {
+      "id": 113,
+      "hazard": "Staphylococcus",
+      "food": "All",
+      "parameter": "T_min",
+      "label": "Minimum temperature",
+      "originalKey": "Medvedova2019",
+      "status": "Unresolved",
+      "remark": "Recover the full citation and the supporting passage from the project records.",
+      "links": []
+    },
+    {
+      "id": 114,
+      "hazard": "Staphylococcus",
+      "food": "All",
+      "parameter": "b",
+      "label": "Coefficient b",
+      "originalKey": "Medvedova2019",
+      "status": "Unresolved",
+      "remark": "Recover the full citation and the supporting passage from the project records.",
+      "links": []
+    },
+    {
+      "id": 115,
+      "hazard": "Staphylococcus",
+      "food": "All",
+      "parameter": "pH_min",
+      "label": "Minimum pH",
+      "originalKey": "Lanciotti2001",
+      "status": "Unresolved",
+      "remark": "Recover the full citation and the supporting passage from the project records.",
+      "links": []
+    },
+    {
+      "id": 116,
+      "hazard": "Staphylococcus",
+      "food": "All",
+      "parameter": "pH_opt",
+      "label": "Optimum pH",
+      "originalKey": "",
+      "status": "Assumption",
+      "remark": "No direct evidence supplied. Specialist review required.",
+      "links": []
+    },
+    {
+      "id": 117,
+      "hazard": "Staphylococcus",
+      "food": "All",
+      "parameter": "pH_max",
+      "label": "Maximum pH",
+      "originalKey": "FDA2022",
+      "status": "Check source",
+      "remark": "Different food category. Explain applicability to dairy before use.",
+      "links": [
+        "FDA2022"
+      ]
+    },
+    {
+      "id": 118,
+      "hazard": "Staphylococcus",
+      "food": "All",
+      "parameter": "a_w_min",
+      "label": "Minimum water activity",
+      "originalKey": "Medvedova2019",
+      "status": "Unresolved",
+      "remark": "Recover the full citation and the supporting passage from the project records.",
+      "links": []
+    },
+    {
+      "id": 119,
+      "hazard": "Bacillus cereus",
+      "food": "All",
+      "parameter": "T_min",
+      "label": "Minimum temperature",
+      "originalKey": "Tang2024",
+      "status": "Unresolved",
+      "remark": "Recover the full citation and the supporting passage from the project records.",
+      "links": []
+    },
+    {
+      "id": 120,
+      "hazard": "Bacillus cereus",
+      "food": "All",
+      "parameter": "b",
+      "label": "Coefficient b",
+      "originalKey": "Tang2024",
+      "status": "Unresolved",
+      "remark": "Recover the full citation and the supporting passage from the project records.",
+      "links": []
+    },
+    {
+      "id": 121,
+      "hazard": "Bacillus cereus",
+      "food": "All",
+      "parameter": "pH_min",
+      "label": "Minimum pH",
+      "originalKey": "Tang2024",
+      "status": "Unresolved",
+      "remark": "Recover the full citation and the supporting passage from the project records.",
+      "links": []
+    },
+    {
+      "id": 122,
+      "hazard": "Bacillus cereus",
+      "food": "All",
+      "parameter": "pH_opt",
+      "label": "Optimum pH",
+      "originalKey": "Tang2024",
+      "status": "Unresolved",
+      "remark": "Recover the full citation and the supporting passage from the project records.",
+      "links": []
+    },
+    {
+      "id": 123,
+      "hazard": "Bacillus cereus",
+      "food": "All",
+      "parameter": "pH_max",
+      "label": "Maximum pH",
+      "originalKey": "Tang2024",
+      "status": "Unresolved",
+      "remark": "Recover the full citation and the supporting passage from the project records.",
+      "links": []
+    },
+    {
+      "id": 124,
+      "hazard": "Bacillus cereus",
+      "food": "All",
+      "parameter": "a_w_min",
+      "label": "Minimum water activity",
+      "originalKey": "Tang2024",
+      "status": "Unresolved",
+      "remark": "Recover the full citation and the supporting passage from the project records.",
+      "links": []
+    },
+    {
+      "id": 125,
+      "hazard": "Clostridium",
+      "food": "All",
+      "parameter": "T_min",
+      "label": "Minimum temperature",
+      "originalKey": "Huang2003",
+      "status": "Unresolved",
+      "remark": "Recover the full citation and the supporting passage from the project records.",
+      "links": []
+    },
+    {
+      "id": 126,
+      "hazard": "Clostridium",
+      "food": "All",
+      "parameter": "b",
+      "label": "Coefficient b",
+      "originalKey": "Huang2003",
+      "status": "Unresolved",
+      "remark": "Recover the full citation and the supporting passage from the project records.",
+      "links": []
+    },
+    {
+      "id": 127,
+      "hazard": "Clostridium",
+      "food": "All",
+      "parameter": "pH_min",
+      "label": "Minimum pH",
+      "originalKey": "FDA2022",
+      "status": "Check source",
+      "remark": "Different food category. Explain applicability to dairy before use.",
+      "links": [
+        "FDA2022"
+      ]
+    },
+    {
+      "id": 128,
+      "hazard": "Clostridium",
+      "food": "All",
+      "parameter": "pH_opt",
+      "label": "Optimum pH",
+      "originalKey": "",
+      "status": "Assumption",
+      "remark": "No direct evidence supplied. Specialist review required.",
+      "links": []
+    },
+    {
+      "id": 129,
+      "hazard": "Clostridium",
+      "food": "All",
+      "parameter": "pH_max",
+      "label": "Maximum pH",
+      "originalKey": "FDA2022",
+      "status": "Check source",
+      "remark": "Different food category. Explain applicability to dairy before use.",
+      "links": [
+        "FDA2022"
+      ]
+    },
+    {
+      "id": 130,
+      "hazard": "Clostridium",
+      "food": "All",
+      "parameter": "a_w_min",
+      "label": "Minimum water activity",
+      "originalKey": "FDA2022",
+      "status": "Check source",
+      "remark": "Different food category. Explain applicability to dairy before use.",
+      "links": [
+        "FDA2022"
+      ]
+    },
+    {
+      "id": 131,
+      "hazard": "Cronobacter sakazakii",
+      "food": "All",
+      "parameter": "T_min",
+      "label": "Minimum temperature",
+      "originalKey": "Fang2012",
+      "status": "Unresolved",
+      "remark": "Recover the full citation and the supporting passage from the project records.",
+      "links": []
+    },
+    {
+      "id": 132,
+      "hazard": "Cronobacter sakazakii",
+      "food": "All",
+      "parameter": "b",
+      "label": "Coefficient b",
+      "originalKey": "Fang2012",
+      "status": "Unresolved",
+      "remark": "Recover the full citation and the supporting passage from the project records.",
+      "links": []
+    },
+    {
+      "id": 133,
+      "hazard": "Cronobacter sakazakii",
+      "food": "All",
+      "parameter": "pH_min",
+      "label": "Minimum pH",
+      "originalKey": "Dancer2009",
+      "status": "Unresolved",
+      "remark": "Recover the full citation and the supporting passage from the project records.",
+      "links": []
+    },
+    {
+      "id": 134,
+      "hazard": "Cronobacter sakazakii",
+      "food": "All",
+      "parameter": "pH_opt",
+      "label": "Optimum pH",
+      "originalKey": "",
+      "status": "Assumption",
+      "remark": "No direct evidence supplied. Specialist review required.",
+      "links": []
+    },
+    {
+      "id": 135,
+      "hazard": "Cronobacter sakazakii",
+      "food": "All",
+      "parameter": "pH_max",
+      "label": "Maximum pH",
+      "originalKey": "Breeuwer2003",
+      "status": "Unresolved",
+      "remark": "Recover the full citation and the supporting passage from the project records.",
+      "links": []
+    },
+    {
+      "id": 136,
+      "hazard": "Cronobacter sakazakii",
+      "food": "All",
+      "parameter": "a_w_min",
+      "label": "Minimum water activity",
+      "originalKey": "Dancer2009",
+      "status": "Unresolved",
+      "remark": "Recover the full citation and the supporting passage from the project records.",
+      "links": []
+    },
+    {
+      "id": 137,
+      "hazard": "Pseudomonas spp.",
+      "food": "All",
+      "parameter": "T_min",
+      "label": "Minimum temperature",
+      "originalKey": "Neumeyer1995",
+      "status": "Unresolved",
+      "remark": "Recover the full citation and the supporting passage from the project records.",
+      "links": []
+    },
+    {
+      "id": 138,
+      "hazard": "Pseudomonas spp.",
+      "food": "All",
+      "parameter": "b",
+      "label": "Coefficient b",
+      "originalKey": "MartinezRios2016",
+      "status": "Unresolved",
+      "remark": "Recover the full citation and the supporting passage from the project records.",
+      "links": []
+    },
+    {
+      "id": 139,
+      "hazard": "Pseudomonas spp.",
+      "food": "All",
+      "parameter": "pH_min",
+      "label": "Minimum pH",
+      "originalKey": "",
+      "status": "Assumption",
+      "remark": "No direct evidence supplied. Specialist review required.",
+      "links": []
+    },
+    {
+      "id": 140,
+      "hazard": "Pseudomonas spp.",
+      "food": "All",
+      "parameter": "pH_opt",
+      "label": "Optimum pH",
+      "originalKey": "",
+      "status": "Assumption",
+      "remark": "No direct evidence supplied. Specialist review required.",
+      "links": []
+    },
+    {
+      "id": 141,
+      "hazard": "Pseudomonas spp.",
+      "food": "All",
+      "parameter": "pH_max",
+      "label": "Maximum pH",
+      "originalKey": "",
+      "status": "Assumption",
+      "remark": "No direct evidence supplied. Specialist review required.",
+      "links": []
+    },
+    {
+      "id": 142,
+      "hazard": "Pseudomonas spp.",
+      "food": "All",
+      "parameter": "a_w_min",
+      "label": "Minimum water activity",
+      "originalKey": "",
+      "status": "Assumption",
+      "remark": "No direct evidence supplied. Specialist review required.",
+      "links": []
+    },
+    {
+      "id": 143,
+      "hazard": "All",
+      "food": "All",
+      "parameter": "T_retail",
+      "label": "Retail temperature",
+      "originalKey": "QMRR2023",
+      "status": "Unresolved",
+      "remark": "The project abbreviation does not uniquely identify a publication. Recover the title and authors.",
+      "links": []
+    },
+    {
+      "id": 144,
+      "hazard": "All",
+      "food": "All",
+      "parameter": "t_retail_fraction",
+      "label": "Retail share of shelf life",
+      "originalKey": "QMRR2023",
+      "status": "Unresolved",
+      "remark": "The project abbreviation does not uniquely identify a publication. Recover the title and authors.",
+      "links": []
+    },
+    {
+      "id": 145,
+      "hazard": "All",
+      "food": "All",
+      "parameter": "T_domestic",
+      "label": "Domestic refrigeration temperature",
+      "originalKey": "Kennedy2005",
+      "status": "Check source",
+      "remark": "Irish observations cited through Bonanno et al., Table 3. Check how the model selected its distribution.",
+      "links": [
+        "Kennedy2005",
+        "Bonanno"
+      ]
+    },
+    {
+      "id": 146,
+      "hazard": "All",
+      "food": "All",
+      "parameter": "t_domestic_fraction",
+      "label": "Domestic share of shelf life",
+      "originalKey": "QMRR2023",
+      "status": "Unresolved",
+      "remark": "The project abbreviation does not uniquely identify a publication. Recover the title and authors.",
+      "links": []
+    },
+    {
+      "id": 147,
+      "hazard": "All",
+      "food": "All",
+      "parameter": "abuse_flag",
+      "label": "Temperature excursion indicator",
+      "originalKey": "QMRR2023",
+      "status": "Unresolved",
+      "remark": "The project abbreviation does not uniquely identify a publication. Recover the title and authors.",
+      "links": []
+    },
+    {
+      "id": 148,
+      "hazard": "All",
+      "food": "All",
+      "parameter": "T_abuse",
+      "label": "Temperature excursion",
+      "originalKey": "QMRR2023",
+      "status": "Unresolved",
+      "remark": "The project abbreviation does not uniquely identify a publication. Recover the title and authors.",
+      "links": []
+    },
+    {
+      "id": 149,
+      "hazard": "All",
+      "food": "All",
+      "parameter": "t_abuse",
+      "label": "Duration of excursion",
+      "originalKey": "QMRR2023",
+      "status": "Unresolved",
+      "remark": "The project abbreviation does not uniquely identify a publication. Recover the title and authors.",
+      "links": []
+    },
+    {
+      "id": 150,
+      "hazard": "All",
+      "food": "All",
+      "parameter": "cook_temp",
+      "label": "Cook temp",
+      "originalKey": "QMRR2023",
+      "status": "Unresolved",
+      "remark": "The project abbreviation does not uniquely identify a publication. Recover the title and authors.",
+      "links": []
+    },
+    {
+      "id": 151,
+      "hazard": "All",
+      "food": "All",
+      "parameter": "cook_minutes",
+      "label": "Cook minutes",
+      "originalKey": "QMRR2023",
+      "status": "Unresolved",
+      "remark": "The project abbreviation does not uniquely identify a publication. Recover the title and authors.",
+      "links": []
+    },
+    {
+      "id": 152,
+      "hazard": "Salmonella spp.",
+      "food": "All",
+      "parameter": "r",
+      "label": "Coefficient r",
+      "originalKey": "Teunis2022",
+      "status": "Check source",
+      "remark": "Candidate paper. Match the endpoint and table against the project bibliography.",
+      "links": [
+        "Teunis2022"
+      ]
+    },
+    {
+      "id": 153,
+      "hazard": "Salmonella spp.",
+      "food": "All",
+      "parameter": "endpoint_class",
+      "label": "Endpoint class",
+      "originalKey": "Teunis2022",
+      "status": "Check source",
+      "remark": "Candidate paper. Match the endpoint and table against the project bibliography.",
+      "links": [
+        "Teunis2022"
+      ]
+    },
+    {
+      "id": 154,
+      "hazard": "Salmonella spp.",
+      "food": "All",
+      "parameter": "model",
+      "label": "Model",
+      "originalKey": "Teunis2022",
+      "status": "Check source",
+      "remark": "Candidate paper. Match the endpoint and table against the project bibliography.",
+      "links": [
+        "Teunis2022"
+      ]
+    },
+    {
+      "id": 155,
+      "hazard": "Listeria monocytogenes",
+      "food": "All",
+      "parameter": "r",
+      "label": "Coefficient r",
+      "originalKey": "Pouillot2024",
+      "status": "Check source",
+      "remark": "Candidate paper. Match the endpoint and table against the project bibliography.",
+      "links": [
+        "Pouillot2024"
+      ]
+    },
+    {
+      "id": 156,
+      "hazard": "Listeria monocytogenes",
+      "food": "All",
+      "parameter": "endpoint_class",
+      "label": "Endpoint class",
+      "originalKey": "Pouillot2024",
+      "status": "Check source",
+      "remark": "Candidate paper. Match the endpoint and table against the project bibliography.",
+      "links": [
+        "Pouillot2024"
+      ]
+    },
+    {
+      "id": 157,
+      "hazard": "Listeria monocytogenes",
+      "food": "All",
+      "parameter": "model",
+      "label": "Model",
+      "originalKey": "Pouillot2024",
+      "status": "Check source",
+      "remark": "Candidate paper. Match the endpoint and table against the project bibliography.",
+      "links": [
+        "Pouillot2024"
+      ]
+    },
+    {
+      "id": 158,
+      "hazard": "Escherichia coli",
+      "food": "All",
+      "parameter": "alpha",
+      "label": "Coefficient α",
+      "originalKey": "Teunis2004",
+      "status": "Check source",
+      "remark": "The publication concerns O157:H7. Justify any broader application.",
+      "links": [
+        "Teunis2004"
+      ]
+    },
+    {
+      "id": 159,
+      "hazard": "Escherichia coli",
+      "food": "All",
+      "parameter": "endpoint_class",
+      "label": "Endpoint class",
+      "originalKey": "Teunis2004",
+      "status": "Check source",
+      "remark": "The publication concerns O157:H7. Justify any broader application.",
+      "links": [
+        "Teunis2004"
+      ]
+    },
+    {
+      "id": 160,
+      "hazard": "Escherichia coli",
+      "food": "All",
+      "parameter": "model",
+      "label": "Model",
+      "originalKey": "Teunis2004",
+      "status": "Check source",
+      "remark": "The publication concerns O157:H7. Justify any broader application.",
+      "links": [
+        "Teunis2004"
+      ]
+    },
+    {
+      "id": 161,
+      "hazard": "Escherichia coli",
+      "food": "All",
+      "parameter": "n50",
+      "label": "N₅₀",
+      "originalKey": "Teunis2004",
+      "status": "Check source",
+      "remark": "The publication concerns O157:H7. Justify any broader application.",
+      "links": [
+        "Teunis2004"
+      ]
+    },
+    {
+      "id": 162,
+      "hazard": "Escherichia coli",
+      "food": "All",
+      "parameter": "endpoint_class",
+      "label": "Endpoint class",
+      "originalKey": "Teunis2004",
+      "status": "Check source",
+      "remark": "The publication concerns O157:H7. Justify any broader application.",
+      "links": [
+        "Teunis2004"
+      ]
+    },
+    {
+      "id": 163,
+      "hazard": "Escherichia coli",
+      "food": "All",
+      "parameter": "model",
+      "label": "Model",
+      "originalKey": "Teunis2004",
+      "status": "Check source",
+      "remark": "The publication concerns O157:H7. Justify any broader application.",
+      "links": [
+        "Teunis2004"
+      ]
+    },
+    {
+      "id": 164,
+      "hazard": "Shiga toxin-producing E. coli",
+      "food": "All",
+      "parameter": "alpha",
+      "label": "Coefficient α",
+      "originalKey": "Teunis2004",
+      "status": "Check source",
+      "remark": "Candidate paper. Match the endpoint and table against the project bibliography.",
+      "links": [
+        "Teunis2004"
+      ]
+    },
+    {
+      "id": 165,
+      "hazard": "Shiga toxin-producing E. coli",
+      "food": "All",
+      "parameter": "endpoint_class",
+      "label": "Endpoint class",
+      "originalKey": "Teunis2004",
+      "status": "Check source",
+      "remark": "Candidate paper. Match the endpoint and table against the project bibliography.",
+      "links": [
+        "Teunis2004"
+      ]
+    },
+    {
+      "id": 166,
+      "hazard": "Shiga toxin-producing E. coli",
+      "food": "All",
+      "parameter": "model",
+      "label": "Model",
+      "originalKey": "Teunis2004",
+      "status": "Check source",
+      "remark": "Candidate paper. Match the endpoint and table against the project bibliography.",
+      "links": [
+        "Teunis2004"
+      ]
+    },
+    {
+      "id": 167,
+      "hazard": "Shiga toxin-producing E. coli",
+      "food": "All",
+      "parameter": "n50",
+      "label": "N₅₀",
+      "originalKey": "Teunis2004",
+      "status": "Check source",
+      "remark": "Candidate paper. Match the endpoint and table against the project bibliography.",
+      "links": [
+        "Teunis2004"
+      ]
+    },
+    {
+      "id": 168,
+      "hazard": "Shiga toxin-producing E. coli",
+      "food": "All",
+      "parameter": "endpoint_class",
+      "label": "Endpoint class",
+      "originalKey": "Teunis2004",
+      "status": "Check source",
+      "remark": "Candidate paper. Match the endpoint and table against the project bibliography.",
+      "links": [
+        "Teunis2004"
+      ]
+    },
+    {
+      "id": 169,
+      "hazard": "Shiga toxin-producing E. coli",
+      "food": "All",
+      "parameter": "model",
+      "label": "Model",
+      "originalKey": "Teunis2004",
+      "status": "Check source",
+      "remark": "Candidate paper. Match the endpoint and table against the project bibliography.",
+      "links": [
+        "Teunis2004"
+      ]
+    },
+    {
+      "id": 170,
+      "hazard": "Cronobacter sakazakii",
+      "food": "All",
+      "parameter": "r",
+      "label": "Coefficient r",
+      "originalKey": "FAOWHO2006",
+      "status": "Check source",
+      "remark": "Different food category. Explain applicability to dairy before use.",
+      "links": [
+        "FAOWHO2006"
+      ]
+    },
+    {
+      "id": 171,
+      "hazard": "Cronobacter sakazakii",
+      "food": "All",
+      "parameter": "endpoint_class",
+      "label": "Endpoint class",
+      "originalKey": "FAOWHO2006",
+      "status": "Check source",
+      "remark": "Different food category. Explain applicability to dairy before use.",
+      "links": [
+        "FAOWHO2006"
+      ]
+    },
+    {
+      "id": 172,
+      "hazard": "Cronobacter sakazakii",
+      "food": "All",
+      "parameter": "model",
+      "label": "Model",
+      "originalKey": "FAOWHO2006",
+      "status": "Check source",
+      "remark": "Different food category. Explain applicability to dairy before use.",
+      "links": [
+        "FAOWHO2006"
+      ]
+    },
+    {
+      "id": 173,
+      "hazard": "Clostridium",
+      "food": "All",
+      "parameter": "r",
+      "label": "Coefficient r",
+      "originalKey": "QMRR2023",
+      "status": "Unresolved",
+      "remark": "The project abbreviation does not uniquely identify a publication. Recover the title and authors.",
+      "links": []
+    },
+    {
+      "id": 174,
+      "hazard": "Clostridium",
+      "food": "All",
+      "parameter": "endpoint_class",
+      "label": "Endpoint class",
+      "originalKey": "QMRR2023",
+      "status": "Unresolved",
+      "remark": "The project abbreviation does not uniquely identify a publication. Recover the title and authors.",
+      "links": []
+    },
+    {
+      "id": 175,
+      "hazard": "Clostridium",
+      "food": "All",
+      "parameter": "model",
+      "label": "Model",
+      "originalKey": "QMRR2023",
+      "status": "Unresolved",
+      "remark": "The project abbreviation does not uniquely identify a publication. Recover the title and authors.",
+      "links": []
+    },
+    {
+      "id": 176,
+      "hazard": "Staphylococcus",
+      "food": "All",
+      "parameter": "ed50_ug",
+      "label": "ED₅₀",
+      "originalKey": "ASAO2003",
+      "status": "Check source",
+      "remark": "Candidate paper. Match the endpoint and table against the project bibliography.",
+      "links": [
+        "Asao2003"
+      ]
+    },
+    {
+      "id": 177,
+      "hazard": "Staphylococcus",
+      "food": "All",
+      "parameter": "endpoint_class",
+      "label": "Endpoint class",
+      "originalKey": "ASAO2003",
+      "status": "Check source",
+      "remark": "Candidate paper. Match the endpoint and table against the project bibliography.",
+      "links": [
+        "Asao2003"
+      ]
+    },
+    {
+      "id": 178,
+      "hazard": "Staphylococcus",
+      "food": "All",
+      "parameter": "model",
+      "label": "Model",
+      "originalKey": "ASAO2003",
+      "status": "Check source",
+      "remark": "Candidate paper. Match the endpoint and table against the project bibliography.",
+      "links": [
+        "Asao2003"
+      ]
+    },
+    {
+      "id": 179,
+      "hazard": "Staphylococcus",
+      "food": "All",
+      "parameter": "threshold_log",
+      "label": "Log threshold",
+      "originalKey": "Fujikawa2006",
+      "status": "Unresolved",
+      "remark": "Recover the full citation and the supporting passage from the project records.",
+      "links": []
+    },
+    {
+      "id": 180,
+      "hazard": "Staphylococcus",
+      "food": "All",
+      "parameter": "endpoint_class",
+      "label": "Endpoint class",
+      "originalKey": "Fujikawa2006",
+      "status": "Unresolved",
+      "remark": "Recover the full citation and the supporting passage from the project records.",
+      "links": []
+    },
+    {
+      "id": 181,
+      "hazard": "Staphylococcus",
+      "food": "All",
+      "parameter": "model",
+      "label": "Model",
+      "originalKey": "Fujikawa2006",
+      "status": "Unresolved",
+      "remark": "Recover the full citation and the supporting passage from the project records.",
+      "links": []
+    },
+    {
+      "id": 182,
+      "hazard": "Staphylococcus",
+      "food": "All",
+      "parameter": "yield_per_cell_ug",
+      "label": "Yield per cell",
+      "originalKey": "Fujikawa2006",
+      "status": "Unresolved",
+      "remark": "Recover the full citation and the supporting passage from the project records.",
+      "links": []
+    },
+    {
+      "id": 183,
+      "hazard": "Staphylococcus",
+      "food": "All",
+      "parameter": "endpoint_class",
+      "label": "Endpoint class",
+      "originalKey": "Fujikawa2006",
+      "status": "Unresolved",
+      "remark": "Recover the full citation and the supporting passage from the project records.",
+      "links": []
+    },
+    {
+      "id": 184,
+      "hazard": "Staphylococcus",
+      "food": "All",
+      "parameter": "model",
+      "label": "Model",
+      "originalKey": "Fujikawa2006",
+      "status": "Unresolved",
+      "remark": "Recover the full citation and the supporting passage from the project records.",
+      "links": []
+    },
+    {
+      "id": 185,
+      "hazard": "Staphylococcus",
+      "food": "All",
+      "parameter": "toxin_destroyed_fraction",
+      "label": "Fraction destroyed",
+      "originalKey": "Read1966",
+      "status": "Unresolved",
+      "remark": "Recover the full citation and the supporting passage from the project records.",
+      "links": []
+    },
+    {
+      "id": 186,
+      "hazard": "Staphylococcus",
+      "food": "All",
+      "parameter": "endpoint_class",
+      "label": "Endpoint class",
+      "originalKey": "Asao2003",
+      "status": "Check source",
+      "remark": "Candidate paper. Match the endpoint and table against the project bibliography.",
+      "links": [
+        "Asao2003"
+      ]
+    },
+    {
+      "id": 187,
+      "hazard": "Staphylococcus",
+      "food": "All",
+      "parameter": "model",
+      "label": "Model",
+      "originalKey": "Asao2003",
+      "status": "Check source",
+      "remark": "Candidate paper. Match the endpoint and table against the project bibliography.",
+      "links": [
+        "Asao2003"
+      ]
+    },
+    {
+      "id": 188,
+      "hazard": "Bacillus cereus",
+      "food": "All",
+      "parameter": "ed50_ug",
+      "label": "ED₅₀",
+      "originalKey": "Agata2002",
+      "status": "Check source",
+      "remark": "Candidate paper. Match the endpoint and table against the project bibliography.",
+      "links": [
+        "Agata2002"
+      ]
+    },
+    {
+      "id": 189,
+      "hazard": "Bacillus cereus",
+      "food": "All",
+      "parameter": "endpoint_class",
+      "label": "Endpoint class",
+      "originalKey": "Agata2002",
+      "status": "Check source",
+      "remark": "Candidate paper. Match the endpoint and table against the project bibliography.",
+      "links": [
+        "Agata2002"
+      ]
+    },
+    {
+      "id": 190,
+      "hazard": "Bacillus cereus",
+      "food": "All",
+      "parameter": "model",
+      "label": "Model",
+      "originalKey": "Agata2002",
+      "status": "Check source",
+      "remark": "Candidate paper. Match the endpoint and table against the project bibliography.",
+      "links": [
+        "Agata2002"
+      ]
+    },
+    {
+      "id": 191,
+      "hazard": "Bacillus cereus",
+      "food": "All",
+      "parameter": "threshold_log",
+      "label": "Log threshold",
+      "originalKey": "Agata2002",
+      "status": "Check source",
+      "remark": "Candidate paper. Match the endpoint and table against the project bibliography.",
+      "links": [
+        "Agata2002"
+      ]
+    },
+    {
+      "id": 192,
+      "hazard": "Bacillus cereus",
+      "food": "All",
+      "parameter": "endpoint_class",
+      "label": "Endpoint class",
+      "originalKey": "Agata2002",
+      "status": "Check source",
+      "remark": "Candidate paper. Match the endpoint and table against the project bibliography.",
+      "links": [
+        "Agata2002"
+      ]
+    },
+    {
+      "id": 193,
+      "hazard": "Bacillus cereus",
+      "food": "All",
+      "parameter": "model",
+      "label": "Model",
+      "originalKey": "Agata2002",
+      "status": "Check source",
+      "remark": "Candidate paper. Match the endpoint and table against the project bibliography.",
+      "links": [
+        "Agata2002"
+      ]
+    },
+    {
+      "id": 194,
+      "hazard": "Bacillus cereus",
+      "food": "All",
+      "parameter": "yield_per_cell_ug",
+      "label": "Yield per cell",
+      "originalKey": "Agata2002",
+      "status": "Check source",
+      "remark": "Candidate paper. Match the endpoint and table against the project bibliography.",
+      "links": [
+        "Agata2002"
+      ]
+    },
+    {
+      "id": 195,
+      "hazard": "Bacillus cereus",
+      "food": "All",
+      "parameter": "endpoint_class",
+      "label": "Endpoint class",
+      "originalKey": "Agata2002",
+      "status": "Check source",
+      "remark": "Candidate paper. Match the endpoint and table against the project bibliography.",
+      "links": [
+        "Agata2002"
+      ]
+    },
+    {
+      "id": 196,
+      "hazard": "Bacillus cereus",
+      "food": "All",
+      "parameter": "model",
+      "label": "Model",
+      "originalKey": "Agata2002",
+      "status": "Check source",
+      "remark": "Candidate paper. Match the endpoint and table against the project bibliography.",
+      "links": [
+        "Agata2002"
+      ]
+    },
+    {
+      "id": 197,
+      "hazard": "Bacillus cereus",
+      "food": "All",
+      "parameter": "toxin_destroyed_fraction",
+      "label": "Fraction destroyed",
+      "originalKey": "Agata2002",
+      "status": "Check source",
+      "remark": "Candidate paper. Match the endpoint and table against the project bibliography.",
+      "links": [
+        "Agata2002"
+      ]
+    },
+    {
+      "id": 198,
+      "hazard": "Bacillus cereus",
+      "food": "All",
+      "parameter": "endpoint_class",
+      "label": "Endpoint class",
+      "originalKey": "Agata2002",
+      "status": "Check source",
+      "remark": "Candidate paper. Match the endpoint and table against the project bibliography.",
+      "links": [
+        "Agata2002"
+      ]
+    },
+    {
+      "id": 199,
+      "hazard": "Bacillus cereus",
+      "food": "All",
+      "parameter": "model",
+      "label": "Model",
+      "originalKey": "Agata2002",
+      "status": "Check source",
+      "remark": "Candidate paper. Match the endpoint and table against the project bibliography.",
+      "links": [
+        "Agata2002"
+      ]
+    },
+    {
+      "id": 200,
+      "hazard": "Pseudomonas spp.",
+      "food": "All",
+      "parameter": "c_spoil_threshold",
+      "label": "Spoilage threshold",
+      "originalKey": "Schroder1982",
+      "status": "Unresolved",
+      "remark": "Recover the full citation and the supporting passage from the project records.",
+      "links": []
+    },
+    {
+      "id": 201,
+      "hazard": "Pseudomonas spp.",
+      "food": "All",
+      "parameter": "endpoint_class",
+      "label": "Endpoint class",
+      "originalKey": "MODEL.md",
+      "status": "Internal",
+      "remark": "Model design decision. Link a versioned methods section and remove private reviewer notes.",
+      "links": []
+    },
+    {
+      "id": 202,
+      "hazard": "Listeria innocua",
+      "food": "All",
+      "parameter": "-",
+      "label": "No parameter supplied",
+      "originalKey": "OBryan2006",
+      "status": "Unresolved",
+      "remark": "No parameter or value. Check whether this belongs in the bibliography only.",
+      "links": []
+    },
+    {
+      "id": 203,
+      "hazard": "Listeria innocua",
+      "food": "All",
+      "parameter": "endpoint_class",
+      "label": "Endpoint class",
+      "originalKey": "OBryan2006",
+      "status": "Unresolved",
+      "remark": "Recover the full citation and the supporting passage from the project records.",
+      "links": []
+    },
+    {
+      "id": 204,
+      "hazard": "Listeria monocytogenes",
+      "food": "All",
+      "parameter": "D_ref",
+      "label": "Reference D-value",
+      "originalKey": "MarquezGonzalez2022",
+      "status": "Check source",
+      "remark": "Candidate paper. Match the endpoint and table against the project bibliography.",
+      "links": [
+        "MarquezGonzalez2022"
+      ]
+    },
+    {
+      "id": 205,
+      "hazard": "Listeria monocytogenes",
+      "food": "All",
+      "parameter": "T_ref",
+      "label": "Reference temperature",
+      "originalKey": "MarquezGonzalez2022",
+      "status": "Check source",
+      "remark": "Candidate paper. Match the endpoint and table against the project bibliography.",
+      "links": [
+        "MarquezGonzalez2022"
+      ]
+    },
+    {
+      "id": 206,
+      "hazard": "Listeria monocytogenes",
+      "food": "All",
+      "parameter": "z_value",
+      "label": "z-value",
+      "originalKey": "MarquezGonzalez2022",
+      "status": "Check source",
+      "remark": "Candidate paper. Match the endpoint and table against the project bibliography.",
+      "links": [
+        "MarquezGonzalez2022"
+      ]
+    },
+    {
+      "id": 207,
+      "hazard": "Salmonella spp.",
+      "food": "All",
+      "parameter": "D_ref",
+      "label": "Reference D-value",
+      "originalKey": "MarquezGonzalez2022",
+      "status": "Check source",
+      "remark": "Candidate paper. Match the endpoint and table against the project bibliography.",
+      "links": [
+        "MarquezGonzalez2022"
+      ]
+    },
+    {
+      "id": 208,
+      "hazard": "Salmonella spp.",
+      "food": "All",
+      "parameter": "T_ref",
+      "label": "Reference temperature",
+      "originalKey": "MarquezGonzalez2022",
+      "status": "Check source",
+      "remark": "Candidate paper. Match the endpoint and table against the project bibliography.",
+      "links": [
+        "MarquezGonzalez2022"
+      ]
+    },
+    {
+      "id": 209,
+      "hazard": "Salmonella spp.",
+      "food": "All",
+      "parameter": "z_value",
+      "label": "z-value",
+      "originalKey": "MarquezGonzalez2022",
+      "status": "Check source",
+      "remark": "Candidate paper. Match the endpoint and table against the project bibliography.",
+      "links": [
+        "MarquezGonzalez2022"
+      ]
+    },
+    {
+      "id": 210,
+      "hazard": "Escherichia coli",
+      "food": "All",
+      "parameter": "D_ref",
+      "label": "Reference D-value",
+      "originalKey": "Engstrom2021",
+      "status": "Unresolved",
+      "remark": "Recover the full citation and the supporting passage from the project records.",
+      "links": []
+    },
+    {
+      "id": 211,
+      "hazard": "Escherichia coli",
+      "food": "All",
+      "parameter": "T_ref",
+      "label": "Reference temperature",
+      "originalKey": "Engstrom2021",
+      "status": "Unresolved",
+      "remark": "Recover the full citation and the supporting passage from the project records.",
+      "links": []
+    },
+    {
+      "id": 212,
+      "hazard": "Escherichia coli",
+      "food": "All",
+      "parameter": "z_value",
+      "label": "z-value",
+      "originalKey": "Engstrom2021",
+      "status": "Unresolved",
+      "remark": "Recover the full citation and the supporting passage from the project records.",
+      "links": []
+    },
+    {
+      "id": 213,
+      "hazard": "Shiga toxin-producing E. coli",
+      "food": "All",
+      "parameter": "D_ref",
+      "label": "Reference D-value",
+      "originalKey": "Engstrom2021",
+      "status": "Unresolved",
+      "remark": "Recover the full citation and the supporting passage from the project records.",
+      "links": []
+    },
+    {
+      "id": 214,
+      "hazard": "Shiga toxin-producing E. coli",
+      "food": "All",
+      "parameter": "T_ref",
+      "label": "Reference temperature",
+      "originalKey": "Engstrom2021",
+      "status": "Unresolved",
+      "remark": "Recover the full citation and the supporting passage from the project records.",
+      "links": []
+    },
+    {
+      "id": 215,
+      "hazard": "Shiga toxin-producing E. coli",
+      "food": "All",
+      "parameter": "z_value",
+      "label": "z-value",
+      "originalKey": "Engstrom2021",
+      "status": "Unresolved",
+      "remark": "Recover the full citation and the supporting passage from the project records.",
+      "links": []
+    },
+    {
+      "id": 216,
+      "hazard": "Staphylococcus",
+      "food": "All",
+      "parameter": "D_ref",
+      "label": "Reference D-value",
+      "originalKey": "McKay2008",
+      "status": "Unresolved",
+      "remark": "Recover the full citation and the supporting passage from the project records.",
+      "links": []
+    },
+    {
+      "id": 217,
+      "hazard": "Staphylococcus",
+      "food": "All",
+      "parameter": "T_ref",
+      "label": "Reference temperature",
+      "originalKey": "McKay2008",
+      "status": "Unresolved",
+      "remark": "Recover the full citation and the supporting passage from the project records.",
+      "links": []
+    },
+    {
+      "id": 218,
+      "hazard": "Staphylococcus",
+      "food": "All",
+      "parameter": "z_value",
+      "label": "z-value",
+      "originalKey": "Lindsay2021",
+      "status": "Unresolved",
+      "remark": "Recover the full citation and the supporting passage from the project records.",
+      "links": []
+    },
+    {
+      "id": 219,
+      "hazard": "Bacillus cereus",
+      "food": "All",
+      "parameter": "D_ref",
+      "label": "Reference D-value",
+      "originalKey": "Gaillard1998",
+      "status": "Unresolved",
+      "remark": "Recover the full citation and the supporting passage from the project records.",
+      "links": []
+    },
+    {
+      "id": 220,
+      "hazard": "Bacillus cereus",
+      "food": "All",
+      "parameter": "T_ref",
+      "label": "Reference temperature",
+      "originalKey": "Gaillard1998",
+      "status": "Unresolved",
+      "remark": "Recover the full citation and the supporting passage from the project records.",
+      "links": []
+    },
+    {
+      "id": 221,
+      "hazard": "Bacillus cereus",
+      "food": "All",
+      "parameter": "z_value",
+      "label": "z-value",
+      "originalKey": "Gaillard1998",
+      "status": "Unresolved",
+      "remark": "Recover the full citation and the supporting passage from the project records.",
+      "links": []
+    },
+    {
+      "id": 222,
+      "hazard": "Clostridium",
+      "food": "All",
+      "parameter": "D_ref",
+      "label": "Reference D-value",
+      "originalKey": "Byrne2006",
+      "status": "Unresolved",
+      "remark": "Recover the full citation and the supporting passage from the project records.",
+      "links": []
+    },
+    {
+      "id": 223,
+      "hazard": "Clostridium",
+      "food": "All",
+      "parameter": "T_ref",
+      "label": "Reference temperature",
+      "originalKey": "Byrne2006",
+      "status": "Unresolved",
+      "remark": "Recover the full citation and the supporting passage from the project records.",
+      "links": []
+    },
+    {
+      "id": 224,
+      "hazard": "Clostridium",
+      "food": "All",
+      "parameter": "z_value",
+      "label": "z-value",
+      "originalKey": "Byrne2006",
+      "status": "Unresolved",
+      "remark": "Recover the full citation and the supporting passage from the project records.",
+      "links": []
+    },
+    {
+      "id": 225,
+      "hazard": "Cronobacter sakazakii",
+      "food": "All",
+      "parameter": "D_ref",
+      "label": "Reference D-value",
+      "originalKey": "NazarowecWhite1997",
+      "status": "Unresolved",
+      "remark": "Recover the full citation and the supporting passage from the project records.",
+      "links": []
+    },
+    {
+      "id": 226,
+      "hazard": "Cronobacter sakazakii",
+      "food": "All",
+      "parameter": "T_ref",
+      "label": "Reference temperature",
+      "originalKey": "NazarowecWhite1997",
+      "status": "Unresolved",
+      "remark": "Recover the full citation and the supporting passage from the project records.",
+      "links": []
+    },
+    {
+      "id": 227,
+      "hazard": "Cronobacter sakazakii",
+      "food": "All",
+      "parameter": "z_value",
+      "label": "z-value",
+      "originalKey": "NazarowecWhite1997",
+      "status": "Unresolved",
+      "remark": "Recover the full citation and the supporting passage from the project records.",
+      "links": []
+    },
+    {
+      "id": 228,
+      "hazard": "Pseudomonas spp.",
+      "food": "All",
+      "parameter": "D_ref",
+      "label": "Reference D-value",
+      "originalKey": "Myer2016",
+      "status": "Unresolved",
+      "remark": "Recover the full citation and the supporting passage from the project records.",
+      "links": []
+    },
+    {
+      "id": 229,
+      "hazard": "Pseudomonas spp.",
+      "food": "All",
+      "parameter": "T_ref",
+      "label": "Reference temperature",
+      "originalKey": "Myer2016",
+      "status": "Unresolved",
+      "remark": "Recover the full citation and the supporting passage from the project records.",
+      "links": []
+    },
+    {
+      "id": 230,
+      "hazard": "Pseudomonas spp.",
+      "food": "All",
+      "parameter": "z_value",
+      "label": "z-value",
+      "originalKey": "Myer2016",
+      "status": "Unresolved",
+      "remark": "Recover the full citation and the supporting passage from the project records.",
+      "links": []
+    },
+    {
+      "id": 231,
+      "hazard": "All",
+      "food": "Milk",
+      "parameter": "serving_g",
+      "label": "Serving mass",
+      "originalKey": "IUNA2011",
+      "status": "Check source",
+      "remark": "Chhaya et al., Table 1 is the reported intermediary. Check the original NANS survey table. NANS II is a later comparator.",
+      "links": [
+        "Chhaya",
+        "NANS",
+        "15"
+      ]
+    },
+    {
+      "id": 232,
+      "hazard": "All",
+      "food": "Milk",
+      "parameter": "frequency_per_year",
+      "label": "Annual consumption occasions",
+      "originalKey": "IUNA2011",
+      "status": "Check source",
+      "remark": "Daily use is a scenario. Neither a survey average nor a milk paper establishes one daily serving of each product.",
+      "links": [
+        "Chhaya",
+        "NANS",
+        "15"
+      ]
+    },
+    {
+      "id": 233,
+      "hazard": "All",
+      "food": "Cheese",
+      "parameter": "serving_g",
+      "label": "Serving mass",
+      "originalKey": "Campagnollo2018",
+      "status": "Unresolved",
+      "remark": "Recover the full citation and the supporting passage from the project records.",
+      "links": []
+    },
+    {
+      "id": 234,
+      "hazard": "All",
+      "food": "Cheese",
+      "parameter": "frequency_per_year",
+      "label": "Annual consumption occasions",
+      "originalKey": "IUNA2011",
+      "status": "Check source",
+      "remark": "Daily use is a scenario. Neither a survey average nor a milk paper establishes one daily serving of each product.",
+      "links": [
+        "Chhaya",
+        "NANS",
+        "15"
+      ]
+    },
+    {
+      "id": 235,
+      "hazard": "All",
+      "food": "Cream",
+      "parameter": "serving_g",
+      "label": "Serving mass",
+      "originalKey": "",
+      "status": "Assumption",
+      "remark": "The retailer uses 30 mL. A label portion does not establish a distribution in grams.",
+      "links": [
+        "14"
+      ]
+    },
+    {
+      "id": 236,
+      "hazard": "All",
+      "food": "Cream",
+      "parameter": "frequency_per_year",
+      "label": "Annual consumption occasions",
+      "originalKey": "IUNA2011",
+      "status": "Check source",
+      "remark": "Daily use is a scenario. Neither a survey average nor a milk paper establishes one daily serving of each product.",
+      "links": [
+        "Chhaya",
+        "NANS",
+        "15"
+      ]
+    },
+    {
+      "id": 237,
+      "hazard": "All",
+      "food": "Butter",
+      "parameter": "serving_g",
+      "label": "Serving mass",
+      "originalKey": "Lyons2013",
+      "status": "Check source",
+      "remark": "Table 3 gives subgroup portion summaries. Document how the model combined them and fitted the distribution.",
+      "links": [
+        "Lyons2013"
+      ]
+    },
+    {
+      "id": 238,
+      "hazard": "All",
+      "food": "Butter",
+      "parameter": "frequency_per_year",
+      "label": "Annual consumption occasions",
+      "originalKey": "IUNA2011",
+      "status": "Check source",
+      "remark": "Daily use is a scenario. Neither a survey average nor a milk paper establishes one daily serving of each product.",
+      "links": [
+        "Chhaya",
+        "NANS",
+        "15"
+      ]
+    },
+    {
+      "id": 239,
+      "hazard": "Bacillus cereus",
+      "food": "All",
+      "parameter": "T_max",
+      "label": "Maximum temperature",
+      "originalKey": "Tang2024",
+      "status": "Unresolved",
+      "remark": "Recover the full citation and the supporting passage from the project records.",
+      "links": []
+    },
+    {
+      "id": 240,
+      "hazard": "Bacillus cereus",
+      "food": "All",
+      "parameter": "cm_c",
+      "label": "Coefficient c",
+      "originalKey": "Tang2024",
+      "status": "Unresolved",
+      "remark": "Recover the full citation and the supporting passage from the project records.",
+      "links": []
+    },
+    {
+      "id": 241,
+      "hazard": "Bacillus cereus",
+      "food": "All",
+      "parameter": "cm_d",
+      "label": "Coefficient d",
+      "originalKey": "Tang2024",
+      "status": "Unresolved",
+      "remark": "Recover the full citation and the supporting passage from the project records.",
+      "links": []
+    },
+    {
+      "id": 242,
+      "hazard": "Staphylococcus",
+      "food": "All",
+      "parameter": "T_opt",
+      "label": "Optimum temperature",
+      "originalKey": "Medvedova2019",
+      "status": "Unresolved",
+      "remark": "Recover the full citation and the supporting passage from the project records.",
+      "links": []
+    },
+    {
+      "id": 243,
+      "hazard": "Staphylococcus",
+      "food": "All",
+      "parameter": "T_max",
+      "label": "Maximum temperature",
+      "originalKey": "Medvedova2019",
+      "status": "Unresolved",
+      "remark": "Recover the full citation and the supporting passage from the project records.",
+      "links": []
+    },
+    {
+      "id": 244,
+      "hazard": "Staphylococcus",
+      "food": "All",
+      "parameter": "a_w_opt",
+      "label": "Optimum water activity",
+      "originalKey": "Medvedova2019",
+      "status": "Unresolved",
+      "remark": "Recover the full citation and the supporting passage from the project records.",
+      "links": []
+    },
+    {
+      "id": 245,
+      "hazard": "Staphylococcus",
+      "food": "All",
+      "parameter": "mu_opt",
+      "label": "Optimum rate",
+      "originalKey": "Medvedova2019",
+      "status": "Unresolved",
+      "remark": "Recover the full citation and the supporting passage from the project records.",
+      "links": []
+    },
+    {
+      "id": 246,
+      "hazard": "Listeria monocytogenes",
+      "food": "All",
+      "parameter": "r_susceptible",
+      "label": "Susceptible group coefficient",
+      "originalKey": "Pouillot2024",
+      "status": "Check source",
+      "remark": "Candidate paper. Match the endpoint and table against the project bibliography.",
+      "links": [
+        "Pouillot2024"
+      ]
+    },
+    {
+      "id": 247,
+      "hazard": "Aflatoxin M1",
+      "food": "All",
+      "parameter": "route",
+      "label": "Assessment approach",
+      "originalKey": "EFSA2020aflatoxins",
+      "status": "Check source",
+      "remark": "Confirm the assessment approach against the named endpoint.",
+      "links": [
+        "EFSA2020aflatoxins"
+      ]
+    },
+    {
+      "id": 248,
+      "hazard": "Aflatoxin M1",
+      "food": "All",
+      "parameter": "bmdl10",
+      "label": "Benchmark dose lower bound (BMDL₁₀)",
+      "originalKey": "EFSA2020aflatoxins",
+      "status": "Check source",
+      "remark": "Check the AFB1 reference and whether AFM1 relative potency is applied exactly once.",
+      "links": [
+        "EFSA2020aflatoxins"
+      ]
+    },
+    {
+      "id": 249,
+      "hazard": "Aflatoxin M1",
+      "food": "All",
+      "parameter": "moe_target",
+      "label": "Margin of exposure reference",
+      "originalKey": "EFSA2005moe",
+      "status": "Check source",
+      "remark": "Justify the endpoint and comparison criterion.",
+      "links": [
+        "EFSA2005moe"
+      ]
+    },
+    {
+      "id": 250,
+      "hazard": "Ochratoxin A",
+      "food": "All",
+      "parameter": "route",
+      "label": "Assessment approach",
+      "originalKey": "EFSA2020ochratoxin",
+      "status": "Check source",
+      "remark": "Confirm the assessment approach against the named endpoint.",
+      "links": [
+        "EFSA2020ochratoxin"
+      ]
+    },
+    {
+      "id": 251,
+      "hazard": "Ochratoxin A",
+      "food": "All",
+      "parameter": "bmdl10",
+      "label": "Benchmark dose lower bound (BMDL₁₀)",
+      "originalKey": "EFSA2020ochratoxin",
+      "status": "Check source",
+      "remark": "The 14.5 reference concerns neoplastic effects. Label the endpoint.",
+      "links": [
+        "EFSA2020ochratoxin"
+      ]
+    },
+    {
+      "id": 252,
+      "hazard": "Ochratoxin A",
+      "food": "All",
+      "parameter": "moe_target",
+      "label": "Margin of exposure reference",
+      "originalKey": "EFSA2005moe",
+      "status": "Check source",
+      "remark": "Justify the endpoint and comparison criterion.",
+      "links": [
+        "EFSA2005moe"
+      ]
+    },
+    {
+      "id": 253,
+      "hazard": "Deoxynivalenol",
+      "food": "All",
+      "parameter": "route",
+      "label": "Assessment approach",
+      "originalKey": "EFSA2017deoxynivalenol",
+      "status": "Check source",
+      "remark": "Confirm the assessment approach against the named endpoint.",
+      "links": [
+        "EFSA2017deoxynivalenol"
+      ]
+    },
+    {
+      "id": 254,
+      "hazard": "Deoxynivalenol",
+      "food": "All",
+      "parameter": "hbgv",
+      "label": "Health-based guidance value",
+      "originalKey": "EFSA2017deoxynivalenol",
+      "status": "Check source",
+      "remark": "Confirm the exact table, product and derivation.",
+      "links": [
+        "EFSA2017deoxynivalenol"
+      ]
+    },
+    {
+      "id": 255,
+      "hazard": "Deoxynivalenol",
+      "food": "All",
+      "parameter": "moe_target",
+      "label": "Margin of exposure reference",
+      "originalKey": "EFSA2005moe",
+      "status": "Check source",
+      "remark": "Threshold route. Check whether this field is unused and display “Not applicable” if confirmed.",
+      "links": [
+        "EFSA2005moe"
+      ]
+    },
+    {
+      "id": 256,
+      "hazard": "Zearalenone",
+      "food": "All",
+      "parameter": "route",
+      "label": "Assessment approach",
+      "originalKey": "EFSA2011zearalenone",
+      "status": "Check source",
+      "remark": "Confirm the assessment approach against the named endpoint.",
+      "links": [
+        "EFSA2011zearalenone"
+      ]
+    },
+    {
+      "id": 257,
+      "hazard": "Zearalenone",
+      "food": "All",
+      "parameter": "hbgv",
+      "label": "Health-based guidance value",
+      "originalKey": "EFSA2011zearalenone",
+      "status": "Check source",
+      "remark": "Confirm the exact table, product and derivation.",
+      "links": [
+        "EFSA2011zearalenone"
+      ]
+    },
+    {
+      "id": 258,
+      "hazard": "Zearalenone",
+      "food": "All",
+      "parameter": "moe_target",
+      "label": "Margin of exposure reference",
+      "originalKey": "EFSA2005moe",
+      "status": "Check source",
+      "remark": "Threshold route. Check whether this field is unused and display “Not applicable” if confirmed.",
+      "links": [
+        "EFSA2005moe"
+      ]
+    },
+    {
+      "id": 259,
+      "hazard": "T-2 and HT-2 toxins",
+      "food": "All",
+      "parameter": "route",
+      "label": "Assessment approach",
+      "originalKey": "EFSA2011t2ht2",
+      "status": "Check source",
+      "remark": "Confirm the assessment approach against the named endpoint.",
+      "links": [
+        "EFSA2011t2ht2"
+      ]
+    },
+    {
+      "id": 260,
+      "hazard": "T-2 and HT-2 toxins",
+      "food": "All",
+      "parameter": "hbgv",
+      "label": "Health-based guidance value",
+      "originalKey": "EFSA2011t2ht2",
+      "status": "Mismatch",
+      "remark": "The 0.02 µg/kg body weight/day value is supported by the 2017 assessment. Update attribution.",
+      "links": [
+        "17",
+        "EFSA2011t2ht2"
+      ]
+    },
+    {
+      "id": 261,
+      "hazard": "T-2 and HT-2 toxins",
+      "food": "All",
+      "parameter": "moe_target",
+      "label": "Margin of exposure reference",
+      "originalKey": "EFSA2005moe",
+      "status": "Check source",
+      "remark": "Threshold route. Check whether this field is unused and display “Not applicable” if confirmed.",
+      "links": [
+        "EFSA2005moe"
+      ]
+    },
+    {
+      "id": 262,
+      "hazard": "Fumonisins",
+      "food": "All",
+      "parameter": "route",
+      "label": "Assessment approach",
+      "originalKey": "EFSA2018fumonisins",
+      "status": "Check source",
+      "remark": "Confirm the assessment approach against the named endpoint.",
+      "links": [
+        "16"
+      ]
+    },
+    {
+      "id": 263,
+      "hazard": "Fumonisins",
+      "food": "All",
+      "parameter": "hbgv",
+      "label": "Health-based guidance value",
+      "originalKey": "EFSA2018fumonisins",
+      "status": "Mismatch",
+      "remark": "Blank in export. EFSA group TDI is 1.0 µg/kg body weight/day for FB1–FB4. Confirm scope before filling.",
+      "links": [
+        "16"
+      ]
+    },
+    {
+      "id": 264,
+      "hazard": "Fumonisins",
+      "food": "All",
+      "parameter": "moe_target",
+      "label": "Margin of exposure reference",
+      "originalKey": "EFSA2005moe",
+      "status": "Check source",
+      "remark": "Threshold route. Check whether this field is unused and display “Not applicable” if confirmed.",
+      "links": [
+        "EFSA2005moe"
+      ]
+    },
+    {
+      "id": 265,
+      "hazard": "Aflatoxin M1",
+      "food": "Milk",
+      "parameter": "concentration",
+      "label": "Concentration",
+      "originalKey": "Roila2021",
+      "status": "Check source",
+      "remark": "Italian occurrence study. Locate the reported fit or provide the model fitting record.",
+      "links": [
+        "Roila2021"
+      ]
+    },
+    {
+      "id": 266,
+      "hazard": "Aflatoxin M1",
+      "food": "Milk",
+      "parameter": "eu_limit",
+      "label": "EU maximum level",
+      "originalKey": "Roila2021",
+      "status": "Direct",
+      "remark": "Annex I, 1.1.16 covers the specified milk categories. Cite the law and check the applicable consolidation.",
+      "links": [
+        "EU"
+      ]
+    },
+    {
+      "id": 267,
+      "hazard": "All",
+      "food": "All",
+      "parameter": "body_weight",
+      "label": "Body weight",
+      "originalKey": "IUNA2011",
+      "status": "Check source",
+      "remark": "Chhaya et al., Table 1 is the reported intermediary. Check the original NANS survey table. NANS II is a later comparator.",
+      "links": [
+        "Chhaya",
+        "NANS",
+        "15"
+      ]
+    }
+  ]
+}

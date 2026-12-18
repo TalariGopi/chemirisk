@@ -72,7 +72,7 @@ function chainHero(){
 
 /* ---------- overview: the four scenarios as warming ranges ---------- */
 function scenFig(rows){
-  var W = 1100, rowH = 46, L = 250, R = 300, T = 30, H = T + rows.length * rowH + 34, max = 6;
+  var W = 1100, rowH = 46, L = 250, R = 300, T = 30, H = T + rows.length * rowH + 34, max = 4;
   var X = function(v){ return L + v / max * (W - L - R); };
   var s = svgOpen(W, H, "Projected warming for each scenario");
   for(var t = 0; t <= max; t++){
@@ -82,11 +82,11 @@ function scenFig(rows){
   rows.forEach(function(r, i){
     var y = T + i * rowH + 14, col = i === 0 ? C_BASE : C_WARM;
     s += '<text x="0" y="'+(y+1)+'" font-size="14" font-weight="600" fill="'+C_INK+'">'+esc(r.label)+'</text>' +
-         '<text x="0" y="'+(y+18)+'" font-size="12" fill="'+C_INK+'" fill-opacity=".65">'+(r.ipcc ? esc(r.ipcc) : "today\u2019s climate, projected")+'</text>' +
+         '<text x="0" y="'+(y+18)+'" font-size="12" fill="'+C_INK+'" fill-opacity=".65">'+esc(r.ipcc)+'</text>' +
          '<rect x="'+X(r.low)+'" y="'+(y-3)+'" width="0" height="10" rx="5" fill="'+col+'" fill-opacity=".28"><animate attributeName="width" from="0" to="'+(X(r.high)-X(r.low))+'" dur=".9s" begin="'+(i*.12)+'s" fill="freeze"/></rect>' +
          '<circle cx="'+X(r.warming)+'" cy="'+(y+2)+'" r="7" fill="'+col+'" stroke="#fff" stroke-width="2"/>' +
          '<text x="'+(X(r.high)+14)+'" y="'+(y+6)+'" font-size="12.5" font-weight="600" fill="'+C_INK+'">+'+r.warming+' \u00b0C</text>' +
-         '<text x="'+(W-R+40)+'" y="'+(y+6)+'" font-size="13" fill="'+C_INK+'">data from '+esc(r.region)+'</text>';
+         '<text x="'+(W-R+40)+'" y="'+(y+6)+'" font-size="13" fill="'+C_INK+'">'+esc(r.region)+'</text>';
   });
   return s + "</svg>";
 }

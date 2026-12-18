@@ -22,7 +22,7 @@
     <button data-v="micro">Microbial</button>
     <button data-v="chem">Chemical</button>
     <button data-v="cmp">Compare</button>
-    <button data-v="prov">Provenance</button>
+    <button data-v="prov">Sources</button>
     <button data-v="methods">Methods</button>
     <button data-v="about">About</button>
   </nav>
@@ -34,9 +34,9 @@
 <section class="view on" id="v-home">
   <div class="hero">
     <h1>Rank dairy hazards.<br>See what a warmer climate changes.</h1>
-    <p class="lead">CheMiRisk follows bacteria and mycotoxins from the farm to the serving,
-    and sets today&rsquo;s Ireland beside three climate scenarios. Every input is a distribution
-    with the publication it came from.</p>
+    <p class="lead">CheMiRisk follows microbial hazards from the farm to the serving, assesses exposure to
+    mycotoxins, and sets a baseline beside climate change scenarios. The model combines sampled
+    inputs, fixed reference values and documented assumptions, each shown with its source.</p>
     <div class="cta">
       <button class="btn solid" data-go="micro">Run a microbial assessment</button>
       <button class="btn glass" data-go="chem">Run a chemical assessment</button>
@@ -61,16 +61,16 @@
       <p>Ten organisms in milk, cheese, cream and butter. Growth in the fridge, heating, dose and the chance of illness per serving.</p>
       <span class="more">Open the microbial assessment</span>
     </button>
-    <button class="glass route" data-go="chem" data-route="feed">
-      <span class="ico"><svg viewBox="0 0 24 24"><path d="M12 21V9"/><path d="M12 13c-3 0-5-2-5-5 3 0 5 2 5 5Z"/><path d="M12 10c3 0 5-2 5-5-3 0-5 2-5 5Z"/><path d="M12 17c-2.6 0-4.4-1.6-4.4-4"/><path d="M12 17c2.6 0 4.4-1.6 4.4-4"/></svg></span>
-      <h3>Mycotoxins, from feed to milk</h3>
-      <p>Contamination in maize, barley, wheat and silage, the share that carries over into milk, and the hazard quotient for adults and children.</p>
-      <span class="more">Open the feed-to-milk chain</span>
+    <button class="glass route" data-go="micro" data-sweep="1">
+      <span class="ico"><svg viewBox="0 0 24 24"><path d="M12 3v10.500"/><circle cx="12" cy="17" r="3.500"/><path d="M9 6.500V5a3 3 0 0 1 6 0v8"/></svg></span>
+      <h3>Climate scenarios</h3>
+      <p>Each scenario warms retail and home storage and is set beside the baseline, so the change in risk is read directly. Every setting can be edited.</p>
+      <span class="more">Run every scenario</span>
     </button>
     <button class="glass route" data-go="chem" data-route="moe">
       <span class="ico"><svg viewBox="0 0 24 24"><path d="M10 3v6.2L4.8 18a2 2 0 0 0 1.7 3h11a2 2 0 0 0 1.7-3L14 9.2V3"/><path d="M8.6 3h6.8"/><path d="M7.6 14.5h8.8"/></svg></span>
-      <h3>Exposure and ranking</h3>
-      <p>Dietary exposure against a health-based value and the EU maximum level, with the FSAI ranking score beside it.</p>
+      <h3>Chemical contaminants</h3>
+      <p>Six mycotoxin groups. Dietary exposure against a health-based value and the EU maximum level, with the FSAI ranking score beside it.</p>
       <span class="more">Open the exposure assessment</span>
     </button>
   </div>
@@ -78,18 +78,18 @@
   <div class="glass scen">
     <div class="cardhead">
       <div>
-        <h2>The four scenarios</h2>
-        <p>Projected warming by 2081 to 2100, and the European region whose present climate stands in for Ireland&rsquo;s future one.</p>
+        <h2>Climate scenarios</h2>
+        <p>Warming applied in each scenario. The dot is the change in air temperature, the bar its range, and the note the share that reaches food storage.</p>
       </div>
     </div>
     <div id="scenfig"></div>
   </div>
 
   <div class="facts">
-    <div><b id="st-ref">&ndash;</b><span>referenced values in the parameter table</span></div>
-    <div><b id="st-asm">&ndash;</b><span>labelled assumptions, listed under Provenance</span></div>
-    <div><b>2</b><span>published results the model reproduces</span></div>
-    <div><b>0</b><span>data sent anywhere: the model runs in this browser</span></div>
+    <div><b id="st-ref">&ndash;</b><span>values that cite a publication, listed under Sources</span></div>
+    <div><b id="st-asm">&ndash;</b><span>values labelled as model assumptions</span></div>
+    <div><b>40</b><span>hazard and food pairs that can be run</span></div>
+    <div><b>0</b><span>inputs or results sent to a server: the model runs in this browser</span></div>
   </div>
 
   <div class="glass credit">
@@ -132,10 +132,9 @@
 <!-- ============================== CHEMICAL ============================== -->
 <section class="view" id="v-chem">
   <div class="pagehead"><h1>Chemical assessment</h1>
-  <p>Three ways to look at a mycotoxin. They are reported side by side and never merged into one number.</p></div>
+  <p>Two ways to look at a mycotoxin. They are reported side by side and never merged into one number.</p></div>
   <div class="seg" id="routepills" role="tablist">
-    <button data-r="feed" aria-pressed="true">Feed to milk</button>
-    <button data-r="moe" aria-pressed="false">Exposure in food</button>
+    <button data-r="moe" aria-pressed="true">Exposure in food</button>
     <button data-r="fsai" aria-pressed="false">FSAI ranking</button>
   </div>
   <div class="work">
@@ -159,12 +158,12 @@
 
 <!-- ============================== PROVENANCE ============================== -->
 <section class="view" id="v-prov">
-  <div class="pagehead"><h1>Provenance</h1>
-  <p>Every value in the model, with the publication it was read from and how closely it was read.</p></div>
+  <div class="pagehead"><h1>Sources and references</h1>
+  <p>Explore the evidence behind each model input, including how published values were adapted and where assumptions remain.</p></div>
   <div id="provbody"></div>
 </section>
 
-<section class="view" id="v-methods"><div class="glass prose" id="methodsbody"></div></section>
+<section class="view" id="v-methods"><div id="validation"></div><div class="glass prose" id="methodsbody"></div></section>
 <section class="view" id="v-about"><div class="glass prose" id="aboutbody"></div></section>
 
 <!-- ============================== REPORT ============================== -->
@@ -173,6 +172,7 @@
     <button class="btn glass" id="rback">Back to results</button>
     <span class="grow"></span>
     <button class="btn glass" id="rcopy">Copy as text</button>
+    <button class="btn glass" id="rjson">Run record (JSON)</button>
     <button class="btn glass" id="rsave">Download HTML</button>
     <button class="btn solid" id="rprint">Print or save as PDF</button>
   </div>

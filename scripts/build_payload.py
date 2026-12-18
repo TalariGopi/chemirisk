@@ -14,8 +14,7 @@ ROOT = Path(__file__).resolve().parent.parent
 files = sorted(ROOT.glob("chemirisk/*.py")) + [
     ROOT / "data" / "parameters.csv",
     ROOT / "data" / "parameters_update.csv",
-    ROOT / "data" / "feed_occurrence.csv",
-    ROOT / "data" / "feed_occurrence_withheld.csv",
+    ROOT / "data" / "references.csv",
 ]
 payload = {f.relative_to(ROOT).as_posix(): f.read_text(encoding="utf-8") for f in files}
 payload["app.py"] = (ROOT / "web" / "app.py").read_text(encoding="utf-8")

@@ -3,8 +3,8 @@
 var $  = function(s){ return document.querySelector(s); };
 var $$ = function(s){ return Array.prototype.slice.call(document.querySelectorAll(s)); };
 var CDN = "https://cdn.jsdelivr.net/pyodide/v0.26.2/full/";
-var UI_VERSION = "0.4.0";
-var py = null, DESC = null, CHEM = null, CO = null, ROUTE = "feed", RUNS = [], LAST = null, PROV = null, COSEL = "baseline", BACK = "home";
+var UI_VERSION = "0.5.0";
+var py = null, DESC = null, CHEM = null, SCEN = null, ROUTE = "moe", RUNS = [], LAST = null, PROV = null, COSEL = "baseline", BACK = "home";
 
 /* ---------------- small helpers ---------------- */
 var toastTimer = null;
@@ -76,12 +76,10 @@ function busy(btn, label, work, out){
 }
 document.addEventListener("click", function(e){
   var g = e.target.closest("[data-go]");
-  if(g){ if(g.dataset.route) setRoute(g.dataset.route); go(g.dataset.go); return; }
+  if(g){ if(g.dataset.route) setRoute(g.dataset.route); go(g.dataset.go); if(g.dataset.sweep && py) $("#sweep").click(); return; }
   var a = e.target.closest("[data-act]");
   if(a && a.dataset.act === "add") addToCompare();
   if(a && a.dataset.act === "report") openReport();
-  var sc = e.target.closest(".scard[data-key]");
-  if(sc && !sc.classList.contains("off")){ COSEL = sc.dataset.key; renderFeed(LAST.result, true); }
 });
 $$("#menu button").forEach(function(b){ b.onclick = function(){ go(b.dataset.v); }; });
 
@@ -110,14 +108,16 @@ async function boot(){
   py.runPython("list(app.HAZARD_CLASS.keys())").toJs().forEach(function(h){ $("#hz").add(new Option(h, h)); });
   py.runPython("list(app.FOODS)").toJs().forEach(function(f){ $("#fd").add(new Option(f, f)); });
   py.runPython("list(app.PATHWAYS.keys())").toJs().forEach(function(p){ $("#pw").add(new Option(p, p)); });
-  CO = pyjson("app.carryover_describe()");
+  SCEN = pyjson("app.scenarios_describe()");
   PROV = pyjson("app.provenance_all()");
-  $("#st-ref").textContent = PROV.filter(function(r){ return !r.assumption && r.source !== "not referenced"; }).length;
+  $("#st-ref").textContent = PROV.filter(function(r){ return !r.assumption; }).length;
   $("#st-asm").textContent = PROV.filter(function(r){ return r.assumption; }).length;
-  $("#scenfig").innerHTML = '<div class="fig">' + scenFig(CO.scenarios) + "</div>";
+  $("#scenfig").innerHTML = '<div class="fig">' + scenFig([{label: "Baseline", ipcc: "today", warming: 0, low: 0, high: 0, region: "no change to storage"}].concat(SCEN.map(function(s){
+    return {label: s.scenario, ipcc: s.reference + " to " + s.horizon, warming: s.air, low: Math.max(0, s.air - 1.645 * s.sd), high: s.air + 1.645 * s.sd, region: "storage +" + fmt(s.storage, 2) + " \u00b0C"}; }))) + "</div>";
   ["run", "sweep", "crun"].forEach(function(id){ $("#" + id).disabled = false; });
   refresh(); renderChemControls();
   engine("Model ready", "ready");
+  setTimeout(renderValidation, 300);
 }
 
 /* ---------------- microbial ---------------- */
@@ -163,7 +163,7 @@ function pctRows(sum){
     return [lab, fmt(sum[k].median), fmt(sum[k].ci_lo), fmt(sum[k].ci_hi)];
   });
 }
-var PCT_HEAD = [{t: "Statistic"}, {t: "Estimate", n: 1}, {t: "95% interval, low", n: 1}, {t: "95% interval, high", n: 1}];
+var PCT_HEAD = [{t: "Statistic"}, {t: "Estimate", n: 1}, {t: "95% uncertainty interval, low", n: 1}, {t: "95% uncertainty interval, high", n: 1}];
 
 $("#run").onclick = function(){
   var h = $("#hz").value, f = $("#fd").value, sc = $("#sc").value, ov = overrides();
@@ -195,7 +195,7 @@ function renderMicro(r){
   html += block("What drives it", '<div class="fig">' + tornado(r.sensitivity, names) + "</div>",
     "Inputs ranked by how strongly they move the result. Teal raises it, amber lowers it.");
   html += block("Result across all servings", table(PCT_HEAD, pctRows(s)),
-    "Most servings carry no hazard, so the lower percentiles are zero. The mean is the figure that scales to a population.");
+    "Each row is a statistic across servings; the interval shows how far it moves across the uncertainty runs. Servings with no hazard give zero, so the lower percentiles are zero. The mean is the figure that scales to a population.");
   if(c && c.p50) html += block("Result in contaminated servings only", table(PCT_HEAD, pctRows(c)));
   if(S) html += block("Under " + S.name, table(PCT_HEAD, pctRows(S.summary)),
     "The scenario raises retail and home storage temperature by " + fmt(S.delta_T_storage, 2) + " \u00b0C and changes nothing else.");
@@ -224,7 +224,6 @@ $("#sweep").onclick = function(){
 /* ---------------- chemical ---------------- */
 var CHEMICALS = ["Aflatoxin M1", "Ochratoxin A", "Deoxynivalenol", "Fumonisins", "T-2 and HT-2 toxins", "Zearalenone"];
 var ROUTE_INTRO = {
-  feed: "Follows a mycotoxin from the cow\u2019s feed into milk and on to the person who drinks it. Each climate scenario uses survey data from the European region whose climate today matches Ireland\u2019s projected one.",
   moe: "Starts from the level measured in the food. Exposure is compared with a health-based value, and the level itself with the EU maximum level where one exists.",
   fsai: "The Food Safety Authority of Ireland screening score. It ranks hazards against each other and says nothing about whether an exposure is of concern."
 };
@@ -238,12 +237,7 @@ function opt(list, sel){ return list.map(function(x){ return '<option' + (x === 
 function fld(id, label, value){ return '<label for="' + id + '">' + label + '</label><input type="text" id="' + id + '" value="' + esc(value || "") + '">'; }
 function renderChemControls(){
   var c = "", f = ($("#cfd") && $("#cfd").value) || "Milk", z = ($("#chz") && $("#chz").value) || "Aflatoxin M1";
-  if(ROUTE === "feed"){
-    c = '<label for="ctx">Mycotoxin in feed</label><select id="ctx">' + opt(CO.toxins) + "</select>" +
-        '<label for="cpop">Who drinks the milk</label><select id="cpop">' +
-        Object.keys(CO.populations).map(function(k){ return '<option value="' + k + '">' + CO.populations[k] + "</option>"; }).join("") + "</select>" +
-        '<p class="hint">Runs the baseline and the three climate scenarios together.</p>';
-  } else {
+  {
     c = '<label for="chz">Contaminant</label><select id="chz">' + opt(CHEMICALS, z) + "</select>" +
         '<label for="cfd">Dairy food</label><select id="cfd">' + opt(["Milk", "Cheese", "Cream", "Butter"], f) + "</select>";
     CHEM = pyjson("import json; json.dumps(app.chemical_describe(" + q(z) + ", " + q(f) + "))");
@@ -273,19 +267,14 @@ function renderChemControls(){
   }
   $("#chemcontrols").innerHTML = c;
   $("#chemintro").innerHTML = '<div class="glass block"><div class="blockhead"><h2>' +
-    {feed: "Feed to milk", moe: "Exposure in food", fsai: "FSAI ranking"}[ROUTE] + '</h2></div><p class="note" style="margin:0">' + ROUTE_INTRO[ROUTE] + "</p></div>";
+    {moe: "Exposure in food", fsai: "FSAI ranking"}[ROUTE] + '</h2></div><p class="note" style="margin:0">' + ROUTE_INTRO[ROUTE] + "</p></div>";
   $("#chemout").innerHTML = "";
   if($("#chz")) $("#chz").onchange = renderChemControls;
   if($("#cfd")) $("#cfd").onchange = renderChemControls;
 }
 $("#crun").onclick = function(){
   busy($("#crun"), "Running the assessment", function(){
-    if(ROUTE === "feed"){
-      var tx = $("#ctx").value, pop = $("#cpop").value;
-      var r = pyjson("app.carryover_run(" + q(tx) + ", " + q(pop) + ")");
-      LAST = {kind: "feed", toxin: tx, result: r}; COSEL = "baseline";
-      renderFeed(r, false);
-    } else if(ROUTE === "moe"){
+    if(ROUTE === "moe"){
       var c = $("#chz").value, f = $("#cfd").value;
       var ov = {concentration: $("#cconc").value.trim(), serving_g: $("#cserv").value.trim(), body_weight: $("#cbw").value.trim(),
                 reference_point: $("#crp").value.trim(), eu_limit: $("#clim").value.trim()};
@@ -305,65 +294,29 @@ $("#crun").onclick = function(){
     }
   }, $("#chemout"));
 };
-var FLOW_ICON = {
-  feed: '<path d="M12 21V9"/><path d="M12 13c-3 0-5-2-5-5 3 0 5 2 5 5Z"/><path d="M12 10c3 0 5-2 5-5-3 0-5 2-5 5Z"/>',
-  cow: '<path d="M5 9c0-2 1.5-4 4-4h6c2.500 0 4 2 4 4v4a7 7 0 0 1-14 0Z"/><path d="M5 8 3 6M19 8l2-2"/><path d="M9.500 15h5"/><circle cx="9.500" cy="10.500" r=".6"/><circle cx="14.500" cy="10.500" r=".6"/>',
-  milk: '<path d="M9 3h6v3l2 3v10a2 2 0 0 1-2 2H9a2 2 0 0 1-2-2V9l2-3Z"/><path d="M7 13h10"/>',
-  person: '<circle cx="12" cy="7" r="3.200"/><path d="M5.500 20c.6-3.600 3.200-5.500 6.500-5.500s5.900 1.900 6.500 5.500"/>'
-};
-function renderFeed(r, keepScroll){
-  var sel = r.scenarios.filter(function(s){ return s.key === COSEL && !s.unavailable; })[0] || r.scenarios.filter(function(s){ return !s.unavailable; })[0];
-  var metab = CO.carry_over[r.toxin].metabolite;
-  var html = doneBanner("Assessment complete", esc(r.toxin) + " in feed, " + esc(r.population_label) + ". " + r.n.toLocaleString() + " iterations for each scenario, seed " + r.seed + ".");
-  html += '<div class="scards">' + r.scenarios.map(function(s, i){
-    if(s.unavailable) return '<div class="scard off"><h4>' + s.label + "</h4><small>" + esc(s.region) + '</small><b>\u2013</b><em>No usable data</em></div>';
-    return '<button class="scard" data-key="' + s.key + '" aria-pressed="' + (s.key === sel.key) + '"><h4>' + s.label + "</h4><small>" + esc(s.region) + "</small>" +
-      '<b style="color:' + (s.hq.mean >= 1 ? C_BAD : (i ? C_WARM : C_BASE)) + '">' + fmt(s.hq.mean, 2) + "</b><em>mean hazard quotient</em></button>";
-  }).join("") + "</div>";
-  var step = function(k, name, v, u){ return '<div class="step"><div class="node"><svg viewBox="0 0 24 24">' + FLOW_ICON[k] + "</svg></div><h4>" + name + '</h4><div class="v">' + v + '</div><div class="u">' + u + "</div></div>"; };
-  html += block(sel.label + ": the route from field to person",
-    '<div class="flow">' + step("feed", "Feed", fmt(sel.feed.mean), "\u00b5g per kg of diet") + step("cow", "Cow", fmt(sel.cow.mean), "\u00b5g eaten per day") +
-      step("milk", "Milk", fmt(sel.milk.mean), "\u00b5g per kg, as " + esc(metab)) + step("person", "Person", fmt(sel.intake.mean), "\u00b5g per kg body weight per day") + "</div>",
-    "Mean values at each step. Select another scenario above to see its route.");
-  var anyPub = r.scenarios.some(function(s){ return s.published; });
-  html += block("Hazard quotient by scenario", '<div class="fig">' + rangeChart(r.scenarios.filter(function(s){ return !s.unavailable; }).map(function(s, i){
-      return {label: s.label, sub: s.ipcc || "today", mean: s.hq.mean, p5: s.hq.p5, p95: s.hq.p95, warm: s.key !== "baseline", pub: s.published}; }),
-      {ref: 1, refLabel: "tolerable intake reached", xlabel: "hazard quotient (intake divided by tolerable daily intake)"}) + "</div>",
-    "Dot: mean. Bar: 5th to 95th percentile." + (anyPub ? " Black triangle: the mean published by Chhaya, Nag and Cummins (2024)." : ""));
-  html += block("Numbers", table(
-    [{t: "Scenario"}, {t: "Milk, \u00b5g/kg", n: 1}, {t: "HQ mean", n: 1}, {t: "HQ 5th", n: 1}, {t: "HQ 95th", n: 1}, {t: "Above 1", n: 1}].concat(sel.eu ? [{t: "Milk above EU level", n: 1}] : []).concat(anyPub ? [{t: "Published HQ mean", n: 1}] : []),
-    r.scenarios.map(function(s){
-      if(s.unavailable) return [s.label, "\u2013", "\u2013", "\u2013", "\u2013", "\u2013"].concat(sel.eu ? ["\u2013"] : []).concat(anyPub ? ["\u2013"] : []);
-      return [s.label, fmt(s.milk.mean), fmt(s.hq.mean), fmt(s.hq.p5), fmt(s.hq.p95), pct(s.above_one)].concat(sel.eu ? [pct(s.eu.fraction_above)] : []).concat(anyPub ? [s.published ? fmt(s.published.mean) : "\u2013"] : []);
-    })), sel.eu ? "EU maximum level for aflatoxin M1 in milk: " + sel.eu.limit + " \u00b5g/kg. A hazard quotient above 1 means intake is above the tolerable daily intake." : "A hazard quotient above 1 means intake is above the tolerable daily intake.");
-  var off = r.scenarios.filter(function(s){ return s.unavailable; });
-  if(off.length) html += '<div class="verdict warn">' + off.map(function(s){ return "<b>" + s.label + ":</b> " + esc(s.unavailable); }).join("<br>") + "</div>";
-  html += block("Feed data used: " + sel.label, table(
-    [{t: "Feed"}, {t: "Share of diet", n: 1}, {t: "Positive samples", n: 1}, {t: "Level, \u00b5g/kg"}, {t: "Source"}],
-    sel.components.map(function(c){ var none = /^no entry/.test(c.source);
-      return [c.component, CO.diet[c.component] + "%", none ? "\u2013" : c.positives + " of " + c.tested, none ? "\u2013" : "<code>" + esc(c.concentration) + "</code>", none ? '<span class="unit">' + esc(c.source) + ", counted as zero</span>" : srcCell(c.source)]; })),
-    "Carry-over into milk: " + esc(r.carry_over) + ". Tolerable daily intake: " + r.tdi_ng + " ng per kg body weight per day.");
-  if(keepScroll){ $("#chemout").innerHTML = html; }
-  else showResults($("#chemout"), html, "Assessment complete. Results are below.");
-}
 function renderMoe(m){
-  var nt = m.route === "non-threshold";
-  var html = doneBanner("Assessment complete", esc(m.contaminant) + " in " + m.food.toLowerCase() + ", " + m.n_variability.toLocaleString() + " \u00d7 " + m.n_uncertainty + " iterations, seed " + m.seed + ".");
-  var t = tile("Median exposure", fmt(m.exposure.median), m.exposure.units) + tile("95th percentile exposure", fmt(m.exposure.p95), m.exposure.units);
-  if(nt && m.moe) t += tile("Median margin of exposure", fmt(m.moe.median, 3), pct(m.moe.fraction_below_target) + " below the target of 10,000", m.moe.fraction_below_target > .5 ? "bad" : "");
+  var nt = m.route === "non-threshold", pf = m.potency_factor;
+  var html = doneBanner("Assessment complete", esc(m.contaminant) + " in " + m.food.toLowerCase() + ", " + m.n_variability.toLocaleString() + " individuals \u00d7 " + m.n_uncertainty + " uncertainty runs, seed " + m.seed + ".");
+  var t = tile("Median exposure", fmt(m.exposure.median), m.exposure.units + (pf !== 1 ? ", as measured" : "")) + tile("95th percentile exposure", fmt(m.exposure.p95), m.exposure.units);
+  if(nt && m.moe) t += tile("Median margin of exposure", fmt(m.moe.median, 3), "5th percentile " + fmt(m.moe.p5, 3), m.moe.fraction_below_target > .5 ? "bad" : "") +
+                       tile("Margin of exposure below 10,000", pct(m.moe.fraction_below_target), "of simulated exposures", m.moe.fraction_below_target >= .05 ? "bad" : "ok");
   else t += tile("Above the guidance value", pct(m.rcr.p_exceed), "of simulated exposures", m.rcr.p_exceed >= .05 ? "bad" : "ok");
-  if(m.eu_limit) t += tile("Above the EU maximum level", pct(m.eu_limit.fraction_above), "limit " + m.eu_limit.limit + " " + m.eu_limit.units, m.eu_limit.fraction_above >= .05 ? "bad" : "ok");
+  if(m.eu_limit) t += tile("Food levels above the EU maximum", pct(m.eu_limit.fraction_above), "limit " + m.eu_limit.limit + " " + m.eu_limit.units, m.eu_limit.fraction_above >= .05 ? "bad" : "ok");
   html += '<div class="tiles">' + t + "</div>";
-  html += '<div class="verdict' + (m.rcr.p_exceed >= .05 ? " warn" : "") + '"><b>Health-based check:</b> exposure ' + esc(m.rcr.status) + ". Reference: " +
+  var warn = nt ? (m.moe && m.moe.fraction_below_target >= .05) : m.rcr.p_exceed >= .05;
+  html += '<div class="verdict' + (warn ? " warn" : "") + '"><b>Health-based check:</b> ' + esc(m.rcr.status) + ". Reference point: " +
     m.reference_point_name.toUpperCase() + " " + m.reference_point + " " + esc(m.reference_point_units) + " (" + esc(m.reference_point_source) + ")." +
-    (m.eu_limit ? "<br><b>Regulatory check:</b> " + pct(m.eu_limit.fraction_above) + " of simulated levels in the food lie above the EU maximum level (" + esc(m.eu_limit.source) + "). The two checks answer different questions and are not combined." : "") + "</div>";
-  html += block("Spread of exposure", '<div class="fig">' + histChart(m.histogram, null, {xlabel: "exposure, " + m.exposure.units,
+    (pf !== 1 ? " Exposure is multiplied by a relative potency factor of " + pf + " before the comparison (" + esc(m.potency_source) + ")." : "") +
+    (m.eu_limit ? "<br><b>Regulatory check:</b> " + pct(m.eu_limit.fraction_above) + " of simulated levels in the food lie above the EU maximum level (" + esc(m.eu_limit.source) + ")." : "") +
+    "<br>Both figures are shares of simulated values. Neither is a count of illness cases or of non-compliant products on the market, and the two checks are not combined.</div>";
+  html += block("Spread of exposure", '<div class="fig">' + histChart(m.histogram, null, {xlabel: "exposure as measured, " + m.exposure.units,
     lines: nt ? [] : [{x: m.reference_point, label: "guidance value"}]}) + "</div>");
-  var rows = [["Exposure, median", fmt(m.exposure.median)], ["Exposure, mean", fmt(m.exposure.mean)], ["Exposure, 95th percentile", fmt(m.exposure.p95)], ["Exposure, 99th percentile", fmt(m.exposure.p99)],
-    ["Risk characterisation ratio, median", fmt(m.rcr.median)], ["Risk characterisation ratio, 95th percentile", fmt(m.rcr.p95)]];
-  if(m.moe) rows.push(["Margin of exposure, 5th percentile", fmt(m.moe.p5, 3)]);
+  var rows = [["Exposure, median", fmt(m.exposure.median)], ["Exposure, mean", fmt(m.exposure.mean)], ["Exposure, 95th percentile", fmt(m.exposure.p95)], ["Exposure, 99th percentile", fmt(m.exposure.p99)]];
+  if(pf !== 1) rows.push(["Potency-adjusted exposure, median", fmt(m.exposure_equivalent.median)], ["Potency-adjusted exposure, 95th percentile", fmt(m.exposure_equivalent.p95)]);
+  if(m.moe) rows.push(["Margin of exposure, median", fmt(m.moe.median, 3)], ["Margin of exposure, 5th percentile", fmt(m.moe.p5, 3)]);
+  rows.push(["Risk characterisation ratio, median", fmt(m.rcr.median)], ["Risk characterisation ratio, 95th percentile", fmt(m.rcr.p95)]);
   if(m.scenario) rows.push(["Scenario " + m.scenario.name + ", shift in level", "+" + fmt(m.scenario.log10_shift, 2) + " log\u2081\u2080"]);
-  html += block("Numbers", table([{t: "Quantity"}, {t: "Value", n: 1}], rows), "Occurrence data: " + esc(m.concentration_source) + ".");
+  html += block("Numbers", table([{t: "Quantity"}, {t: "Value", n: 1}], rows), "Exposure in " + m.exposure.units + ". Occurrence data: " + esc(m.concentration_source) + ". The risk characterisation ratio is a screening ratio, where 1 marks the reference; it is not a probability of illness.");
   showResults($("#chemout"), html, "Assessment complete. Results are below.");
 }
 
@@ -371,10 +324,9 @@ function renderMoe(m){
 function addToCompare(){
   if(!LAST) return;
   var r = LAST.result, e = null;
-  if(LAST.kind === "micro") e = {group: r.quantity, label: LAST.hazard + ", " + LAST.food.toLowerCase(), sub: LAST.pathway.toLowerCase(), mean: r.baseline.summary.mean.median, p5: r.baseline.summary.mean.ci_lo, p95: r.baseline.summary.mean.ci_hi};
-  if(LAST.kind === "sweep") e = {group: r.quantity, label: LAST.hazard + ", " + LAST.food.toLowerCase(), sub: "baseline of a scenario run", mean: r.rows[0].mean};
-  if(LAST.kind === "feed") r.scenarios.forEach(function(s){ if(!s.unavailable) RUNS.push({group: "hazard quotient", label: r.toxin + ", " + s.label.toLowerCase(), sub: r.population_label, mean: s.hq.mean, p5: s.hq.p5, p95: s.hq.p95, warm: s.key !== "baseline"}); });
-  if(LAST.kind === "moe") e = {group: "risk characterisation ratio", label: LAST.contaminant + ", " + LAST.food.toLowerCase(), sub: "exposure in food", mean: r.rcr.median, p95: r.rcr.p95};
+  if(LAST.kind === "micro") e = {group: r.quantity, label: LAST.hazard + ", " + LAST.food.toLowerCase(), sub: "baseline, " + LAST.pathway.toLowerCase() + ", mean per serving, seed " + r.seed, mean: r.baseline.summary.mean.median, p5: r.baseline.summary.mean.ci_lo, p95: r.baseline.summary.mean.ci_hi};
+  if(LAST.kind === "sweep") e = {group: r.quantity, label: LAST.hazard + ", " + LAST.food.toLowerCase(), sub: "baseline, " + LAST.pathway.toLowerCase() + ", mean per serving, seed " + r.seed, mean: r.rows[0].mean};
+  if(LAST.kind === "moe") e = {group: "risk characterisation ratio", label: LAST.contaminant + ", " + LAST.food.toLowerCase(), sub: "exposure in food, median" + (r.potency_factor !== 1 ? ", potency-adjusted" : ""), mean: r.rcr.median};
   if(LAST.kind === "fsai") e = {group: "FSAI ordinal score", label: LAST.contaminant + ", " + LAST.food.toLowerCase(), sub: "ordinal: rank only", mean: r.score};
   if(e) RUNS.push(e);
   toast("Added. " + RUNS.length + " result" + (RUNS.length > 1 ? "s" : "") + " in Compare.");
@@ -385,37 +337,99 @@ function renderCompare(){
   $("#cmpout").innerHTML = '<div class="sheet">' + Object.keys(groups).map(function(g){
     var rows = groups[g].slice().sort(function(a, b){ return b.mean - a.mean; });
     return block(g.charAt(0).toUpperCase() + g.slice(1), '<div class="fig">' + rangeChart(rows, {xlabel: g, ref: /quotient|ratio/.test(g) ? 1 : null, refLabel: "reference reached"}) + "</div>" +
-      table([{t: "Rank", n: 1}, {t: "Run"}, {t: "Detail"}, {t: "Value", n: 1}], rows.map(function(r, i){ return [i + 1, esc(r.label), '<span class="unit">' + esc(r.sub || "") + "</span>", fmt(r.mean)]; })),
+      table([{t: "Rank", n: 1}, {t: "Run"}, {t: "Scenario, population and statistic"}, {t: "Value", n: 1}, {t: "Range", n: 1}], rows.map(function(r, i){ return [i + 1, esc(r.label), '<span class="unit">' + esc(r.sub || "") + "</span>", fmt(r.mean), r.p5 > 0 && r.p95 > 0 ? fmt(r.p5) + " to " + fmt(r.p95) : "\u2013"]; })),
       "Ranked from highest to lowest. Results that measure different things are never placed on one scale.");
   }).join("") + '<div><button class="btn glass" id="cmpclear">Clear the comparison</button></div></div>';
   $("#cmpclear").onclick = function(){ RUNS = []; renderCompare(); };
 }
 
-/* ---------------- provenance ---------------- */
+/* ---------------- sources and references ---------------- */
+var PARAM_NAMES = {prevalence: "Prevalence", c_init: "Initial level", c_max: "Maximum population", shelf_life: "Shelf life", serving_g: "Serving size",
+  T_min: "Minimum growth temperature", b: "Growth rate coefficient b", pH_min: "Minimum pH", pH_opt: "Optimum pH", pH_max: "Maximum pH", a_w_min: "Minimum water activity",
+  pH: "pH of the food", a_w: "Water activity of the food", D_ref: "D value", T_ref: "Reference temperature", z_value: "z value", r: "Dose-response r", alpha: "Dose-response \u03b1",
+  n50: "Dose-response N50", hbgv: "Health-based guidance value", bmdl10: "BMDL10", eu_limit: "EU maximum level", potency_factor: "Relative potency factor",
+  concentration: "Level in food", body_weight: "Body weight", T_retail: "Retail temperature", T_domestic: "Home fridge temperature", moe_target: "Margin of exposure target",
+  route: "Assessment route", model: "Dose-response model", endpoint_class: "Endpoint", frequency_per_year: "Eating occasions per year"};
+function unitText(u){ return esc(String(u || "").replace(/^-$/, "").replace(/ug/g, "\u00b5g").replace(/degC/g, "\u00b0C").replace(/log10/g, "log\u2081\u2080").replace(/bw/g, "body weight")); }
+function refCell(r){
+  if(r.assumption) return '<span class="src asm">Model assumption</span>';
+  if(!r.refs.length) return '<span class="src no">Source verification pending</span>';
+  return r.refs.map(function(x){
+    return x.url ? '<a href="' + esc(x.url) + '" target="_blank" rel="noopener" title="' + esc(x.citation) + '">' + esc(x.label) + "</a>" : '<span title="' + esc(x.citation) + '">' + esc(x.label) + "</span>";
+  }).join("; ") + (r.locator ? ', <span class="unit">' + esc(r.locator) + "</span>" : "");
+}
+function useCell(r){
+  var n = r.assumption ? (r.basis + (r.note ? ". " + r.note : "")) : (r.note || "\u2014");
+  var tag = r.evidence === "Cited, verification pending" ? '<span class="pill warm">Source verification pending</span> ' : "";
+  return tag + '<span class="usenote">' + esc(n) + "</span>";
+}
 function renderProv(){
   if(!PROV) return;
   if(!$("#provq")){
-    var hz = {}; PROV.forEach(function(r){ hz[r.hazard] = 1; });
-    $("#provbody").innerHTML = '<div class="tools"><input id="provq" type="search" placeholder="Search a hazard, parameter or source" aria-label="Search the parameter table">' +
-      '<select id="provh" aria-label="Hazard"><option value="">All hazards</option>' + Object.keys(hz).sort().map(function(h){ return "<option>" + esc(h) + "</option>"; }).join("") + "</select>" +
-      '<select id="provk" aria-label="Kind of source"><option value="">Citations and assumptions</option><option value="c">Citations only</option><option value="a">Assumptions only</option></select></div>' +
-      '<div class="glass block"><div class="blockhead"><h2>Parameter table</h2><span class="quiet" id="provn"></span></div><div id="provt"></div></div>';
-    ["provq", "provh", "provk"].forEach(function(i){ $("#" + i).oninput = drawProv; });
+    var hz = {}, fd = {}; PROV.forEach(function(r){ hz[r.hazard] = 1; fd[r.food] = 1; });
+    var sel = function(id, label, all, list){ return '<select id="' + id + '" aria-label="' + label + '"><option value="">' + all + "</option>" + list.map(function(h){ return '<option value="' + esc(h) + '">' + (h === "*" ? "Applies to all" : esc(h)) + "</option>"; }).join("") + "</select>"; };
+    $("#provbody").innerHTML = '<div class="tools"><input id="provq" type="search" placeholder="Search a hazard, parameter, author or DOI" aria-label="Search the sources">' +
+      sel("provf", "Food", "All foods", Object.keys(fd).sort()) + sel("provh", "Hazard", "All hazards", Object.keys(hz).sort()) +
+      sel("provk", "Evidence", "All evidence", ["Cited", "Cited, verification pending", "Model assumption"]) +
+      '<button class="btn glass small" id="provcsv">Download CSV</button><button class="btn glass small" id="provbib">Download BibTeX</button></div>' +
+      '<div class="glass block"><div class="blockhead"><h2>Model inputs</h2><span class="quiet" id="provn"></span></div><div id="provt"></div></div>' +
+      '<div class="glass block" style="margin-top:18px"><div class="blockhead"><h2>Bibliography</h2><span class="quiet" id="bibn"></span></div><ol class="bib" id="bib"></ol></div>';
+    ["provq", "provf", "provh", "provk"].forEach(function(i){ $("#" + i).oninput = drawProv; });
+    $("#provcsv").onclick = function(){
+      var q2 = function(v){ return '"' + String(v === null || v === undefined ? "" : v).replace(/"/g, '""') + '"'; };
+      var csv = ["Food,Hazard,Parameter,Model input,Unit,Reference,Link,Locator,Evidence,Use in model"].concat(provRows().map(function(r){
+        return [r.food, r.hazard, r.parameter, r.value, r.units, r.assumption ? "Model assumption" : r.refs.map(function(x){ return x.citation || x.label; }).join("; "),
+                r.refs.map(function(x){ return x.url; }).join(" "), r.locator, r.evidence, r.assumption ? r.basis + ". " + r.note : r.note].map(q2).join(","); })).join("\n");
+      save("CheMiRisk sources.csv", csv, "text/csv");
+    };
+    $("#provbib").onclick = function(){
+      var done = {}, out = [];
+      PROV.forEach(function(r){ r.refs.forEach(function(x){
+        if(!x.citation || done[x.key]) return; done[x.key] = 1;
+        var m = x.citation.match(/^(.*?)\s*\((\d{4})\)\.?\s*(.*)$/) || [0, "", "", x.citation];
+        out.push("@misc{" + x.key.replace(/[^A-Za-z0-9_]/g, "") + ",\n  author = {" + m[1].replace(/;\s*/g, " and ") + "},\n  year = {" + m[2] + "},\n  title = {" + m[3].replace(/[{}]/g, "") + "}" + (x.url ? ",\n  url = {" + x.url + "}" : "") + "\n}"); }); });
+      save("CheMiRisk references.bib", out.join("\n\n"), "text/plain");
+    };
+    var seen = {}, bib = [];
+    PROV.forEach(function(r){ r.refs.forEach(function(x){ if(x.citation && !seen[x.key]){ seen[x.key] = 1; bib.push(x); } }); });
+    bib.sort(function(a2, b2){ return a2.citation.localeCompare(b2.citation); });
+    $("#bibn").textContent = bib.length + " references";
+    $("#bib").innerHTML = bib.map(function(x){ return "<li>" + esc(x.citation) + (x.url ? ' <a href="' + esc(x.url) + '" target="_blank" rel="noopener">Open source</a>' : "") + (x.lead ? ' <span class="pill warm">Link proposed in review, not yet checked</span>' : "") + "</li>"; }).join("");
   }
   drawProv();
 }
-function drawProv(){
-  var s = $("#provq").value.toLowerCase(), h = $("#provh").value, k = $("#provk").value;
-  var rows = PROV.filter(function(r){
+function provRows(){
+  var s = $("#provq").value.toLowerCase(), f = $("#provf").value, h = $("#provh").value, k = $("#provk").value;
+  return PROV.filter(function(r){
+    if(f && r.food !== f) return false;
     if(h && r.hazard !== h) return false;
-    if(k === "a" && !r.assumption) return false;
-    if(k === "c" && r.assumption) return false;
-    return !s || (r.hazard + " " + r.food + " " + r.parameter + " " + r.source + " " + r.notes).toLowerCase().indexOf(s) >= 0;
+    if(k && r.evidence !== k) return false;
+    return !s || (r.hazard + " " + r.food + " " + r.parameter + " " + (PARAM_NAMES[r.parameter] || "") + " " + r.note + " " + r.refs.map(function(x){ return x.label + " " + x.citation + " " + x.url; }).join(" ")).toLowerCase().indexOf(s) >= 0;
   });
-  $("#provn").textContent = rows.length + " of " + PROV.length + " values";
-  $("#provt").innerHTML = table([{t: "Hazard"}, {t: "Food"}, {t: "Parameter"}, {t: "Value"}, {t: "Units"}, {t: "Source"}, {t: "How it was read"}],
-    rows.slice(0, 400).map(function(r){ return [r.hazard === "*" ? "All" : esc(r.hazard), r.food === "*" ? "All" : esc(r.food), esc(r.parameter), "<code>" + esc(r.value) + "</code>",
-      '<span class="unit">' + esc(r.units) + "</span>", srcCell(r.source) + (r.page && !r.assumption ? ' <span class="unit">' + esc(r.page) + "</span>" : ""), '<span class="unit">' + esc(r.read_level) + "</span>"]; }));
+}
+function drawProv(){
+  var rows = provRows();
+  $("#provn").textContent = rows.length + " of " + PROV.length + " inputs";
+  $("#provt").innerHTML = table([{t: "Food"}, {t: "Hazard"}, {t: "Parameter"}, {t: "Model input"}, {t: "Unit"}, {t: "Reference"}, {t: "Use in model"}],
+    rows.slice(0, 400).map(function(r){ return [r.food === "*" ? "All" : esc(r.food), r.hazard === "*" ? "All" : "<i>" + esc(r.hazard) + "</i>",
+      '<span title="' + esc(r.parameter) + '">' + esc(PARAM_NAMES[r.parameter] || r.parameter.replace(/_/g, " ")) + "</span>", r.value === "" ? '<span class="unit">not set</span>' : "<code>" + esc(r.value) + "</code>",
+      '<span class="unit">' + unitText(r.units) + "</span>", refCell(r), useCell(r)]; }));
+}
+function save(name, text, type){
+  try {
+    var a2 = document.createElement("a"); a2.href = URL.createObjectURL(new Blob([text], {type: type}));
+    a2.download = name; document.body.appendChild(a2); a2.click(); a2.remove(); toast("Downloaded " + name + ".");
+  } catch(e){ toast("Downloading is not available in this preview.", "bad"); }
+}
+
+/* ---------------- climate scenarios, shown under Methods ---------------- */
+function renderValidation(){
+  try {
+    $("#validation").innerHTML = '<div class="glass block" style="max-width:860px;margin:0 auto 18px"><div class="blockhead"><h2>Climate scenarios</h2></div>' +
+      '<p class="note">A scenario changes one declared input and nothing else, and its result is always shown beside the baseline. For microbial hazards, a share of the change in air temperature is added to retail and home storage temperature, and growth then follows the same model as the baseline. For aflatoxin M1 in milk, the level in the food is shifted on the log scale. The values below are illustrative settings, labelled as model assumptions, and can be replaced with a projection of your choice.</p>' +
+      table([{t: "Scenario"}, {t: "Period"}, {t: "Air warming, \u00b0C", n: 1}, {t: "Share reaching storage", n: 1}, {t: "Storage warming, \u00b0C", n: 1}, {t: "Aflatoxin M1 shift, log\u2081\u2080", n: 1}],
+        SCEN.map(function(s){ return [s.scenario, s.reference + " to " + s.horizon, "+" + s.air, s.k, "+" + fmt(s.storage, 2), s.afm1_log10 === null ? "\u2013" : "+" + s.afm1_log10]; })) + "</div>";
+  } catch(e){}
 }
 
 /* ---------------- report ---------------- */
@@ -452,50 +466,35 @@ function buildReport(L){
     body += sec("Question") + "<p>How does the " + r.quantity + " change across the climate scenarios?</p>";
     body += sec("Result") + rtable([{t: "Scenario"}, {t: "Storage warming, \u00b0C", n: 1}, {t: "Mean", n: 1}, {t: "95th percentile", n: 1}, {t: "Against baseline", n: 1}],
       r.rows.map(function(x){ return [x.scenario, fmt(x.delta_T, 2), fmt(x.mean), fmt(x.p95), x.fold ? "\u00d7 " + fmt(x.fold, 3) : "\u2013"]; }));
-  } else if(L.kind === "feed"){
-    title = r.toxin + ", feed to milk";
-    body += sec("Question") + "<p>How much " + esc(r.toxin) + " in dairy feed reaches " + esc(r.population_label) + " through milk, today and under three climate scenarios?</p>";
-    body += sec("Method") + "<p>The chain follows Chhaya, Nag and Cummins (2024): prevalence and level in maize, barley, wheat and silage, weighted by the Irish dairy diet; daily feed intake; a toxin-specific carry-over into milk; milk yield; and milk intake and body weight. Each scenario takes its occurrence data from the European region named below. " +
-      r.n.toLocaleString() + " iterations for each scenario, seed " + r.seed + ". Carry-over: " + esc(r.carry_over) + ". Tolerable daily intake: " + r.tdi_ng + " ng per kg body weight per day.</p>";
-    body += sec("Result") + '<div class="fig">' + rangeChart(r.scenarios.filter(function(x){ return !x.unavailable; }).map(function(x){ return {label: x.label, sub: x.region, mean: x.hq.mean, p5: x.hq.p5, p95: x.hq.p95, warm: x.key !== "baseline", pub: x.published}; }),
-      {ref: 1, refLabel: "tolerable intake reached", xlabel: "hazard quotient"}) + "</div>" +
-      rtable([{t: "Scenario"}, {t: "Region"}, {t: "Milk, \u00b5g/kg", n: 1}, {t: "HQ mean", n: 1}, {t: "HQ 5th", n: 1}, {t: "HQ 95th", n: 1}, {t: "Above 1", n: 1}],
-        r.scenarios.map(function(x){ return x.unavailable ? [x.label, esc(x.region), "\u2013", "\u2013", "\u2013", "\u2013", "\u2013"] : [x.label, esc(x.region), fmt(x.milk.mean), fmt(x.hq.mean), fmt(x.hq.p5), fmt(x.hq.p95), pct(x.above_one)]; }));
-    r.scenarios.forEach(function(x){ if(x.unavailable) body += "<p><b>" + x.label + " not run.</b> " + esc(x.unavailable) + "</p>"; });
-    body += sec("Feed data and their sources");
-    r.scenarios.forEach(function(x){ if(x.unavailable) return;
-      body += "<p><b>" + x.label + "</b>, " + esc(x.region) + "</p>" + rtable([{t: "Feed"}, {t: "Positive samples", n: 1}, {t: "Level, \u00b5g/kg"}, {t: "Source"}],
-        x.components.map(function(c){ var none = /^no entry/.test(c.source); return [c.component, none ? "\u2013" : c.positives + " of " + c.tested, none ? "\u2013" : esc(c.concentration), esc(c.source) + (none ? ", counted as zero" : "")]; })); });
   } else if(L.kind === "moe"){
     title = L.contaminant + " in " + L.food.toLowerCase() + ", exposure";
     body += sec("Question") + "<p>Is dietary exposure to " + esc(L.contaminant) + " from " + L.food.toLowerCase() + " of concern against its reference value" + (r.eu_limit ? ", and do levels in the food meet the EU maximum level" : "") + "?</p>";
-    body += sec("Result") + kv([["Median exposure, " + r.exposure.units, fmt(r.exposure.median)], ["95th percentile", fmt(r.exposure.p95)], ["Above the reference value", pct(r.rcr.p_exceed)]]) +
-      "<p>Exposure " + esc(r.rcr.status) + ". Reference: " + r.reference_point_name.toUpperCase() + " " + r.reference_point + " " + esc(r.reference_point_units) + " (" + esc(r.reference_point_source) + ").</p>" +
+    body += sec("Result") + kv([["Median exposure, " + r.exposure.units, fmt(r.exposure.median)], ["95th percentile", fmt(r.exposure.p95)], [r.moe ? "Margin of exposure below 10,000" : "Above the guidance value", pct(r.moe ? r.moe.fraction_below_target : r.rcr.p_exceed)]]) +
+      "<p>" + esc(r.rcr.status) + (r.potency_factor !== 1 ? ", after a relative potency factor of " + r.potency_factor : "") + ". Reference point: " + r.reference_point_name.toUpperCase() + " " + r.reference_point + " " + esc(r.reference_point_units) + " (" + esc(r.reference_point_source) + ").</p>" +
       (r.eu_limit ? "<p>" + pct(r.eu_limit.fraction_above) + " of simulated levels lie above the EU maximum level of " + r.eu_limit.limit + " " + r.eu_limit.units + " (" + esc(r.eu_limit.source) + ").</p>" : "") +
       '<div class="fig">' + histChart(r.histogram, null, {xlabel: "exposure, " + r.exposure.units}) + "</div>";
-    body += sec("Inputs") + rtable([{t: "Input"}, {t: "Value"}], Object.keys(L.inputs).map(function(k){ return [k.replace(/_/g, " "), esc(L.inputs[k] || "\u2013")]; })) + "<p>Occurrence data: " + esc(r.concentration_source) + ".</p>";
+    body += sec("Inputs") + rtable([{t: "Input"}, {t: "Value"}], Object.keys(r.inputs_used).map(function(k){ return [k.replace(/_/g, " "), esc(r.inputs_used[k] === "" ? "\u2013" : r.inputs_used[k])]; })) + "<p>Occurrence data: " + esc(r.concentration_source) + ".</p>";
   } else {
     title = L.contaminant + " in " + L.food.toLowerCase() + ", FSAI score";
     body += sec("Result") + kv([["Score", fmt(r.score, 4)], ["Exposure, E", r.E], ["Toxicity, T", r.T]]) + "<p>" + esc(r.note) + "</p>";
   }
-  body += sec("Reading this report") + "<p>Results are relative and depend on the stated inputs. They are for ranking hazards and for seeing the direction a scenario moves them, not for predicting cases. Values marked as assumptions are listed on the Provenance page of the tool.</p>";
+  body += sec("Reading this report") + "<p>Results are relative and depend on the stated inputs. They are for ranking hazards and for seeing the direction a scenario moves them, not for predicting cases. Values marked as assumptions, and sources still awaiting verification, are listed on the Sources page of the tool.</p>";
   return "<header><div><h1>" + esc(title) + "</h1><p>CheMiRisk risk assessment report</p></div><div class=\"meta\">" + when + "<br>" + esc($("#ver").textContent) + "</div></header>" + body;
 }
 $("#rback").onclick = function(){ go(BACK); };
+$("#rjson").onclick = function(){
+  var rec = {tool: "CheMiRisk", versions: $("#ver").textContent, created: new Date().toISOString(), run: LAST};
+  save("CheMiRisk run record.json", JSON.stringify(rec, null, 2), "application/json");
+};
 $("#rprint").onclick = function(){ try { window.print(); } catch(e){ toast("Printing is not available in this preview.", "bad"); } };
 $("#rcopy").onclick = function(){
   var t = $("#reportbody").innerText;
   (navigator.clipboard ? navigator.clipboard.writeText(t) : Promise.reject()).then(function(){ toast("Report text copied."); }, function(){ toast("Copying is not available here.", "bad"); });
 };
 $("#rsave").onclick = function(){
-  try {
-    var css = ".report{font-family:Segoe UI,Arial,sans-serif;max-width:860px;margin:40px auto;color:#10262c}" + Array.prototype.map.call(document.styleSheets, function(ss){
-      try { return Array.prototype.map.call(ss.cssRules, function(r){ return /^\.report|^\.fig/.test(r.selectorText || "") ? r.cssText : ""; }).join(""); } catch(e){ return ""; } }).join("");
-    var doc = "<!DOCTYPE html><html lang=\"en\"><head><meta charset=\"utf-8\"><title>CheMiRisk report</title><style>" + css + "</style></head><body><article class=\"report\">" + $("#reportbody").innerHTML + "</article></body></html>";
-    var a = document.createElement("a"); a.href = URL.createObjectURL(new Blob([doc], {type: "text/html"}));
-    a.download = "CheMiRisk report.html"; document.body.appendChild(a); a.click(); a.remove();
-    toast("Report downloaded.");
-  } catch(e){ toast("Downloading is not available in this preview.", "bad"); }
+  var css = ".report{font-family:Segoe UI,Arial,sans-serif;max-width:860px;margin:40px auto;color:#10262c}" + Array.prototype.map.call(document.styleSheets, function(ss){
+    try { return Array.prototype.map.call(ss.cssRules, function(r){ return /^\.report|^\.fig/.test(r.selectorText || "") ? r.cssText : ""; }).join(""); } catch(e){ return ""; } }).join("");
+  save("CheMiRisk report.html", "<!DOCTYPE html><html lang=\"en\"><head><meta charset=\"utf-8\"><title>CheMiRisk report</title><style>" + css + "</style></head><body><article class=\"report\">" + $("#reportbody").innerHTML + "</article></body></html>", "text/html");
 };
 
 boot().catch(function(e){

@@ -1,6 +1,8 @@
 @echo off
 rem Sends this folder to github.com/TalariGopi/chemirisk. Double-click to run.
 cd /d "%~dp0"
+rem Files removed in version 0.5.0
+del chemirisk\carryover.py data\feed_occurrence.csv data\feed_occurrence_withheld.csv 2>nul
 set LOG=push-log.txt
 echo Started %date% %time% > %LOG%
 if not exist .git git init -b main >> %LOG% 2>&1

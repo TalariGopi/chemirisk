@@ -262,55 +262,10 @@ def test_microbial_hazard_does_get_the_storage_function():
     assert fn.affected_input == "storage_temperature"
 
 
-# ---------- feed-to-milk carry-over, checked against a published result ----------
-
-def test_reproduces_chhaya_2024_aflatoxin_baseline():
-    """The carry-over chain must reproduce a published risk ranking.
-
-    Chhaya et al. (2024), Environmental Research 245:117979, report a hazard
-    quotient for aflatoxin in milk for Irish adults under the baseline scenario
-    of mean 0.07, 5th percentile 0.004 and 95th percentile 0.26. The chain here
-    was written from the paper's method and its cited inputs, not fitted to the
-    answer, so reproducing those three numbers is an external check on the
-    whole chemical route from the field to the hazard quotient.
-    """
-    from chemirisk.carryover import FeedContamination, absent, run_chain
-    feed = [
-        FeedContamination("maize", 2, 6, "Uniform(1, 2)", "FSAI2015"),
-        absent("barley", "FSAI2015"),
-        absent("wheat", "FSAI2015"),
-        absent("silage", "McElhinney2016"),
-    ]
-    s = run_chain("Aflatoxin B1", feed, "baseline", "adult", n=300_000).summary()
-    assert abs(s["hq_mean"] - 0.07) < 0.01
-    assert abs(s["hq_p05"] - 0.004) < 0.002
-    assert abs(s["hq_p95"] - 0.26) < 0.03
 
 
-def test_a_feed_component_cannot_be_silently_skipped():
-    """Leaving a component out must raise, not quietly contribute zero."""
-    from chemirisk.carryover import FeedContamination, run_chain
-    feed = [FeedContamination("maize", 2, 6, "Uniform(1, 2)", "FSAI2015")]
-    with pytest.raises(KeyError):
-        run_chain("Aflatoxin B1", feed, "baseline", "adult", n=1000)
 
 
-def test_a_toxin_without_a_reference_point_is_refused():
-    from chemirisk.carryover import FeedContamination, absent, run_chain
-    feed = [FeedContamination("maize", 1, 10, "Uniform(1, 2)", "X"),
-            absent("barley", "X"), absent("wheat", "X"), absent("silage", "X")]
-    with pytest.raises(KeyError):
-        run_chain("Patulin", feed, "baseline", "adult", n=1000)
-
-
-def test_lognormal_conversion_matches_the_published_moments():
-    """The published lognormals are on the arithmetic scale, not the log one."""
-    import numpy as np
-    from chemirisk.carryover import lognormal_from_mean_sd
-    rng = np.random.default_rng(7)
-    x = lognormal_from_mean_sd(169, 190).sample(400_000, rng)
-    assert abs(x.mean() - 169) < 3
-    assert abs(x.std() - 190) < 6
 
 
 # ---------- the update overlay and the assumption label ----------
@@ -318,7 +273,7 @@ def test_lognormal_conversion_matches_the_published_moments():
 def test_overlay_replaces_base_rows_without_editing_the_base_file():
     base = ParameterTable.load(overlay=False)
     full = ParameterTable.load()
-    assert len(base.rows) == len(full.rows)
+    assert len(full.rows) >= len(base.rows)
     assert any(not p.is_sourced for p in base.rows)
     assert all(p.is_sourced for p in full.rows)
 
@@ -333,36 +288,10 @@ def test_an_assumption_is_never_presented_as_a_citation():
     assert "Assumption" not in t.bibliography()
 
 
-# ---------- feed occurrence table and scenario runs ----------
-
-def test_most_likely_scenario_reproduces_chhaya_2024():
-    """A second published result: aflatoxin, Irish adults, most-likely scenario,
-    hazard quotient mean 0.12, 5th percentile 0.005, 95th percentile 0.43."""
-    from chemirisk import carryover as CO
-    s = CO.run_chain("Aflatoxin B1", CO.feed_for("Aflatoxin B1", "likely"),
-                     "likely", "adult", n=300_000).summary()
-    assert abs(s["hq_mean"] - 0.12) < 0.015
-    assert abs(s["hq_p05"] - 0.005) < 0.002
-    assert abs(s["hq_p95"] - 0.43) < 0.04
 
 
-def test_a_row_with_more_positives_than_samples_is_withheld():
-    from chemirisk import carryover as CO
-    with pytest.raises(LookupError):
-        CO.feed_for("Ochratoxin A", "worst")
 
 
-def test_a_scenario_with_no_reported_occurrence_is_unavailable():
-    from chemirisk import carryover as CO
-    with pytest.raises(LookupError):
-        CO.feed_for("Aflatoxin B1", "best")
-
-
-def test_every_feed_row_parses_and_counts_are_consistent():
-    from chemirisk import carryover as CO
-    for r in CO.load_feed_table():
-        assert 0 <= int(r["positives"]) <= int(r["tested"])
-        CO.feed_spec(r["concentration"])
 
 
 # ---------- the interface entry points, for every hazard and food ----------
@@ -389,22 +318,53 @@ def test_every_hazard_and_food_runs_from_the_interface():
             try:
                 out = json.loads(app.run(hazard, food, "{}", "", 300, 20))
             except MissingParameter:
-                # A stated refusal: the pair has no occurrence data, and the
-                # tool asks for it instead of assuming a value.
                 refused.append((hazard, food))
                 continue
             assert "baseline" in out, (hazard, food)
             ran += 1
-    assert ran >= 30
-    assert all(h == "Listeria innocua" for h, _ in refused)
+    assert ran == 40 and not refused
 
 
-def test_feed_route_runs_for_every_toxin_and_flags_what_is_withheld():
+
+# ---------- corrections made after the December 2026 review ----------
+
+def test_aflatoxin_m1_potency_is_applied_exactly_once():
+    """EFSA (2020): AFM1 has a potency of 0.1 relative to AFB1. An AFM1 intake
+    of 0.000022 ug/kg bw/day is 0.0000022 AFB1-equivalent, MOE about 181,818."""
     import json
     app = _app()
-    for toxin in app.CO.TOXINS:
-        out = json.loads(app.carryover_run(toxin, "adult", 20000))
-        assert len(out["scenarios"]) == 4
-    aflatoxin = json.loads(app.carryover_run("Aflatoxin B1", "adult", 20000))
-    by = {s["key"]: s for s in aflatoxin["scenarios"]}
-    assert "unavailable" in by["best"] and "eu" in by["worst"]
+    eq = 0.000022 * 0.1
+    assert abs(float(C.margin_of_exposure(eq, 0.4)) - 181818) < 1
+    out = json.loads(app.chemical_moe("Aflatoxin M1", "Milk", "{}", "", 4000, 50))
+    assert out["potency_factor"] == 0.1
+    ratio = out["exposure_equivalent"]["median"] / out["exposure"]["median"]
+    assert abs(ratio - 0.1) < 1e-9
+    assert abs(out["moe"]["median"] - 0.4 / out["exposure_equivalent"]["median"]) / out["moe"]["median"] < 1e-6
+    # the regulatory check uses the measured level, not the adjusted one
+    assert out["eu_limit"]["limit"] == 0.05
+
+
+def test_reference_values_follow_the_current_efsa_opinions():
+    t = ParameterTable.load()
+    f = t.require("Fumonisins", "Milk", "hbgv")
+    assert float(f.raw_value) == 1.0 and f.citekey == "EFSA2018fumonisins"
+    t2 = t.require("T-2 and HT-2 toxins", "Milk", "hbgv")
+    assert float(t2.raw_value) == 0.02 and t2.citekey == "EFSA2017t2ht2"
+    assert t.require("Aflatoxin M1", "Milk", "eu_limit").citekey == "EU2023_915"
+
+
+def test_percentiles_below_the_zero_share_are_zero():
+    import numpy as np
+    x = np.array([0.0] * 95 + [1.0, 2.0, 3.0, 4.0, 5.0])
+    assert np.percentile(x, 90) == 0.0 and np.percentile(x, 97.5) > 0.0
+
+
+def test_every_cited_key_resolves_and_links_are_https():
+    import json
+    app = _app()
+    rows = json.loads(app.provenance_all())
+    assert len(rows) >= 260
+    for r in rows:
+        assert r["evidence"] in ("Cited", "Cited, verification pending", "Model assumption")
+        for x in r["refs"]:
+            assert x["url"] == "" or x["url"].startswith("https://")

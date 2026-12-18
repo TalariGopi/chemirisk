@@ -425,6 +425,7 @@ def chemical_describe(contaminant, food):
         "contaminant": contaminant, "food": food,
         "route": route, "reference_point_name": rp_name,
         "reference_point": g(rp_name), "moe_target": g("moe_target"),
+        "potency_factor": g("potency_factor"),
         "concentration": g("concentration"), "eu_limit": g("eu_limit"),
         "body_weight": g("body_weight"), "serving": g("serving_g"),
         "nature_options": FSAI_NATURE,
@@ -487,22 +488,42 @@ def chemical_moe(contaminant, food, overrides_json="{}", scenario="",
     res = MC.run(model, spec, n_variability=int(n_var), n_uncertainty=int(n_unc),
                  seed=int(seed), check_convergence=False)
     exp = res.samples.ravel()                                # ug/kg bw/day
+    # Relative potency: an aflatoxin M1 intake is expressed as its aflatoxin B1
+    # equivalent before it meets the aflatoxin B1 reference point. Applied once,
+    # here, and nowhere upstream.
+    pf_raw = ov.get("potency_factor") or d["potency_factor"]["value"]
+    pf = float(pf_raw) if (route == "non-threshold" and pf_raw) else 1.0
+    exp_eq = exp * pf
     rcr = C.risk_characterisation_ratio(
-        exp, route=route, hbgv=rp if route == "threshold" else None,
+        exp_eq, route=route, hbgv=rp if route == "threshold" else None,
         bmdl=rp if route == "non-threshold" else None)
+    info = C.interpret(rcr)
+    if route == "non-threshold":
+        below = float((rcr >= 1.0).mean())
+        info["status"] = ("%.1f%% of simulated exposures have a margin of exposure below %s"
+                          % (below * 100, format(int(C.MOE_TARGET_GENOTOXIC), ",")))
+    else:
+        info["status"] = ("%.1f%% of simulated exposures are above the health-based guidance value"
+                          % (info["p_exceed"] * 100))
     out = {
         "contaminant": contaminant, "food": food, "route": route,
         "reference_point": rp, "reference_point_name": d["reference_point_name"],
         "reference_point_units": d["reference_point"]["units"],
         "reference_point_source": d["reference_point"]["source"],
+        "potency_factor": pf, "potency_source": d["potency_factor"]["source"] if pf != 1.0 else "",
         "seed": int(seed), "n_variability": int(n_var), "n_uncertainty": int(n_unc),
         "exposure": {"median": float(np.median(exp)),
                      "p95": float(np.percentile(exp, 95)),
                      "p99": float(np.percentile(exp, 99)),
                      "mean": float(exp.mean()), "units": "ug/kg bw/day"},
-        "rcr": C.interpret(rcr),
+        "exposure_equivalent": {"median": float(np.median(exp_eq)),
+                                "p95": float(np.percentile(exp_eq, 95))},
+        "rcr": info,
         "histogram": _hist(exp),
         "concentration_source": d["concentration"]["source"],
+        "inputs_used": {"concentration": conc_spec, "serving_g": serv_spec,
+                        "body_weight": bw_spec, "reference_point": rp_raw,
+                        "potency_factor": pf, "scenario": scenario},
     }
     # Regulatory check, kept apart from the health-based one: the share of the
     # simulated occurrence that lies above the EU maximum level for the food.
@@ -516,7 +537,7 @@ def chemical_moe(contaminant, food, overrides_json="{}", scenario="",
                            "p95": float(np.percentile(conc, 95)),
                            "fraction_above": float((conc > lim).mean())}
     if route == "non-threshold":
-        moe = C.margin_of_exposure(exp, rp)
+        moe = C.margin_of_exposure(exp_eq, rp)
         out["moe"] = {"median": float(np.median(moe)),
                       "p5": float(np.percentile(moe, 5)),
                       "target": C.MOE_TARGET_GENOTOXIC,
@@ -532,92 +553,68 @@ def chemical_moe(contaminant, food, overrides_json="{}", scenario="",
     return json.dumps(out)
 
 
-# ---------------------------------------------------------------------------
-# Feed-to-milk carry-over under the four climate scenarios.
-# ---------------------------------------------------------------------------
-from chemirisk import carryover as CO
-
-CO_PUBLISHED = {   # Chhaya et al. (2024) section 3.1, Irish adults
-    ("Aflatoxin B1", "baseline"): (0.07, 0.004, 0.26),
-    ("Aflatoxin B1", "likely"): (0.12, 0.005, 0.43),
-    ("Aflatoxin B1", "worst"): (0.56, 0.025, 2.04),
-}
+import csv as _csv2, re as _re2
 
 
-def carryover_describe():
-    rows = CO.load_feed_table()
-    held = CO.load_withheld()
-    return json.dumps({
-        "toxins": list(CO.TOXINS),
-        "populations": {k: v["label"] for k, v in CO.POPULATIONS.items()},
-        "scenarios": [{"key": s.key, "label": s.label, "ipcc": s.ipcc,
-                       "warming": s.delta_t_mean, "low": s.delta_t_p05,
-                       "high": s.delta_t_p95, "region": s.region} for s in CO.SCENARIOS],
-        "diet": CO.FEED_COMPOSITION, "feed": rows,
-        "withheld": [{"toxin": k[0], "scenario": k[1], "reason": v} for k, v in held.items()],
-        "carry_over": {t: {"metabolite": e["metabolite"], "sources": list(e["sources"]),
-                           "spec": CO.carry_over(t).spec()} for t, e in CO.CARRY_OVER_PERCENT.items()},
-        "tdi_ng": CO.TDI_NG_PER_KG_BW_DAY,
-    })
+def _references():
+    try:
+        with open("data/references.csv", newline="", encoding="utf-8") as f:
+            return {r["citekey"]: r for r in _csv2.DictReader(f)}
+    except OSError:
+        return {}
 
 
-def _qs(a):
-    a = np.asarray(a, float)
-    return {"mean": float(a.mean()), "p5": float(np.percentile(a, 5)),
-            "p50": float(np.percentile(a, 50)), "p95": float(np.percentile(a, 95))}
-
-
-def carryover_run(toxin, population="adult", n=120000, seed=20260101):
-    """Every scenario for one toxin, stage by stage, with the hazard quotient
-    and, where a maximum level exists, the share of milk above it."""
-    out = {"toxin": toxin, "population": population,
-           "population_label": CO.POPULATIONS[population]["label"],
-           "n": int(n), "seed": int(seed), "scenarios": []}
-    lim = CO.EU_MAXIMUM_LEVEL_MILK_UG_PER_KG.get(toxin)
-    for sc in CO.SCENARIOS:
-        row = {"key": sc.key, "label": sc.label, "ipcc": sc.ipcc, "region": sc.region,
-               "warming": sc.delta_t_mean}
-        try:
-            feed = CO.feed_for(toxin, sc.key)
-            r = CO.run_chain(toxin, feed, sc.key, population, n=int(n), seed=int(seed))
-        except (LookupError, ValueError) as e:
-            row["unavailable"] = str(e)
-            out["scenarios"].append(row)
-            continue
-        row.update({
-            "feed": _qs(r.feed_concentration), "cow": _qs(r.cow_exposure),
-            "milk": _qs(r.milk_concentration), "intake": _qs(r.intake),
-            "hq": _qs(r.hazard_quotient),
-            "above_one": float((r.hazard_quotient > 1.0).mean()),
-            "histogram": _hist(r.hazard_quotient),
-            "components": [{"component": f.component, "positives": f.positives,
-                            "tested": f.tested, "concentration": f.concentration,
-                            "source": f.source} for f in feed]})
-        if lim is not None:
-            row["eu"] = {"limit": lim,
-                         "fraction_above": float((r.milk_concentration > lim).mean())}
-        pub = CO_PUBLISHED.get((toxin, sc.key))
-        if pub and population == "adult":
-            row["published"] = {"mean": pub[0], "p5": pub[1], "p95": pub[2]}
-        out["scenarios"].append(row)
-    out["tdi_ng"] = CO.TDI_NG_PER_KG_BW_DAY.get("Aflatoxin M1" if toxin == "Aflatoxin B1" else toxin)
-    entry = CO.CARRY_OVER_PERCENT[toxin]
-    if "values" in entry:
-        v = entry["values"]
-        out["carry_over"] = ("%g per cent" % v[0] if len(v) == 1 else
-                             "drawn from %d published measurements between %g and %g per cent"
-                             % (len(v), min(v), max(v)))
-    else:
-        out["carry_over"] = entry["spec"] + " per cent"
-    out["carry_over"] += " (" + ", ".join(entry["sources"]) + ")"
-    return json.dumps(out)
+REFS = _references()
+_LOCATOR = _re2.compile(r"table|fig|section|abstract|annex|appendix|\bp\.|\bs\d", _re2.I)
+_PENDING = _re2.compile(r"metadata only|no source|abstract|as cited|secondary", _re2.I)
 
 
 def provenance_all():
-    """The whole parameter table, for the Provenance page and the report."""
-    return json.dumps([{"hazard": p.hazard, "food": p.food, "stage": p.stage,
-                        "parameter": p.name, "value": p.raw_value, "units": p.units,
-                        "source": p.cite() if p.is_sourced else "not referenced",
-                        "assumption": p.is_assumption, "page": p.page,
-                        "read_level": p.read_level, "notes": p.notes}
-                       for p in TABLE.rows])
+    """The whole parameter table joined to the reference registry, for the
+    Sources and references page, its exports and the report."""
+    out = []
+    for p in TABLE.rows:
+        if p.name in ("-", ""):
+            continue                      # bibliography-only audit rows
+        keys = [k.strip() for k in p.source.split(";")] if not p.is_assumption else []
+        refs = []
+        for k in keys:
+            r = REFS.get(k)
+            refs.append({"key": k, "label": r["label"] if r else k,
+                         "url": r["url"] if r else "", "citation": r["citation"] if r else "",
+                         "lead": bool(r and r["origin"] == "review lead")})
+        if p.is_assumption:
+            evidence = "Model assumption"
+        elif not p.is_sourced:
+            evidence = "No source"
+        elif (_PENDING.search(p.read_level or "") or "Flagged in review" in (p.notes or "")
+              or any(not r["citation"] or r["lead"] for r in refs)):
+            evidence = "Cited, verification pending"
+        else:
+            evidence = "Cited"
+        out.append({"hazard": p.hazard, "food": p.food, "stage": p.stage,
+                    "parameter": p.name, "value": p.raw_value, "units": p.units,
+                    "refs": refs, "assumption": p.is_assumption, "basis": p.basis,
+                    "locator": p.page if _LOCATOR.search(p.page or "") else "",
+                    "evidence": evidence, "note": p.notes, "read_level": p.read_level})
+    return json.dumps(out)
+
+
+def scenarios_describe():
+    """The climate scenarios the tool offers, for the overview and Methods."""
+    out = []
+    for s in SC.SSP:
+        try:
+            fn = REG.require("Listeria monocytogenes", "Milk", s, hazard_class="microbial")
+        except SC.ScenarioUnavailable:
+            continue
+        row = {"scenario": s, "air": fn.delta, "sd": fn.delta_sd, "k": fn.coefficient,
+               "storage": fn.delta * fn.coefficient, "reference": fn.reference_period,
+               "horizon": fn.horizon}
+        try:
+            c = REG.require("Aflatoxin M1", "Milk", s, hazard_class="chemical")
+            row["afm1_log10"] = c.delta * c.coefficient
+        except SC.ScenarioUnavailable:
+            row["afm1_log10"] = None
+        out.append(row)
+    return json.dumps(out)

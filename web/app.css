@@ -283,3 +283,13 @@ code{font-family:ui-monospace,Menlo,Consolas,monospace;font-size:12.5px}
 .credit p{flex:1;min-width:260px}
 .credit b{color:var(--ink)}
 @media (max-width:560px){.devcard{flex-direction:column}}
+
+.usenote{font-size:12.5px;color:var(--ink-2)}
+#provt td{vertical-align:top;font-size:13px}
+#provt td:last-child{min-width:240px;max-width:340px}
+#provt a{font-weight:600;text-decoration:none}#provt a:hover{text-decoration:underline}
+.bib{margin:0;padding-left:22px;font-size:13.5px;color:var(--ink-2)}.bib li{margin:0 0 8px}
+
+.prose li b,.prose li strong{margin-right:.35em}
+
+.prose math{font-size:1.15em;margin:12px 0 16px}
