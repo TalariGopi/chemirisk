@@ -3,7 +3,7 @@
 var $  = function(s){ return document.querySelector(s); };
 var $$ = function(s){ return Array.prototype.slice.call(document.querySelectorAll(s)); };
 var CDN = "https://cdn.jsdelivr.net/pyodide/v0.26.2/full/";
-var UI_VERSION = "0.5.2";
+var UI_VERSION = "0.6.2";
 var py = null, DESC = null, CHEM = null, SCEN = null, ROUTE = "moe", RUNS = [], LAST = null, PROV = null, COSEL = "baseline", BACK = "home";
 
 /* ---------------- small helpers ---------------- */

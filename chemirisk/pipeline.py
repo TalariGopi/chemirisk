@@ -79,7 +79,7 @@ def run_exposure(*, prevalence_draw, c_init, r_processing, f_crosscontam,
 def illness_probability(endpoint_class, trace, params, *, serving_g=None):
     """Stage 8. Returns P(illness) per serving, unconditional on contamination.
 
-    Raises for SPOILAGE and SURROGATE rather than returning a number.
+    Raises for SPOILAGE, SURROGATE and INDICATOR rather than returning a number.
     """
     cls = endpoint_class.upper()
     if cls == DR.SPOILAGE:
@@ -88,6 +88,10 @@ def illness_probability(endpoint_class, trace, params, *, serving_g=None):
     if cls == DR.SURROGATE:
         raise DR.EndpointError(
             "SURROGATE hazards report log reduction only, not probability of illness")
+    if cls == DR.INDICATOR:
+        raise DR.EndpointError(
+            "INDICATOR organisms report concentration at consumption against a "
+            "hygiene criterion, not probability of illness")
 
     if cls in (DR.INFECTION, DR.TOXICO_INFECTION):
         return DR.apply(params["model"], trace.dose_cfu, params)

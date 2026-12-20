@@ -1,5 +1,26 @@
 # Changelog
 
+## 0.6.2, 20 December 2026
+
+- Retail storage temperature now cites its primary source, Koutsoumanis et al. (2010).
+- *Clostridium perfringens* dose-response now cites its primary source, Golden et al. (2009).
+- Storage time fractions, the temperature-abuse step and the default heating step are labelled as model defaults.
+- No numerical input changed; results are identical to 0.6.1.
+
+## 0.6.1, 19 December 2026
+
+- The emetic dose of staphylococcal enterotoxin A was held in nanograms under a microgram label. It is now PERT(0.020, 0.144, 0.400) micrograms, following the outbreak reconstruction of Asao et al. (2003). The probability of emesis for *Staphylococcus aureus* rises accordingly.
+- Climate drivers are the assessed change in global surface air temperature from IPCC AR6 Working Group I, Table 4.5.
+- Reference entries for the EFSA opinions on aflatoxins, ochratoxin A and deoxynivalenol were corrected.
+
+
+## 0.6.0, 19 December 2026
+
+- Generic *Escherichia coli* is now an indicator endpoint. It reports the level at consumption against a process hygiene criterion instead of a probability of illness, because it is a hygiene indicator and carries no dose-response. The pathogenic organism remains available as Shiga toxin-producing *Escherichia coli*.
+- Occurrence levels taken from challenge and survival-kinetics studies were replaced with levels enumerated in naturally contaminated samples: *Salmonella* in milk and cheese now follows Van Kessel et al. (2004), and *Listeria monocytogenes* in milk follows Castro et al. (2017).
+- An input level is now read only from a survey of naturally contaminated product; a study that inoculates the food supplies growth and inactivation parameters instead.
+
+
 ## 0.5.2, 18 December 2026
 
 - Every citation key in the input table now resolves to a full reference with a link, matched against the project's Paperpile library, the thesis bibliography and PubMed records.

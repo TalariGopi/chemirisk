@@ -123,31 +123,37 @@ def default_register() -> ScenarioRegister:
     Chemical: only aflatoxin M1 in milk has a published farm-to-fork response
     fitted for Ireland. Every other contaminant-food pair returns NO_FUNCTION.
 
-    Driver deltas are mean surface air temperature change for Ireland by
-    2050 relative to 1995-2014, and are placeholders carrying their source slot
-    until read from the cited projection; the structure is what matters here and
-    the numbers are filled in data/climate_scenarios.csv.
+    Driver deltas are the assessed change in global surface air temperature for
+    the mid-term period 2041-2060 relative to 1995-2014, taken from IPCC AR6
+    Working Group I, Chapter 4, Table 4.5, with the standard deviation derived
+    from the very likely (5th to 95th percentile) range as (high - low) / 3.29.
+    Land warming over north-west Europe exceeds the global mean, so the global
+    figure is the conservative choice for the driver.
     """
     reg = ScenarioRegister()
-    storage_delta = {"SSP1-1.9": 0.6, "SSP1-2.6": 0.9, "SSP2-4.5": 1.4,
-                     "SSP3-7.0": 1.9, "SSP5-8.5": 2.4}
-    for ssp, d in storage_delta.items():
+    # IPCC AR6 WGI Table 4.5: best estimate and very likely range, degC,
+    # 2041-2060 against 1995-2014.
+    storage_delta = {"SSP1-1.9": (0.7, 0.4, 1.1), "SSP1-2.6": (0.9, 0.5, 1.3),
+                     "SSP2-4.5": (1.1, 0.8, 1.6), "SSP3-7.0": (1.3, 0.9, 1.7),
+                     "SSP5-8.5": (1.5, 1.1, 2.1)}
+    for ssp, (d, lo, hi) in storage_delta.items():
         reg.add(ResponseFunction(
             hazard="*", food="*", scenario=ssp,
-            driver="mean surface air temperature",
+            driver="global surface air temperature",
             reference_period="1995-2014", horizon="2041-2060",
-            delta=d, delta_units="degC", delta_sd=d * 0.25,
+            delta=d, delta_units="degC", delta_sd=(hi - lo) / 3.29,
             affected_input="storage_temperature",
             equation="T_storage(scenario) = T_storage(baseline) + k * dT_air",
             coefficient=0.7, coefficient_units="degC per degC",
             domain="Ireland / North-West Europe",
             hazard_class="microbial",
-            uncertainty_note=("Driver change drawn as Normal(delta, 0.25*delta). "
+            uncertainty_note=("Driver change drawn as Normal(delta, (hi-lo)/3.29) "
+                              "from the assessed very likely range. "
                               "Transfer coefficient k<1 because retail and domestic "
                               "storage are partly climate-controlled. Growth response "
                               "is bounded by the cardinal model, which returns zero "
                               "below Tmin and caps at Cmax."),
-            source="ASSUMPTION:illustrative storage warming, editable"))
+            source="IPCC2021ch4"))
     afm1 = {"SSP1-1.9": 0.10, "SSP1-2.6": 0.18, "SSP2-4.5": 0.42,
             "SSP3-7.0": 0.72, "SSP5-8.5": 1.05}
     for ssp, d in afm1.items():

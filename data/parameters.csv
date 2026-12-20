@@ -8,7 +8,7 @@ Cronobacter sakazakii,Butter,1 initial,c_init,"Normal(5.845, 0.80)",log10 CFU/g,
 Escherichia coli,Butter,1 initial,prevalence,"Beta(34.32, 167.68)",proportion,Ranjbar2018,Iran,metadata only,reported prevalence 16.66 in Iran; Beta uncertainty with n=200 nominal
 Escherichia coli,Butter,1 initial,c_init,"Normal(4.327, 0.08)",log10 CFU/g,Meshref2010,per-food sheet,metadata only,reported level <3 to 1.5×104 interpreted as CFU/g range; sd 0.08 from the reported dispersion
 Listeria monocytogenes,Butter,1 initial,prevalence,"Beta(5.00, 197.00)",proportion,Lewis2006,United Kingdom,metadata only,reported prevalence 2 in United Kingdom; Beta uncertainty with n=200 nominal
-Listeria monocytogenes,Butter,1 initial,c_init,"Normal(1.000, 0.80)",log10 CFU/g,Lewis2006,per-food sheet,metadata only,the QMRR occurrence table cites Lewis et al. 2006 for this pair but its level cell is blank; 1 log10 CFU/g taken from the compiled workbook and needs checking against the paper
+Listeria monocytogenes,Butter,1 initial,c_init,"Normal(1.000, 0.80)",log10 CFU/g,Lewis2006,per-food sheet,metadata only,the project occurrence table cites Lewis et al. 2006 for this pair but its level cell is blank; 1 log10 CFU/g taken from the compiled workbook and needs checking against the paper
 Pseudomonas spp.,Butter,1 initial,prevalence,"Beta(23.40, 178.60)",proportion,Arslan2011,Turkey,metadata only,reported prevalence 11.2 in Turkey; Beta uncertainty with n=200 nominal
 Pseudomonas spp.,Butter,1 initial,c_init,"Normal(2.000, 0.80)",log10 CFU/g,Meshref2010,per-food sheet,metadata only,"reported level <100 interpreted as CFU/g; sd 0.80 nominal, dispersion not reported"
 Salmonella spp.,Butter,1 initial,prevalence,"Beta(1.30, 200.70)",proportion,Rea1992,Ireland,metadata only,reported prevalence 0.15 in Ireland; Beta uncertainty with n=200 nominal
@@ -44,7 +44,7 @@ Cronobacter sakazakii,Cream,1 initial,c_init,"Normal(1.710, 0.80)",log10 CFU/g,P
 Escherichia coli,Cream,1 initial,prevalence,"Beta(51.00, 151.00)",proportion,Ranjbar2018,Iran,metadata only,reported prevalence 25 in Iran; Beta uncertainty with n=200 nominal
 Escherichia coli,Cream,1 initial,c_init,"Normal(3.000, 0.80)",log10 CFU/g,Dineen1998,,metadata only,"reported level 103 interpreted as CFU/g; sd 0.80 nominal, dispersion not reported"
 Listeria monocytogenes,Cream,1 initial,prevalence,"Beta(4.80, 197.20)",proportion,Rea1992,Ireland,metadata only,reported prevalence 1.9 in Ireland; Beta uncertainty with n=200 nominal
-Listeria monocytogenes,Cream,1 initial,c_init,"Normal(1.000, 0.80)",log10 CFU/g,Lewis2006,per-food sheet,metadata only,the QMRR occurrence table cites Lewis et al. 2006 for this pair but its level cell is blank; 1 log10 CFU/g taken from the compiled workbook and needs checking against the paper
+Listeria monocytogenes,Cream,1 initial,c_init,"Normal(1.000, 0.80)",log10 CFU/g,Lewis2006,per-food sheet,metadata only,the project occurrence table cites Lewis et al. 2006 for this pair but its level cell is blank; 1 log10 CFU/g taken from the compiled workbook and needs checking against the paper
 Pseudomonas spp.,Cream,1 initial,prevalence,"Beta(6.00, 196.00)",proportion,Paul2020,Bangladesh,metadata only,reported prevalence 2.5 in Bangladesh; Beta uncertainty with n=200 nominal
 Pseudomonas spp.,Cream,1 initial,c_init,"Normal(10.000, 0.80)",log10 CFU/g,Meshref2010,per-food sheet,metadata only,"reported level <10 interpreted as log10; sd 0.80 nominal, dispersion not reported"
 Salmonella spp.,Cream,1 initial,prevalence,"Beta(15.80, 186.20)",proportion,Singh2018,India,metadata only,reported prevalence 7.4 in India; Beta uncertainty with n=200 nominal
@@ -141,15 +141,15 @@ Pseudomonas spp.,*,4-5 growth,pH_min,5.0,-,PENDING:combase_cardinal,,metadata on
 Pseudomonas spp.,*,4-5 growth,pH_opt,7.0,-,PENDING:combase_cardinal,,metadata only,
 Pseudomonas spp.,*,4-5 growth,pH_max,9.0,-,PENDING:combase_cardinal,,metadata only,
 Pseudomonas spp.,*,4-5 growth,a_w_min,0.97,-,PENDING:combase_cardinal,,metadata only,
-*,*,4 retail,T_retail,"Normal(4.98, 2.9)",degC,QMRR2023,s2.3,full text,
-*,*,4 retail,t_retail_fraction,"Triangular(0.15, 0.30, 0.45)",fraction of shelf life,QMRR2023,s2.3,full text,
-*,*,5 domestic,T_domestic,"TruncNormal(5.9, 2.5, -1.7, 11.8)",degC,Kennedy2005,via Bonanno2024 Table 3,secondary: distribution as restated in Bonanno 2024,100 Irish domestic refrigerators with data loggers; replaces the QMRR2023 generic value; DOI 10.1016/j.fm.2024.104595
-*,*,5 domestic,t_domestic_fraction,"Triangular(0.40, 0.70, 0.95)",fraction of shelf life,QMRR2023,s2.4,full text,
-*,*,5 domestic,abuse_flag,Bernoulli(0.05),-,QMRR2023,s2.4,full text,
-*,*,5 domestic,T_abuse,6.96,degC,QMRR2023,s2.4,full text,
-*,*,5 domestic,t_abuse,2.79,h,QMRR2023,s2.4,full text,
-*,*,6 cooking,cook_temp,80.0,degC,QMRR2023,s2.5,full text,
-*,*,6 cooking,cook_minutes,10.0,min,QMRR2023,s2.5,full text,
+*,*,4 retail,T_retail,"Normal(4.98, 2.9)",degC,Koutsoumanis2010,"Results, retail storage",full text,
+*,*,4 retail,t_retail_fraction,"Triangular(0.15, 0.30, 0.45)",fraction of shelf life,ASSUMPTION:model default,,assumption,
+*,*,5 domestic,T_domestic,"TruncNormal(5.9, 2.5, -1.7, 11.8)",degC,Kennedy2005,via Bonanno2024 Table 3,secondary: distribution as restated in Bonanno 2024,100 Irish domestic refrigerators with data loggers; replaces the earlier generic value; DOI 10.1016/j.fm.2024.104595
+*,*,5 domestic,t_domestic_fraction,"Triangular(0.40, 0.70, 0.95)",fraction of shelf life,ASSUMPTION:model default,,assumption,
+*,*,5 domestic,abuse_flag,Bernoulli(0.05),-,ASSUMPTION:model default,,assumption,
+*,*,5 domestic,T_abuse,6.96,degC,ASSUMPTION:model default,,assumption,
+*,*,5 domestic,t_abuse,2.79,h,ASSUMPTION:model default,,assumption,
+*,*,6 cooking,cook_temp,80.0,degC,ASSUMPTION:model default,,assumption,
+*,*,6 cooking,cook_minutes,10.0,min,ASSUMPTION:model default,,assumption,
 Salmonella spp.,*,8 dose-response,r,"LogNormal(-5.4806, 1.55)",per CFU,Teunis2022,Table 1,full text,"S. Typhimurium low-dose illness slope: median 4.16e-3, 95% range 6.05e-4 to 2.21e-1. Replaces the inherited N50=3.45e6 typhoid-range value."
 Salmonella spp.,*,8 dose-response,endpoint_class,INFECTION,-,Teunis2022,Table 1,full text,
 Salmonella spp.,*,8 dose-response,model,exponential,-,Teunis2022,Table 1,full text,
@@ -171,9 +171,9 @@ Shiga toxin-producing E. coli,*,8 dose-response,model,beta-poisson,-,Teunis2004,
 Cronobacter sakazakii,*,8 dose-response,r,"LogNormal(-20.0, 2.0)",per CFU,PENDING:cronobacter_dr,,metadata only,infant-specific; reported separately
 Cronobacter sakazakii,*,8 dose-response,endpoint_class,INFECTION,-,PENDING:cronobacter_dr,,metadata only,
 Cronobacter sakazakii,*,8 dose-response,model,exponential,-,PENDING:cronobacter_dr,,metadata only,
-Clostridium,*,8 dose-response,r,1.82e-11,per CFU,QMRR2023,Table 5,full text,retained; confirm against the original source
-Clostridium,*,8 dose-response,endpoint_class,TOXICO_INFECTION,-,QMRR2023,Table 5,full text,
-Clostridium,*,8 dose-response,model,exponential,-,QMRR2023,Table 5,full text,
+Clostridium,*,8 dose-response,r,1.82e-11,per CFU,Golden2009,Dose-response,full text,
+Clostridium,*,8 dose-response,endpoint_class,TOXICO_INFECTION,-,Golden2009,Dose-response,full text,
+Clostridium,*,8 dose-response,model,exponential,-,Golden2009,Dose-response,full text,
 Staphylococcus,*,8 dose-response,ed50_ug,"PERT(20, 144, 400)",ug enterotoxin,ASAO2003,,metadata only,reconstructed from the 2000 Japan low-fat milk outbreak; replaces the cell-based k=7.64e-8 'infection' parameter
 Staphylococcus,*,8 dose-response,endpoint_class,INTOXICATION,-,ASAO2003,,metadata only,
 Staphylococcus,*,8 dose-response,model,toxin,-,ASAO2003,,metadata only,

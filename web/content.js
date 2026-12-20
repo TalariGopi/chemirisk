@@ -44,6 +44,10 @@ var METHODS_HTML = [
 "hazard.</li>",
 "<li><b>Toxico-infection</b> &mdash; toxin formed in the gut after ingestion of vegetative cells.</li>",
 "<li><b>Spoilage</b> &mdash; days to a spoilage threshold. No probability of illness is produced.</li>",
+"<li><b>Indicator</b> &mdash; a hygiene indicator such as generic <i>Escherichia coli</i>. It carries no "+
+"dose-response, so the result is the level at consumption judged against a process hygiene "+
+"criterion. The pathogenic organism is assessed separately as Shiga toxin-producing "+
+"<i>Escherichia coli</i>.</li>",
 "<li><b>Surrogate</b> &mdash; log reduction only, for process validation. Not pooled with the",
 "pathogen it stands in for.</li>",
 "</ul>",
@@ -146,7 +150,7 @@ var ABOUT_HTML = [
 'foot of every page, so that a result can be traced to the code that produced it:</p>',
 '<div class="plaque">Talari, G., Nag, R., O&#39;Brien, J., McNamara, C. and Cummins, E. (2026). CheMiRisk: An integrated',
 'decision-support system for ranking chemical and microbial risks in dairy foods under climate-change',
-'scenarios (version 0.5.2) [Software]. University College Dublin. https://github.com/TalariGopi/chemirisk</div>',
+'scenarios (version 0.6.2) [Software]. University College Dublin. https://github.com/TalariGopi/chemirisk</div>',
 
 '<h2>Code, data and privacy</h2>',
 '<p>The source code, the full parameter table with its references, the model specification and',

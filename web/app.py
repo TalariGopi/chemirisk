@@ -12,10 +12,11 @@ REG = SC.default_register()
 
 HAZARD_CLASS = {
     "Listeria monocytogenes": "INFECTION", "Salmonella spp.": "INFECTION",
-    "Escherichia coli": "INFECTION", "Shiga toxin-producing E. coli": "INFECTION",
+    "Shiga toxin-producing E. coli": "INFECTION",
     "Cronobacter sakazakii": "INFECTION", "Clostridium": "TOXICO_INFECTION",
     "Staphylococcus": "INTOXICATION", "Bacillus cereus": "INTOXICATION",
     "Pseudomonas spp.": "SPOILAGE", "Listeria innocua": "SURROGATE",
+    "Escherichia coli": "INDICATOR",
 }
 FOODS = ["Milk", "Cheese", "Cream", "Butter"]
 CHEMICALS = ["Aflatoxin M1", "Ochratoxin A", "Deoxynivalenol", "Fumonisins",
@@ -210,6 +211,12 @@ def _build_model(hazard, food, overrides, dT=0.0, seed=20261215):
                          (gp["pH_min"], gp["pH_opt"], gp["pH_max"]), aw, gp["a_w_min"]),
                 _median(_get(hazard, food, "c_spoil_threshold")[0], 7.0)) / 24.0,
                 _median(_get(hazard, food, "shelf_life")[0], 60.0) * 3.0)
+        if cls == "INDICATOR":
+            # A hygiene indicator says how well the process and the cold chain
+            # were controlled. It carries no dose-response, so the reportable
+            # quantity is the concentration at consumption, judged against the
+            # process hygiene criterion rather than against a dose.
+            return np.where(tr.contaminated > 0, tr.c5_cooking, 0.0)
         return PL.illness_probability(cls, tr, params, serving_g=kw["serving_g"])
 
     sim_spec = {}
@@ -282,7 +289,8 @@ def run(hazard, food, overrides_json="{}", scenario="", n_var=4000, n_unc=200,
                 "TOXICO_INFECTION": "probability of illness per serving",
                 "INTOXICATION": "probability of emesis per serving",
                 "SPOILAGE": "days to the spoilage threshold",
-                "SURROGATE": "log10 reduction achieved"}
+                "SURROGATE": "log10 reduction achieved",
+                "INDICATOR": "log10 CFU/g at consumption"}
     out = {"endpoint_class": cls, "quantity": QUANTITY.get(cls, ""), "seed": int(seed),
            "n_variability": int(n_var), "n_uncertainty": int(n_unc),
            "baseline": {"summary": base.summary(),
@@ -387,9 +395,10 @@ def scenario_sweep(hazard, food, overrides_json="{}", n_var=4000, n_unc=150,
                                     "TOXICO_INFECTION": "probability of illness per serving",
                                     "INTOXICATION": "probability of emesis per serving",
                                     "SPOILAGE": "days to the spoilage threshold",
-                                    "SURROGATE": "log10 reduction achieved"}.get(cls, ""),
+                                    "SURROGATE": "log10 reduction achieved",
+                                    "INDICATOR": "log10 CFU/g at consumption"}.get(cls, ""),
                        "rows": rows,
-                       "driver": "mean surface air temperature",
+                       "driver": "global surface air temperature",
                        "seed": int(seed)})
 
 

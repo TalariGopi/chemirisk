@@ -123,7 +123,7 @@ Bacillus cereus,*,6 cooking,z_value,9.0,degC,ASSUMPTION:spore heat resistance re
 *,Butter,9 population,frequency_per_year,365,events/year,IUNA2011,,secondary,"The intake distribution is a daily figure, so exposure is taken on every day of the year."
 *,*,chemical exposure,body_weight,"TruncNormal(78, 16.5, 35, 160)",kg,IUNA2011,,secondary,Irish adults 18-64; truncated to a physically possible range.
 Listeria innocua,Milk,1 initial,prevalence,"Beta(21.00, 181.00)",proportion,ASSUMPTION:same as Listeria monocytogenes in this food,,assumption,"Listeria innocua is a harmless stand-in used for process validation. No occurrence data were found, so the Listeria monocytogenes value for this food is used."
-Listeria innocua,Milk,1 initial,c_init,"Normal(3.980, 0.80)",log10 CFU/g,ASSUMPTION:same as Listeria monocytogenes in this food,,assumption,"Listeria innocua is a harmless stand-in used for process validation. No occurrence data were found, so the Listeria monocytogenes value for this food is used."
+Listeria innocua,Milk,1 initial,c_init,"Uniform(-1.0, 1.114)",log10 CFU/g,Castro2017,Abstract,abstract,Listeria innocua is a harmless stand-in used for process validation and is given the level reported for Listeria monocytogenes in the same product.
 Listeria innocua,Cheese,1 initial,prevalence,"Beta(11.40, 190.60)",proportion,ASSUMPTION:same as Listeria monocytogenes in this food,,assumption,"Listeria innocua is a harmless stand-in used for process validation. No occurrence data were found, so the Listeria monocytogenes value for this food is used."
 Listeria innocua,Cheese,1 initial,c_init,"BetaGeneral(0.29, 2.68, -1.69, 6.1)",log10 CFU/g,ASSUMPTION:same as Listeria monocytogenes in this food,,assumption,"Listeria innocua is a harmless stand-in used for process validation. No occurrence data were found, so the Listeria monocytogenes value for this food is used."
 Listeria innocua,Cream,1 initial,prevalence,"Beta(4.80, 197.20)",proportion,ASSUMPTION:same as Listeria monocytogenes in this food,,assumption,"Listeria innocua is a harmless stand-in used for process validation. No occurrence data were found, so the Listeria monocytogenes value for this food is used."
@@ -146,7 +146,7 @@ Listeria monocytogenes,Cheese,1 initial,prevalence,"Beta(11.40, 190.60)",proport
 Listeria monocytogenes,Cheese,1 initial,c_init,"BetaGeneral(0.29, 2.68, -1.69, 6.1)",log10 CFU/g,Pouillot2015,"benchmark concentration, RTE foods",secondary: distribution as restated in QMRA tool registry,"Generic RTE benchmark, log10 CFU/g in contaminated servings, mean -0.93; DOI 10.1111/risa.12235."
 Pseudomonas spp.,Cheese,1 initial,prevalence,"Beta(117.00, 85.00)",proportion,ElLeboudy2015,Egypt,metadata only,Prevalence of 58% reported in Egypt; drawn as a beta distribution.
 Pseudomonas spp.,Cheese,1 initial,c_init,"Normal(5.700, 1.00)",log10 CFU/g,Tirloni2014,per-food sheet,metadata only,Reported level 3.7 and 7.7; modelled as a normal distribution with a standard deviation of 1.00.
-Salmonella spp.,Cheese,1 initial,c_init,"Normal(6.600, 0.80)",log10 CFU/g,Lobacz2021,per-food sheet,metadata only,Reported level 6.6; modelled as a normal distribution with a standard deviation of 0.80.
+Salmonella spp.,Cheese,1 initial,c_init,"Uniform(-1.0, 1.0)",log10 CFU/g,Van2004,Abstract,abstract,"Salmonella was recovered from bulk tank milk only after selective enrichment and not by direct plating, placing the level below the direct-plating limit of 10 CFU/mL."
 Shiga toxin-producing E. coli,Cheese,1 initial,c_init,"Normal(1.320, 0.80)",log10 CFU/g,Damico2010,,metadata only,Reported level 1.32; modelled as a normal distribution with a standard deviation of 0.80.
 Staphylococcus,Cheese,1 initial,prevalence,"Beta(36.20, 165.80)",proportion,de1997,Italy,metadata only,Prevalence of 17.6% reported in Italy; drawn as a beta distribution.
 Staphylococcus,Cheese,1 initial,c_init,"Normal(4.205, 1.60)",log10 CFU/g,Rola2016,per-food sheet,metadata only,Reported level <1 to 7.41; modelled as a normal distribution with a standard deviation of 1.60.
@@ -166,9 +166,9 @@ Clostridium,Milk,1 initial,prevalence,"Beta(45.60, 156.40)",proportion,Hempen200
 Cronobacter sakazakii,Milk,1 initial,prevalence,"Beta(16.00, 186.00)",proportion,Heperkan2017,Turkey,metadata only,Prevalence of 7.5% reported in Turkey; drawn as a beta distribution.
 Cronobacter sakazakii,Milk,1 initial,c_init,"Normal(3.120, 0.25)",log10 CFU/g,Hu2022,per-food sheet,metadata only,Reported level 3.62 to 2.62; modelled as a normal distribution with a standard deviation of 0.25.
 Escherichia coli,Milk,1 initial,c_init,"Normal(3.320, 0.28)",log10 CFU/g,Felfoul2013,per-food sheet,metadata only,Reported level 3.32 ± 0.28; modelled as a normal distribution with a standard deviation of 0.28.
-Listeria monocytogenes,Milk,1 initial,c_init,"Normal(3.980, 0.80)",log10 CFU/g,King2014,,metadata only,Reported level 3.98; modelled as a normal distribution with a standard deviation of 0.80.
+Listeria monocytogenes,Milk,1 initial,c_init,"Uniform(-1.0, 1.114)",log10 CFU/g,Castro2017,Abstract,abstract,Counts of 13 CFU/mL or below in bottled raw milk held to the use-by date.
 Pseudomonas spp.,Milk,1 initial,c_init,"Normal(4.720, 0.19)",log10 CFU/g,de2016,per-food sheet,metadata only,Reported level 4.34 to 5.10; modelled as a normal distribution with a standard deviation of 0.19.
-Salmonella spp.,Milk,1 initial,c_init,"Normal(6.600, 0.80)",log10 CFU/g,Lobacz2021,per-food sheet,metadata only,Reported level 6.6; modelled as a normal distribution with a standard deviation of 0.80.
+Salmonella spp.,Milk,1 initial,c_init,"Uniform(-1.0, 1.0)",log10 CFU/g,Van2004,Abstract,abstract,"Salmonella was recovered from bulk tank milk only after selective enrichment and not by direct plating, placing the level below the direct-plating limit of 10 CFU/mL."
 *,Milk,food,pH,6.7,-,Walstra2006,"Dairy Science and Technology, 2nd edn",textbook,Composition of the dairy matrix.
 *,Milk,food,a_w,0.993,-,Walstra2006,"Dairy Science and Technology, 2nd edn",textbook,Composition of the dairy matrix.
 *,Cheese,food,pH,5.8,-,MartinezRios2020,product characterisation,value as cited in QMRA tool registry; confirm in paper,Smear/rind cheese at end of storage; DOI 10.1016/j.fm.2020.103578.
@@ -189,10 +189,10 @@ Bacillus cereus,*,4-5 growth,pH_opt,6.55,-,Tang2024,derived,full text,Midpoint o
 Bacillus cereus,*,4-5 growth,pH_max,8.48,-,Tang2024,final model parameters,full text,Open-access B. cereus cocktail secondary growth model.
 Bacillus cereus,*,4-5 growth,a_w_min,0.94,-,Tang2024,final model parameters,full text,Open-access B. cereus cocktail secondary growth model.
 Cronobacter sakazakii,*,4-5 growth,T_min,6.5,degC,Fang2012,abstract,full text,Minimum growth temperature of non-heat-treated cells in reconstituted powdered infant formula; was 3.6 before this correction.
-*,*,5 domestic,T_domestic,"TruncNormal(5.9, 2.5, -1.7, 11.8)",degC,Kennedy2005,via Bonanno2024 Table 3,secondary: distribution as restated in Bonanno 2024,100 Irish domestic refrigerators with data loggers; replaces the QMRR2023 generic value; DOI 10.1016/j.fm.2024.104595.
+*,*,5 domestic,T_domestic,"TruncNormal(5.9, 2.5, -1.7, 11.8)",degC,Kennedy2005,via Bonanno2024 Table 3,secondary: distribution as restated in Bonanno 2024,100 Irish domestic refrigerators with data loggers; replaces the earlier generic value; DOI 10.1016/j.fm.2024.104595.
 Escherichia coli,*,8 dose-response,alpha,0.248,-,Teunis2004,,metadata only,Outbreak-derived O157:H7.
-Clostridium,*,8 dose-response,r,1.82e-11,per CFU,QMRR2023,Table 5,full text,Dose-response parameter for Clostridium perfringens.
-Staphylococcus,*,8 dose-response,ed50_ug,"PERT(20, 144, 400)",ug enterotoxin,ASAO2003,,metadata only,Reconstructed from the 2000 Japan low-fat milk outbreak; replaces the cell-based k=7.64e-8 'infection' parameter.
+Clostridium,*,8 dose-response,r,1.82e-11,per CFU,Golden2009,Dose-response,full text,"Exponential dose-response parameter for Clostridium perfringens, as also applied to cheese by Lee et al. (2016)."
+Staphylococcus,*,8 dose-response,ed50_ug,"PERT(0.020, 0.144, 0.400)",ug enterotoxin,ASAO2003,,metadata only,"Enterotoxin A intake of about 20 to 100 ng per person in the 2000 Japan low-fat milk outbreak, with 144 ng as the most likely emetic dose; expressed here in micrograms."
 Staphylococcus,*,8 dose-response,threshold_log,5.0,log10 CFU/g,Fujikawa2006,,metadata only,Production begins above ~5 log.
 Bacillus cereus,*,8 dose-response,ed50_ug,"PERT(8, 20, 50)",ug cereulide,Agata2002,Table 1,full text,Outbreak foods carried 10-1280 ng/g cereulide; no cell-based dose-response exists for this hazard.
 Bacillus cereus,*,8 dose-response,yield_per_cell_ug,3.2e-9,ug/cell,Agata2002,Table 5,full text,Derived: 320 ng/g toxin at ~1e8 CFU/g.
@@ -224,7 +224,7 @@ T-2 and HT-2 toxins,*,chemical reference point,route,threshold,-,EFSA2011t2ht2,1
 T-2 and HT-2 toxins,*,chemical reference point,moe_target,10000,-,EFSA2005moe,10.2903/j.efsa.2005.282,metadata only,"Harmonised approach: an MOE of 10,000 or more is of low concern for a genotoxic carcinogen."
 Fumonisins,*,chemical reference point,route,threshold,-,EFSA2018fumonisins,,full text,"Group health-based guidance value for fumonisins in food, human health."
 Fumonisins,*,chemical reference point,moe_target,10000,-,EFSA2005moe,10.2903/j.efsa.2005.282,metadata only,"Harmonised approach: an MOE of 10,000 or more is of low concern for a genotoxic carcinogen."
-*,*,4 retail,T_retail,"Normal(4.98, 2.9)",degC,QMRR2023,s2.3,full text,Retail storage temperature used by the model for all hazards.
+*,*,4 retail,T_retail,"Normal(4.98, 2.9)",degC,Koutsoumanis2010,"Results, retail storage",full text,"Retail cabinet temperatures for dairy products recorded with data loggers in Greece: mean 4.98, standard deviation 2.90 degC."
 Salmonella spp.,*,8 dose-response,endpoint_class,INFECTION,-,Teunis2022,Table 1,full text,Endpoint class used by the model for Salmonella spp..
 Salmonella spp.,*,8 dose-response,model,exponential,-,Teunis2022,Table 1,full text,Dose-response model used by the model for Salmonella spp..
 Listeria monocytogenes,*,8 dose-response,endpoint_class,INFECTION,-,Pouillot2024,,metadata only,Endpoint class used by the model for Listeria monocytogenes.
@@ -236,8 +236,8 @@ Shiga toxin-producing E. coli,*,8 dose-response,alpha,0.248,-,Teunis2004,,metada
 Shiga toxin-producing E. coli,*,8 dose-response,endpoint_class,INFECTION,-,Teunis2004,,metadata only,Endpoint class used by the model for Shiga toxin-producing E. coli.
 Shiga toxin-producing E. coli,*,8 dose-response,model,beta-poisson,-,Teunis2004,,metadata only,Dose-response model used by the model for Shiga toxin-producing E. coli.
 Shiga toxin-producing E. coli,*,8 dose-response,n50,48.8,CFU,Teunis2004,,metadata only,Dose-response N50 used by the model for Shiga toxin-producing E. coli.
-Clostridium,*,8 dose-response,endpoint_class,TOXICO_INFECTION,-,QMRR2023,Table 5,full text,Endpoint class used by the model for Clostridium.
-Clostridium,*,8 dose-response,model,exponential,-,QMRR2023,Table 5,full text,Dose-response model used by the model for Clostridium.
+Clostridium,*,8 dose-response,endpoint_class,TOXICO_INFECTION,-,Golden2009,Dose-response,full text,Endpoint class used by the model for Clostridium.
+Clostridium,*,8 dose-response,model,exponential,-,Golden2009,Dose-response,full text,Dose-response model used by the model for Clostridium.
 Staphylococcus,*,8 dose-response,yield_per_cell_ug,1.0e-9,ug/cell,Fujikawa2006,,metadata only,Toxin yield per cell used by the model for Staphylococcus.
 Bacillus cereus,*,8 dose-response,endpoint_class,INTOXICATION,-,Agata2002,Table 1,full text,Endpoint class used by the model for Bacillus cereus.
 Bacillus cereus,*,8 dose-response,model,toxin,-,Agata2002,Table 1,full text,Dose-response model used by the model for Bacillus cereus.
@@ -246,11 +246,11 @@ Listeria innocua,*,8 dose-response,endpoint_class,SURROGATE,-,OBryan2006,,metada
 Listeria monocytogenes,*,6 cooking,T_ref,60.0,degC,MarquezGonzalez2022,Tables 2-3,full text,Reference temperature for the D value used by the model for Listeria monocytogenes.
 Salmonella spp.,*,6 cooking,T_ref,60.0,degC,MarquezGonzalez2022,Tables 2-3,full text,Reference temperature for the D value used by the model for Salmonella spp..
 Staphylococcus,*,4-5 growth,a_w_opt,0.994,-,Medvedova2019,abstract and Table,full text,Optimum water activity used by the model for Staphylococcus.
-*,*,4 retail,t_retail_fraction,"Triangular(0.15, 0.30, 0.45)",fraction of shelf life,QMRR2023,s2.3,full text,Share of the shelf life spent in retail storage.
-*,*,5 domestic,t_domestic_fraction,"Triangular(0.40, 0.70, 0.95)",fraction of shelf life,QMRR2023,s2.4,full text,Share of the shelf life spent in home storage.
-*,*,5 domestic,abuse_flag,Bernoulli(0.05),-,QMRR2023,s2.4,full text,Whether a serving is held above the usual fridge temperature.
-*,*,5 domestic,T_abuse,6.96,degC,QMRR2023,s2.4,full text,Temperature during a period of temperature abuse.
-*,*,5 domestic,t_abuse,2.79,h,QMRR2023,s2.4,full text,Duration of a period of temperature abuse.
-*,*,6 cooking,cook_temp,80.0,degC,QMRR2023,s2.5,full text,"Temperature of any heating step, set by the consumption pathway chosen for the run."
-*,*,6 cooking,cook_minutes,10.0,min,QMRR2023,s2.5,full text,"Duration of any heating step, set by the consumption pathway chosen for the run."
+*,*,4 retail,t_retail_fraction,"Triangular(0.15, 0.30, 0.45)",fraction of shelf life,ASSUMPTION:model default,,assumption,Share of the shelf life spent in retail storage.
+*,*,5 domestic,t_domestic_fraction,"Triangular(0.40, 0.70, 0.95)",fraction of shelf life,ASSUMPTION:model default,,assumption,Share of the shelf life spent in home storage.
+*,*,5 domestic,abuse_flag,Bernoulli(0.05),-,ASSUMPTION:model default,,assumption,Whether a serving is held above the usual fridge temperature.
+*,*,5 domestic,T_abuse,6.96,degC,ASSUMPTION:model default,,assumption,Temperature during a period of temperature abuse.
+*,*,5 domestic,t_abuse,2.79,h,ASSUMPTION:model default,,assumption,Duration of a period of temperature abuse.
+*,*,6 cooking,cook_temp,80.0,degC,ASSUMPTION:model default,,assumption,"Temperature of any heating step, set by the consumption pathway chosen for the run."
+*,*,6 cooking,cook_minutes,10.0,min,ASSUMPTION:model default,,assumption,"Duration of any heating step, set by the consumption pathway chosen for the run."
 Staphylococcus,*,4-5 growth,mu_opt,1.97,1/h,Medvedova2019,abstract and Table,full text,Growth rate at the optimum temperature.
